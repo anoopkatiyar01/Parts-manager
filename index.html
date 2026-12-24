@@ -476,6 +476,8 @@
     body{background:#fff}
     .home,.appview,.page,.appbar,.modal,.toast{display:none !important}
     #printArea{display:block !important;padding:0;color:#111;font-size:12px}
+    /* keep the template colours in the final print (headers, bands, totals) */
+    #printArea, #printArea *{ -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important }
     #printArea .inv-head{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:2.5px solid #111;padding-bottom:10px}
     #printArea .inv-firm{font-size:21px;font-weight:800;letter-spacing:.2px;line-height:1.15}
     #printArea .inv-tag{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#666;margin-top:4px}
@@ -498,6 +500,91 @@
     #printArea .inv-foot{display:flex;justify-content:flex-end;align-items:flex-end;margin-top:28px;font-size:10px;color:#444;gap:20px}
     #printArea .note{margin-top:12px;font-weight:700;font-size:10.5px;color:#111;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:.04em}
     #printArea .isub.serial{font-variant-numeric:tabular-nums}
+    /* template rules with higher specificity so they win in print */
+    #printArea .inv.tpl-exec .inv-head{background:#0b1f3a;color:#fff;padding:16px 18px;border-bottom:3px solid #c9a227;border-radius:2px}
+    #printArea .inv.tpl-exec .inv-firm{font-family:Georgia,"Times New Roman",serif;letter-spacing:.02em}
+    #printArea .inv.tpl-exec .inv-tag{color:#c9d4e6}
+    #printArea .inv.tpl-exec .inv-right{color:#e8eefc}
+    #printArea .inv.tpl-exec .inv-right b{color:#fff;letter-spacing:.18em}
+    #printArea .inv.tpl-exec thead th{background:#0b1f3a;color:#fff;letter-spacing:.06em}
+    #printArea .inv.tpl-exec .inv-sum tr.grand td{background:#f6f1e0;border-top:2px solid #c9a227}
+    #printArea .inv.tpl-aurora .inv-head{background:linear-gradient(120deg,#0f766e,#1d4ed8);color:#fff;padding:16px 18px;border-radius:12px;border-bottom:0}
+    #printArea .inv.tpl-aurora .inv-tag{color:#d1fae5}
+    #printArea .inv.tpl-aurora .inv-right{color:#e0f2fe}
+    #printArea .inv.tpl-aurora .inv-right b{color:#fff}
+    #printArea .inv.tpl-aurora .inv-meta{background:#f8fafc;border-radius:10px;padding:8px 10px}
+    #printArea .inv.tpl-aurora thead th{background:#ecfeff;color:#0f766e;border-bottom:1px solid #99f6e4}
+    #printArea .inv.tpl-aurora tbody tr:nth-child(even) td{background:#f8fafc}
+    #printArea .inv.tpl-aurora .inv-sum tr.grand td{background:#0f766e;color:#fff;border-radius:8px;border-top:0}
+    #printArea .inv.tpl-merid .inv-head{border:1px solid #111;border-radius:0;padding:12px 14px}
+    #printArea .inv.tpl-merid .inv-right{border-left:1px solid #111;padding-left:14px}
+    #printArea .inv.tpl-merid .inv-right b{letter-spacing:.22em;color:#111}
+    #printArea .inv.tpl-merid thead th{background:#fff;color:#111;border-top:1px solid #111;border-bottom:1px solid #111;text-transform:uppercase;letter-spacing:.1em}
+    #printArea .inv.tpl-merid .inv-sum tr.grand td{border-top:2px solid #111}
+    #printArea .inv.tpl-slate .inv-head{border-bottom:1px solid #94a3b8;padding-bottom:10px}
+    #printArea .inv.tpl-slate .inv-firm{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:15px}
+    #printArea .inv.tpl-slate .inv-tag{letter-spacing:.2em;color:#64748b}
+    #printArea .inv.tpl-slate thead th{background:transparent;color:#475569;border-bottom:1px solid #94a3b8;font-size:8.5px;letter-spacing:.16em}
+    #printArea .inv.tpl-slate tbody td{border-bottom:1px solid #e2e8f0}
+    #printArea .inv.tpl-slate .inv-sum tr.grand td{border-top:1px solid #94a3b8;font-size:13px}
+    #printArea .inv.tpl-ivory{background:#fffdf7}
+    #printArea .inv.tpl-ivory .inv-head{font-family:Georgia,"Times New Roman",serif;border-top:3px double #92400e;border-bottom:1px solid #e7d9bf;padding:10px 0}
+    #printArea .inv.tpl-ivory .inv-firm{color:#7c2d12}
+    #printArea .inv.tpl-ivory .inv-tag{color:#a16207;letter-spacing:.1em}
+    #printArea .inv.tpl-ivory thead th{background:#fef3c7;color:#7c2d12;border-bottom:1px solid #e7d9bf}
+    #printArea .inv.tpl-ivory tbody td{border-bottom:1px dotted #e7d9bf}
+    #printArea .inv.tpl-ivory .inv-sum tr.grand td{border-top:3px double #92400e;color:#7c2d12}
+    #printArea .inv.tpl-neon .inv-head{border-bottom:2px solid #0d9488;padding-bottom:8px}
+    #printArea .inv.tpl-neon .inv-firm{color:#0f172a;font-weight:800}
+    #printArea .inv.tpl-neon .inv-tag{color:#0d9488;letter-spacing:.12em}
+    #printArea .inv.tpl-neon thead th{background:#0d9488;color:#fff}
+    #printArea .inv.tpl-neon tbody tr:nth-child(even) td{background:#f0fdfa}
+    #printArea .inv.tpl-neon .inv-sum tr.grand td{background:#0d9488;color:#fff;border-top:0}
+    #printArea .inv.tpl-parchi .inv-head, #printArea .inv.tpl-parchi-bold .inv-head, #printArea .inv.tpl-parchi-clean .inv-head{display:block;text-align:center;border-bottom:1px dashed #111;padding-bottom:6px}
+    #printArea .inv.tpl-parchi .inv-right, #printArea .inv.tpl-parchi-bold .inv-right, #printArea .inv.tpl-parchi-clean .inv-right{text-align:center;margin-top:4px}
+    #printArea .inv.tpl-parchi .inv-meta, #printArea .inv.tpl-parchi-bold .inv-meta{display:block;border-bottom:1px dashed #111;padding-bottom:5px}
+    #printArea .inv.tpl-parchi thead th, #printArea .inv.tpl-parchi-bold thead th{background:transparent;color:#111;border-bottom:1px dashed #111}
+    #printArea .inv.tpl-parchi .inv-sum table, #printArea .inv.tpl-parchi-bold .inv-sum table, #printArea .inv.tpl-parchi-clean .inv-sum table{width:100%}
+    #printArea .inv.tpl-parchi-bold .inv-firm{font-weight:800}
+    #printArea .inv.tpl-parchi-bold .inv-sum tr.grand td{font-size:13px;border-top:2px solid #111}
+    #printArea .inv.tpl-parchi-clean .inv-meta{display:block;border-bottom:1px solid #999;padding-bottom:4px}
+    #printArea .inv.tpl-parchi-clean thead th{background:transparent;color:#111;border-bottom:1px solid #999}
+    #printArea .inv.tpl-elegant, #printArea .tpl-preview-inner .inv.tpl-elegant{font-family:Georgia,"Times New Roman",serif}
+    #printArea .inv.tpl-elegant .inv-head, #printArea .tpl-preview-inner .inv.tpl-elegant .inv-head{display:block;text-align:center;border-bottom:3px double #111;padding-bottom:8px}
+    #printArea .inv.tpl-elegant .inv-right, #printArea .tpl-preview-inner .inv.tpl-elegant .inv-right{text-align:center;margin-top:4px}
+    #printArea .inv.tpl-elegant thead th, #printArea .tpl-preview-inner .inv.tpl-elegant thead th{background:#f3f4f6;color:#111;border-bottom:2px solid #111}
+    #printArea .inv.tpl-elegant .inv-sum tr.grand td, #printArea .tpl-preview-inner .inv.tpl-elegant .inv-sum tr.grand td{border-top:3px double #111}
+    #printArea .inv.tpl-bold .inv-head, #printArea .tpl-preview-inner .inv.tpl-bold .inv-head{background:#111;color:#fff;padding:12px 14px;border-radius:4px;border-bottom:0}
+    #printArea .inv.tpl-bold .inv-tag, #printArea .tpl-preview-inner .inv.tpl-bold .inv-tag{color:#fbbf24}
+    #printArea .inv.tpl-bold .inv-right, #printArea .tpl-preview-inner .inv.tpl-bold .inv-right{color:#e5e7eb}
+    #printArea .inv.tpl-bold .inv-right b, #printArea .tpl-preview-inner .inv.tpl-bold .inv-right b{color:#fff}
+    #printArea .inv.tpl-bold thead th, #printArea .tpl-preview-inner .inv.tpl-bold thead th{background:#111;color:#fff}
+    #printArea .inv.tpl-bold .inv-sum tr.grand td, #printArea .tpl-preview-inner .inv.tpl-bold .inv-sum tr.grand td{font-size:15px;border-top:3px solid #111}
+    #printArea .inv.tpl-minimal .inv-head, #printArea .tpl-preview-inner .inv.tpl-minimal .inv-head{border-bottom:1px solid #cbd5e1;padding-bottom:6px}
+    #printArea .inv.tpl-minimal thead th, #printArea .tpl-preview-inner .inv.tpl-minimal thead th{background:transparent;color:#64748b;border-bottom:1px solid #cbd5e1;font-size:9px}
+    #printArea .inv.tpl-minimal tbody td, #printArea .tpl-preview-inner .inv.tpl-minimal tbody td{border-bottom:1px dotted #e2e8f0}
+    #printArea .inv.tpl-minimal .inv-sum tr.grand td, #printArea .tpl-preview-inner .inv.tpl-minimal .inv-sum tr.grand td{border-top:1px solid #cbd5e1}
+    #printArea .inv.tpl-thermal-bold .inv-firm, #printArea .tpl-preview-inner .inv.tpl-thermal-bold .inv-firm{font-size:16px;font-weight:800}
+    #printArea .inv.tpl-thermal-bold thead th, #printArea .tpl-preview-inner .inv.tpl-thermal-bold thead th{font-weight:800;border-bottom:2px solid #111}
+    #printArea .inv.tpl-thermal-clean .inv-head, #printArea .tpl-preview-inner .inv.tpl-thermal-clean .inv-head{border-bottom:1px solid #999}
+    #printArea .inv.tpl-thermal-clean .inv-meta, #printArea .tpl-preview-inner .inv.tpl-thermal-clean .inv-meta{border-bottom:1px solid #999}
+    #printArea .inv.tpl-t58 .inv-firm{font-size:13px}
+    #printArea .inv.tpl-t58 thead th{font-size:8px;padding:2px 3px}
+    #printArea .inv.tpl-t58 .inv-sum table{width:100%}
+    #printArea .inv.tpl-t58-bold .inv-firm{font-size:14px;font-weight:800}
+    #printArea .inv.tpl-t58-bold thead th{font-weight:800;border-bottom:2px solid #111}
+    #printArea .inv.tpl-t58-clean .inv-head{border-bottom:1px solid #999}
+    #printArea .inv.tpl-t58-clean .inv-meta{border-bottom:1px solid #999}
+    #printArea .tpl-preview-inner .inv.tpl-thermal{max-width:74mm;margin:0 auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px}
+    #printArea .tpl-preview-inner .inv.tpl-thermal .inv-head{display:block;text-align:center;border-bottom:1px dashed #111;padding-bottom:5px}
+    #printArea .tpl-preview-inner .inv.tpl-thermal .inv-right{text-align:center;margin-top:3px}
+    #printArea .tpl-preview-inner .inv.tpl-thermal .inv-meta{display:block;border-bottom:1px dashed #111;padding-bottom:4px}
+    #printArea .tpl-preview-inner .inv.tpl-thermal thead th{background:transparent;color:#111;border-bottom:1px dashed #111}
+    #printArea .tpl-preview-inner .inv.tpl-thermal .inv-sum table{width:100%}
+    #printArea .tpl-preview-inner .inv.tpl-compact{border:1px solid #333;padding:8px}
+    #printArea .tpl-preview-inner .inv.tpl-compact thead th{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
+    #printArea .tpl-preview-inner .inv.tpl-compact tbody td{border:1px solid #cbd5e1}
+
     #printArea td.ser{font-size:9.5px;font-variant-numeric:tabular-nums;word-break:break-word;max-width:110px}
     #printArea .sign{text-align:right;margin-left:auto;margin-top:6px}
     #printArea .sign .sigspace{height:38px}
@@ -664,7 +751,7 @@
 
   <footer>
     <span class="footmsg">Data stays in this browser on this device. Use <b>Backup</b> inside each app to keep a copy.</span>
-    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.44</span><span class="buildtag" id="lastBackupTag"></span></span>
+    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.46</span><span class="buildtag" id="lastBackupTag"></span></span>
   </footer>
 </div>
 
@@ -4079,7 +4166,7 @@ var APPS = {
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) { allowExit = false; keepHash(); pushGuard(); }
   });
-  var BUILD = "v5.4.44 \u00b7 24 Dec 2026";
+  var BUILD = "v5.4.46 \u00b7 24 Dec 2026";
   $("buildTag").textContent = BUILD;
   /* some browsers only allow history changes after the first tap: try again then */
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
