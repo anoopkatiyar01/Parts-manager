@@ -199,7 +199,7 @@
   .buildtag{font-size:11px;color:#94a3b8;font-variant-numeric:tabular-nums}
 
   /* --- phone-first navigation --- */
-  /* desktop (mouse wali screen) par bottom bar nahi; phone/tablet par dikhta hai */
+  /* bottom bar is hidden on desktop (mouse) screens; shown on phone/tablet */
   @media (min-width:900px) and (hover:hover) and (pointer:fine){ .bottomnav{display:none !important} .home{padding-bottom:0} .page{padding-bottom:40px} }
   @media (min-width:1100px){ .bottomnav{display:none !important} .home{padding-bottom:0} .page{padding-bottom:40px} }
   .bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dbe3ec;display:flex;align-items:stretch;z-index:96;padding:4px 0 calc(4px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(15,23,42,.06)}
@@ -353,6 +353,8 @@
   .tpl-preview-inner .inv-sum{display:flex;justify-content:flex-end;margin-top:8px}
   .tpl-preview-inner .inv-sum table{width:220px;margin:0;font-size:10.5px}
   .tpl-preview-inner .inv-sum tr.grand td{border-top:1.5px solid #111;font-weight:800;font-size:12.5px}
+  .tpl-preview-inner .inv-foot{display:flex;justify-content:flex-end;align-items:flex-end;margin-top:22px;font-size:10px;color:#444;gap:20px}
+  .tpl-preview-inner .sign{text-align:right;margin-left:auto;margin-top:6px}
   .tpl-preview-inner .sign .sigspace{height:34px}
   .tpl-preview-inner .sign .sigline{border-top:1px solid #333;padding-top:3px;min-width:150px;display:inline-block}
   .tpl-preview-inner .note{margin-top:10px;font-weight:700;color:#111;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic}
@@ -662,7 +664,7 @@
 
   <footer>
     <span class="footmsg">Data stays in this browser on this device. Use <b>Backup</b> inside each app to keep a copy.</span>
-    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.41</span><span class="buildtag" id="lastBackupTag"></span></span>
+    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.44</span><span class="buildtag" id="lastBackupTag"></span></span>
   </footer>
 </div>
 
@@ -841,14 +843,6 @@
 
     <!-- Profile Section -->
     <div class="set-panel" id="spanel-profile">
-      <div class="card" style="margin-bottom:12px">
-        <h3>Language</h3>
-        <p class="hint2" style="margin:0 0 8px">App ki bhasha — sirf is phone par lagti hai. Har phone par alag rakh sakte hain.</p>
-        <select id="setLang" style="max-width:240px">
-          <option value="en">English</option>
-          <option value="hi">Hinglish</option>
-        </select>
-      </div>
       <div class="card">
         <h3>Shop / Firm Profile</h3>
         <div class="grid2">
@@ -961,7 +955,7 @@
     <div class="set-panel" id="spanel-cloud" hidden>
       <div class="card">
         <h3>Cloud sync (Supabase)</h3>
-        <p class="hint2" style="margin:0 0 10px">Dono phone ek hi data dekhenge. Login ke baad bills, stock, warranty aur settings apne aap sync hote hain — net na ho to baad me.</p>
+        <p class="hint2" style="margin:0 0 10px">Both phones will show the same data. After login, bills, stock, warranty and settings sync automatically — and wait if the net is down.</p>
         <div class="grid2">
           <div><label class="fl" for="setCloudEmail">Email</label><input id="setCloudEmail" type="text" autocomplete="off"></div>
           <div><label class="fl" for="setCloudPass">Password</label><input id="setCloudPass" type="password" autocomplete="off"></div>
@@ -972,7 +966,7 @@
             <div><label class="fl" for="setCloudUrl">Project URL</label><input id="setCloudUrl" type="text" placeholder="https://xxxx.supabase.co"></div>
             <div><label class="fl" for="setCloudKey">Publishable key</label><input id="setCloudKey" type="text" placeholder="sb_publishable_..."></div>
           </div>
-          <p class="hint2" style="margin:6px 0 0">Ye ek baar hi set karna hota hai. Aam taur par ise chhedne ki zaroorat nahi.</p>
+          <p class="hint2" style="margin:6px 0 0">This is set only once. Normally you never need to change it.</p>
         </details>
         <div class="btnrow" style="margin-top:10px">
           <button class="bt primary" type="button" id="setCloudLogin">Login</button>
@@ -1332,125 +1326,6 @@ var APPS = {
   function plain(n) { return num(n).toLocaleString("en-IN", { maximumFractionDigits: 2 }); }
 
   function readKey(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
-  var HI_MAP = {
-    "New bill": "Naya bill", "Sales and stock": "Sales aur stock", "Serial & Warranty": "Serial aur Warranty",
-    "Tyre Rate Manager": "Tyre Rate Manager", "Fibre Parts Manager": "Fibre Parts Manager", "Battery Manager": "Battery Manager",
-    "What would you like to do": "Aap kya karna chahte hain", "Settings": "Settings",
-    "Backup now": "Abhi backup lo", "App": "App",
-    "Bill details": "Bill ki jankari", "Bill no": "Bill no", "Date": "Tareekh",
-    "Customer name": "Gahak ka naam", "Mobile": "Mobile", "Items": "Items", "Item": "Item",
-    "Qty": "Nag", "Rate": "Rate", "Amount": "Raqam",
-    "No items yet. Search above and pick a part.": "Abhi koi item nahi. Upar search karke item chunein.",
-    "Summary": "Jod", "Subtotal": "Subtotal", "Discount (₹)": "Chhoot (₹)", "Total": "Kul",
-    "Save bill": "Bill save karo", "Save & print": "Save aur print", "Clear": "Saaf karo",
-    "Saving a bill reduces stock in the app the item came from.": "Bill save karne par us app me stock kam ho jata hai.",
-    "Bills": "Bills", "Low stock": "Kam stock", "Export Bills CSV (Excel)": "Bills CSV (Excel) nikalo",
-    "All months": "Saare mahine", "Retail + wholesale": "Retail + wholesale",
-    "Newest first": "Naye pehle", "Oldest first": "Purane pehle",
-    "Amount high → low": "Raqam zyada se kam", "Amount low → high": "Raqam kam se zyada",
-    "Customer": "Gahak", "No bills saved yet.": "Abhi koi bill nahi.", "Threshold": "Seema",
-    "Print list": "List print karo", "Where": "Kahan", "Detail": "Detail", "Stock": "Stock",
-    "All stock levels are fine.": "Sab stock theek hai.",
-    "Profile": "Profile", "Billing & GST": "Billing aur GST", "Print Layout": "Print Layout",
-    "Backup & Restore": "Backup aur Restore", "Security": "Security", "Cloud sync": "Cloud sync",
-    "Language": "Bhasha", "Shop / Firm Profile": "Dukaan / Firm ki jankari",
-    "Shop / Firm Name": "Dukaan / Firm ka naam", "Mobile Number": "Mobile number", "Address": "Pata",
-    "Shop GSTIN (optional)": "Dukaan GSTIN (optional)",
-    "Bill Numbering & Defaults": "Bill numbering aur default", "Prefix": "Prefix",
-    "Next bill number": "Agla bill number", "Default price list": "Default rate list",
-    "Tax & Rounding": "Tax aur rounding", "Default GST Rate (%)": "Default GST rate (%)",
-    "Footer line on the bill": "Bill ke neeche wali line",
-    "Columns & Details on Printed Bill": "Print par kya kya dikhe",
-    "Bill Template & Preview": "Bill template aur preview", "Invoice / Bill Template": "Bill template",
-    "Live Template Preview": "Live preview", "Fit": "Fit",
-    "Bulk price update": "Bulk rate badlo", "Open bulk price update": "Bulk rate update kholo",
-    "Inventory Rules": "Stock ke niyam", "Low stock threshold (alert at ≤)": "Kam stock ki seema (alert at ≤)",
-    "Project URL": "Project URL", "Publishable key": "Publishable key",
-    "Email": "Email", "Password": "Password", "Login": "Login", "Sync now": "Abhi sync karo", "Logout": "Logout",
-    "App lock (PIN)": "App lock (PIN)", "New PIN (4 digits)": "Naya PIN (4 ank)", "Confirm PIN": "PIN dobara",
-    "Save PIN": "PIN save karo", "Remove PIN": "PIN hatao", "Trash": "Trash",
-    "Full App Backup & Restore": "Poora backup aur restore", "Last backup:": "Aakhri backup:",
-    "No backup taken yet": "Abhi tak backup nahi liya", "Download Full Backup (.json)": "Poora backup download karo (.json)",
-    "Restore Full Backup": "Backup wapas daalo", "Save settings": "Settings save karo", "Reset to defaults": "Default par le jao",
-    "Expiring in 30 days": "30 din me khatam", "Export CSV": "CSV nikalo",
-    "Warranty Records": "Warranty records", "Type / Brand": "Type / Brand", "Serial No": "Serial no",
-    "Sale / Expiry": "Sale / Expiry", "Status": "Status", "Search": "Search", "Category": "Category",
-    "All items": "Saare items", "Tyres": "Tyre", "Fibre parts": "Fibre parts", "Batteries": "Battery",
-    "Brand": "Brand", "All brands": "Saare brand", "Rate from": "Rate se", "Rate to": "Rate tak",
-    "Sort by": "Sort karo", "Name (A–Z)": "Naam (A–Z)", "Rate low → high": "Rate kam se zyada",
-    "Rate high → low": "Rate zyada se kam", "Clear filters": "Filter saaf karo",
-    "Old rate": "Purana rate", "New rate": "Naya rate", "No item matches this search.": "Is search se koi item nahi mila.",
-    "Apply new rates": "Naye rate lagao", "Warranty record": "Warranty record",
-    "Edit": "Badlo", "Claim / Replace": "Claim / Replace", "Delete": "Delete",
-    "Print": "Print", "Share": "Share", "Repeat": "Repeat", "Share bill": "Bill share karo",
-    "WhatsApp": "WhatsApp", "SMS": "SMS", "Copy bill text": "Bill ka text copy karo",
-    "Download bill file": "Bill file download karo",
-    "Delete warranty record?": "Warranty record delete karein?",
-    "This record will move to Trash and stay there for 30 days.": "Ye record Trash me jayega aur 30 din tak rahega.",
-    "Cancel": "Cancel", "Leave the app?": "App band karein?", "Exit": "Bahao", "Stay": "Raho",
-    "Leave this bill?": "Ye bill chhod dein?", "Save & go back": "Save karke wapas",
-    "Leave without saving": "Bina save kiye niklo", "Stay here": "Yahin raho", "Delete bill?": "Bill delete karein?",
-    "Firm details": "Firm ki jankari", "Firm name": "Firm ka naam",
-    "This name appears on the welcome page and on bills.": "Ye naam welcome page aur bill par aata hai.",
-    "Save": "Save karo", "Add Warranty Record": "Warranty record jodo", "Cancel Edit": "Edit cancel karo",
-    "Item Type": "Item type", "Battery": "Battery", "Tyre": "Tyre", "Other": "Other",
-    "What is it? *": "Kya hai? *", "Brand / Model": "Brand / Model", "Batch / Serial No. *": "Batch / Serial no. *",
-    "Customer Name *": "Gahak ka naam *", "Sale Date (DD-MM-YYYY)": "Sale date (DD-MM-YYYY)",
-    "Warranty (Months)": "Warranty (mahine)", "Active": "Chalu", "Claimed / Replaced": "Claimed / Replaced",
-    "Notes": "Note", "Save Record": "Record save karo", "Home": "Home", "Sales": "Sales", "Warranty": "Warranty",
-    "App locked": "App band hai", "Enter PIN": "PIN daalein", "Unlock": "Kholo",
-    "Advanced — connection settings": "Advanced — connection settings"
-  };
-
-  function translateNode(node) {
-    if (lang() !== "hi") return;
-    var p = node.parentNode;
-    if (p && p.nodeName && /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE)$/.test(p.nodeName)) return;
-    var t = node.nodeValue;
-    if (!t) return;
-    var key = t.trim();
-    if (!key) return;
-    var tr = HI_MAP[key];
-    if (!tr || tr === key) return;          /* same text = koi badlav nahi (warna loop) */
-    node.nodeValue = t.replace(key, tr);
-  }
-
-  function applyLang() {
-    if (lang() !== "hi") return;
-    try {
-      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-      var n;
-      while ((n = w.nextNode())) translateNode(n);
-      Array.prototype.forEach.call(document.querySelectorAll("input[placeholder],textarea[placeholder]"), function (el) {
-        var p = el.getAttribute("placeholder");
-        if (p && HI_MAP[p]) el.setAttribute("placeholder", HI_MAP[p]);
-      });
-    } catch (e) {}
-  }
-
-  function watchLang() {
-    if (lang() !== "hi") return;
-    try {
-      var pending = false;
-      var mo = new MutationObserver(function (muts) {
-        if (pending) return;
-        var again = false;
-        muts.forEach(function (m) {
-          if (m.type === "childList" && m.addedNodes.length) again = true;
-        });
-        if (!again) return;
-        pending = true;
-        setTimeout(function () { pending = false; applyLang(); }, 60);
-      });
-      mo.observe(document.body, { childList: true, subtree: true });
-    } catch (e) {}
-  }
-
-  var K_LANG = "pm.lang";
-  function lang() {
-    try { return localStorage.getItem(K_LANG) === "hi" ? "hi" : "en"; } catch (e) { return "en"; }
-  }
-  function T(en, hi) { return lang() === "hi" ? hi : en; }
 
   function writeKey(k, v) {
     try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return false; }
@@ -1484,7 +1359,7 @@ var APPS = {
   function thermalSize() {
     var s = readKey(K_SET) || {};
     var v = s.thermal || "a4";
-    if (v === "80") v = "58";     /* 80mm hataya gaya: wahi parchi, 58mm me */
+    if (v === "80") v = "58";     /* 80mm removed: same slip, in 58mm */
     return v === "58" ? "58" : "a4";
   }
 
@@ -1882,7 +1757,7 @@ var APPS = {
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
   }
 
-  /* warranty expiry = sale date + months, ek din kam (01/01/2026 + 24m = 31/12/2027) */
+  /* warranty expiry = sale date + months, minus one day (01/01/2026 + 24m = 31/12/2027) */
   function expiryFromDMY(saleDMY, months) {
     var iso = dmyToISO(saleDMY) || todayKey();
     var e = addMonthsISO(iso, months);
@@ -1944,7 +1819,7 @@ var APPS = {
     var cust = $("wCust").value.trim();
     if (!serial || !cust) { toast("Serial No and Customer Name are required"); return; }
     var otherName = $("wOtherType") ? $("wOtherType").value.trim() : "";
-    if ($("wType").value === "Other" && !otherName) { toast(T("Type what the item is", "Other me likhein ki item kya hai")); return; }
+    if ($("wType").value === "Other" && !otherName) { toast("Type what the item is"); return; }
     var saleDMY = $("wDate").value.trim() || todayDMY();
     var saleISO = dmyToISO(saleDMY);
     var saleFormatted = isoToDMY(saleISO);
@@ -2150,8 +2025,8 @@ var APPS = {
     $("wFormTitle").textContent = "Replacement battery";
     $("wResetBtn").hidden = false;
     $("wReplHint").hidden = false;
-    $("wReplHint").textContent = "Old serial " + rw.serial + " ke saath tag hoga. Warranty original sale " +
-      rw.saleDate + " se hi ginegi (expiry " + rw.expiryDate + ").";
+    $("wReplHint").textContent = "Will be tagged with old serial " + rw.serial + ". Warranty stays from the original sale " +
+      rw.saleDate + " (expiry " + rw.expiryDate + ").";
     $("wType").value = rw.type || "Battery";
     if ($("wOtherType")) $("wOtherType").value = rw.customType || "";
     toggleOtherType();
@@ -2178,7 +2053,7 @@ var APPS = {
   $("wvDelete").addEventListener("click", function () {
     if (!viewWarrId) return;
     pendingWarrDel = viewWarrId;
-    $("askWarrText").textContent = T("This record will move to Trash and stay there for 30 days.", "Ye warranty record Trash me chala jayega aur 30 din tak wapas la sakte hain.");
+    $("askWarrText").textContent = "This record will move to Trash and stay there for 30 days.";
     $("askWarr").hidden = false;
   });
   $("askWarrStay").addEventListener("click", function () { $("askWarr").hidden = true; pendingWarrDel = null; });
@@ -2238,8 +2113,8 @@ var APPS = {
       $("wFormTitle").textContent = "Replacement battery";
       $("wResetBtn").hidden = false;
       $("wReplHint").hidden = false;
-      $("wReplHint").textContent = "Old serial " + rw.serial + " ke saath tag hoga. Warranty original sale " +
-        rw.saleDate + " se hi ginegi (expiry " + rw.expiryDate + ").";
+      $("wReplHint").textContent = "Will be tagged with old serial " + rw.serial + ". Warranty stays from the original sale " +
+        rw.saleDate + " (expiry " + rw.expiryDate + ").";
       $("wType").value = rw.type || "Battery";
       $("wBrand").value = rw.brand || "";
       $("wSerial").value = "";
@@ -2572,7 +2447,7 @@ var APPS = {
       if (!db || !Array.isArray(db.entries)) return;
       var e = db.entries.filter(function (x) { return x.id === l.id; })[0];
       if (!e) return;
-      /* stock negative bhi ja sakta hai (strict setting off ho to) */
+      /* stock can go negative too (when the strict setting is off) */
       e.stock = Math.round(num(e.stock) + sign * l.qty);
       e.updated = new Date().toISOString();
       touched = true;
@@ -2608,7 +2483,7 @@ var APPS = {
       if (box) { box.focus(); box.style.borderColor = "#b91c1c"; box.style.boxShadow = "0 0 0 3px rgba(185,28,28,.15)"; }
       return;
     }
-    /* stock se zyada bill na bane (setting se on/off) */
+    /* do not bill more than stock (on/off from settings) */
     if (settings().strictStock !== false) {
       var need = {};
       bill.lines.forEach(function (l) {
@@ -2632,7 +2507,7 @@ var APPS = {
       if (bad) {
         var cat = catalog().filter(function (c) { return c.src === bad.src && c.id === bad.id; })[0];
         var nm = (cat && cat.title) || "item";
-        toast(T("Only " + bad.have + " in stock — cannot bill " + bad.need + " of " + nm, "Stock me sirf " + bad.have + " hai — " + nm + " ke " + bad.need + " bill nahi ban sakte"));
+        toast("Only " + bad.have + " in stock — cannot bill " + bad.need + " of " + nm);
         return;
       }
     }
@@ -3174,7 +3049,7 @@ var APPS = {
     if (!rec) return;
     writeKey(K_BILLS, bills().filter(function (b) { return b.id !== id; }));
     pushTrash("bill", rec);
-    /* is bill ki warranty records bhi trash me, taaki restore par wapas aayein */
+    /* this bill warranty records also go to trash, so restore brings them back */
     warranties().filter(function (w) { return String(w.note || "") === "Bill " + rec.no; })
       .forEach(function (w) {
         var a = trashItems();
@@ -3217,7 +3092,7 @@ var APPS = {
     writeKey(K_FIRM, f);
     closeFirm();
     paintFirm();
-    toast("Firm details save ho gayi");
+    toast("Firm details saved");
   });
 
   $("bSearch").addEventListener("input", renderResults);
@@ -3391,7 +3266,7 @@ var APPS = {
     } catch (e) { saved = false; }
 
     if (!saved) {
-      /* kuch viewers blob download rok dete hain: data URL se kholne ki koshish */
+      /* some viewers block blob downloads: try opening via data URL */
       try { window.open("data:application/json;charset=utf-8," + encodeURIComponent(text), "_blank"); saved = true; } catch (e) {}
     }
 
@@ -3399,7 +3274,7 @@ var APPS = {
     paintBackupReminder();
     paintLastBackup();
     refreshHome();
-    toast(saved ? T("Backup file saved · " + name, "Backup file save ho gayi · " + name) : T("Backup ready, but the file could not be saved", "Backup ready hai, par file save nahi ho payi"));
+    toast(saved ? "Backup file saved · " + name : "Backup ready, but the file could not be saved");
   }
 
   function fullRestoreFromFile(file) {
@@ -3641,7 +3516,7 @@ var APPS = {
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (!$("askExit").hidden || !$("askBill").hidden) return;
-    if (view === "home") return;      /* home par Esc se kuch band nahi hota */
+    if (view === "home") return;      /* on home, Esc closes nothing */
     e.preventDefault();
     if (view === "warrview") { openWarranty(); return; }
     if (view === "bulk") { openSettings(); return; }
@@ -3726,8 +3601,8 @@ var APPS = {
   function paintCloudStatus() {
     if (!$("setCloudStatus")) return;
     var c = cloudCfg();
-    if (!c.token) { $("setCloudStatus").textContent = T("Not logged in.", "Logged in nahi hain."); return; }
-    var when = c.lastSync ? new Date(c.lastSync).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "abhi tak nahi";
+    if (!c.token) { $("setCloudStatus").textContent = "Not logged in."; return; }
+    var when = c.lastSync ? new Date(c.lastSync).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "never";
     $("setCloudStatus").textContent = "Logged in: " + c.email + " · Last sync: " + when;
   }
 
@@ -3745,7 +3620,7 @@ var APPS = {
     var key = ($("setCloudKey").value || c.key).trim();
     var email = ($("setCloudEmail").value || "").trim();
     var pass = ($("setCloudPass").value || "").trim();
-    if (!url || !key || !email || !pass) { toast(T("Fill URL, key, email and password", "URL, key, email aur password sab bharein")); return; }
+    if (!url || !key || !email || !pass) { toast("Fill URL, key, email and password"); return; }
     $("setCloudStatus").textContent = "Logging in…";
     fetch(url + "/auth/v1/token?grant_type=password", {
       method: "POST",
@@ -3767,7 +3642,7 @@ var APPS = {
 
   function cloudSync(silent) {
     var c = cloudCfg();
-    if (!c.token) { if (!silent) toast(T("Log in first", "Pehle login karein")); return; }
+    if (!c.token) { if (!silent) toast("Log in first"); return; }
     var dirty = readKey(K_DIRTY) || {};
     var meta = readKey(K_SYNC_META) || {};
     var rows = [], stamps = {};
@@ -3775,9 +3650,8 @@ var APPS = {
       if (!dirty[k]) return;
       var v = readKey(k);
       if (v === null || v === undefined) return;
-      var stamp = new Date().toISOString();
-      rows.push({ id: k, data: v, updated_at: stamp });
-      stamps[k] = stamp;
+      rows.push({ id: k, data: v });
+      stamps[k] = true;
     });
 
     var p = Promise.resolve();
@@ -3806,15 +3680,14 @@ var APPS = {
         throw new Error("pull " + r.status + " — " + String(msg).slice(0, 160));
       });
     }).then(function (all) {
-      Object.keys(stamps).forEach(function (k) { meta[k] = stamps[k]; });
       var applied = 0;
       (all || []).forEach(function (row) {
         if (SYNC_KEYS.indexOf(row.id) === -1) return;
-        var remoteT = Date.parse(row.updated_at) || 0;
-        var localT = meta[row.id] ? (Date.parse(meta[row.id]) || 0) : 0;
-        if (localT && remoteT <= localT) return;
-        /* pehli baar (koi meta nahi) → server ka data hi le lo */
-        if (dirty[row.id] && localT) return;
+        /* for what we just pushed, set meta from the server time */
+        if (stamps[row.id]) { meta[row.id] = row.updated_at; return; }
+        /* compare only by the server timestamp — phone clock difference does not matter */
+        if (meta[row.id] === row.updated_at) return;
+        if (dirty[row.id]) return;
         try { localStorage.setItem(row.id, JSON.stringify(row.data)); } catch (e) {}
         meta[row.id] = row.updated_at;
         applied++;
@@ -3829,7 +3702,7 @@ var APPS = {
         refreshHome();
       }
       paintCloudStatus();
-      if (!silent) toast(applied ? T(applied + " data sets synced", applied + " data set sync hue") : T("Synced", "Sync ho gaya"));
+      if (!silent) toast(applied ? applied + " data sets synced" : "Synced");
     }).catch(function (e) {
       paintCloudStatus();
       if ($("setCloudStatus")) $("setCloudStatus").textContent = "Sync fail: " + e.message;
@@ -3868,7 +3741,7 @@ var APPS = {
     var a = purgeTrash(), el = $("trashList");
     if (!el) return;
     if (!a.length) {
-      el.innerHTML = '<p class="hint2" style="margin:0">Trash khaali hai. Delete kiye bills aur warranty records 30 din tak yahan rehte hain.</p>';
+      el.innerHTML = '<p class="hint2" style="margin:0">Trash is empty. Deleted bills and warranty records stay here for 30 days.</p>';
       return;
     }
     var billsT = [], warrT = [];
@@ -3891,7 +3764,7 @@ var APPS = {
       }
       return '<div class="srow" style="align-items:center;gap:10px">' +
         "<div><b>" + title + '</b><div class="muted" style="font-size:11px">' + sub +
-        " · deleted " + when + " · " + (left > 0 ? left + " din baaki" : "aaj khatam") + "</div></div>" +
+        " · deleted " + when + " · " + (left > 0 ? left + " days left" : "expires today") + "</div></div>" +
         '<button class="bt sm" type="button" data-restore="' + it.i + '">Restore</button></div>';
     }
 
@@ -3930,7 +3803,7 @@ var APPS = {
     adjustStock(t.rec.lines || [], -1);
     a.splice(i, 1);
 
-    /* is bill ke warranty records bhi trash se wapas */
+    /* bring back this bill warranty records from trash too */
     var back = 0;
     a = a.filter(function (x) {
       if ((x.kind || "bill") === "warranty" && x.billNo && x.billNo === t.rec.no) {
@@ -4078,21 +3951,13 @@ var APPS = {
     setTimeout(function () { fillTplSelect(); renderTplPreview(); }, 30);
   });
 
-  /* print detail tickboxes: turant preview me dikhe */
+  /* print detail tickboxes: take effect in the preview immediately */
   Array.prototype.forEach.call(document.querySelectorAll('#spanel-print input[type="checkbox"]'), function (cb) {
     cb.addEventListener("change", function () {
       writeKey(K_SET, readSettingsForm());
       renderTplPreview();
     });
   });
-
-  if ($("setLang")) {
-    $("setLang").value = lang();
-    $("setLang").addEventListener("change", function () {
-      try { localStorage.setItem(K_LANG, this.value); } catch (e) {}
-      location.reload();
-    });
-  }
 
   $("setSave").addEventListener("click", function () {
     writeKey(K_SET, readSettingsForm());
@@ -4202,7 +4067,7 @@ var APPS = {
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    /* dialogs pehle; page navigation ka kaam dusra handler karta hai (ek page peeche) */
+    /* dialogs first; page navigation is handled by the other handler (one page back) */
     if (!$("askExit").hidden) { $("askExit").hidden = true; return; }
     if (!$("askBill").hidden) { $("askBill").hidden = true; return; }
     if (!$("firmModal").hidden) { closeFirm(); return; }
@@ -4214,7 +4079,7 @@ var APPS = {
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) { allowExit = false; keepHash(); pushGuard(); }
   });
-  var BUILD = "v5.4.41 \u00b7 24 Dec 2026";
+  var BUILD = "v5.4.44 \u00b7 24 Dec 2026";
   $("buildTag").textContent = BUILD;
   /* some browsers only allow history changes after the first tap: try again then */
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
@@ -4225,9 +4090,6 @@ var APPS = {
   $("setCloudOut").addEventListener("click", cloudLogout);
   window.addEventListener("online", function () { if (cloudCfg().token) cloudSync(true); });
   setInterval(function () { if (cloudCfg().token) cloudSync(true); }, 60000);
-
-  applyLang();
-  watchLang();
 
   setNav("home");
   refreshHome();
