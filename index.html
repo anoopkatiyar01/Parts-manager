@@ -751,7 +751,7 @@
 
   <footer>
     <span class="footmsg">Data stays in this browser on this device. Use <b>Backup</b> inside each app to keep a copy.</span>
-    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.46</span><span class="buildtag" id="lastBackupTag"></span></span>
+    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.47</span><span class="buildtag" id="lastBackupTag"></span></span>
   </footer>
 </div>
 
@@ -926,6 +926,7 @@
       <button type="button" class="set-tab" data-stab="backup" aria-selected="false">Backup &amp; Restore</button>
       <button type="button" class="set-tab" data-stab="security" aria-selected="false">Security</button>
       <button type="button" class="set-tab" data-stab="cloud" aria-selected="false">Cloud sync</button>
+      <button type="button" class="set-tab" data-stab="users" aria-selected="false" id="tabUsers">Users &amp; roles</button>
     </div>
 
     <!-- Profile Section -->
@@ -1035,6 +1036,31 @@
           <input id="setTh" type="number" min="0" step="1">
         </div>
         <p class="hint2">Items with stock at or below this number appear in the Low Stock list under Sales and stock.</p>
+      </div>
+    </div>
+
+    <!-- Users & roles -->
+    <div class="set-panel" id="spanel-users" hidden>
+      <div class="card">
+        <h3>Users &amp; roles</h3>
+        <p class="hint2" style="margin:0 0 10px">Har email ke saamne uska role chunein. Role badalne par agle login par lagu hoga.</p>
+        <div id="usersList"></div>
+        <div class="grid2" style="margin-top:12px">
+          <div><label class="fl" for="newUserEmail">New user email</label><input id="newUserEmail" type="text" placeholder="name@gmail.com" autocomplete="off"></div>
+          <div><label class="fl" for="newUserRole">Role</label>
+            <select id="newUserRole">
+              <option value="staff">Staff</option>
+              <option value="staffstock">Staff + Stock</option>
+              <option value="view">View only</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+        </div>
+        <div class="btnrow" style="margin-top:10px">
+          <button class="bt primary" type="button" id="userAdd">Add user</button>
+          <button class="bt" type="button" id="usersRefresh">Refresh</button>
+        </div>
+        <p class="hint2" id="usersMsg" style="margin:10px 0 0"></p>
       </div>
     </div>
 
@@ -1743,6 +1769,7 @@ var APPS = {
     } catch (e) {
       frame.srcdoc = html;
     }
+    setTimeout(applyRoleToFrame, 60);
   }
   function clearFrame() {
     try {
@@ -3435,7 +3462,7 @@ var APPS = {
     Array.prototype.forEach.call($("setTabs").children, function (x) {
       x.setAttribute("aria-selected", x === b ? "true" : "false");
     });
-    ["profile", "billing", "print", "stock", "backup", "security", "cloud"].forEach(function (id) {
+    ["profile", "billing", "print", "stock", "backup", "security", "cloud", "users"].forEach(function (id) {
       var p = $("spanel-" + id);
       if (p) p.hidden = (id !== tab);
     });
@@ -3680,6 +3707,69 @@ var APPS = {
     try { localStorage.setItem(K_DIRTY, JSON.stringify(d)); } catch (e) {}
   }
 
+  var K_ROLE = "pm.role";
+  var ROLE_NAMES = { admin: "Admin", staffstock: "Staff + Stock", staff: "Staff", view: "View only" };
+
+  function myRole() {
+    var c = cloudCfg();
+    if (!c.token) return "admin";          /* local use, no cloud login */
+    var r = readKey(K_ROLE) || {};
+    return r.email === c.email ? (r.role || "view") : "view";
+  }
+
+  function fetchRole() {
+    var c = cloudCfg();
+    if (!c.token || !c.email) { applyRole(); return Promise.resolve(); }
+    return fetch(c.url + "/rest/v1/shop_roles?email=eq." + encodeURIComponent(c.email) + "&select=role",
+      { headers: cloudHdr(c.token) })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var role = (rows && rows[0] && rows[0].role) || "view";
+        writeKey(K_ROLE, { email: c.email, role: role });
+        applyRole();
+      }).catch(function () { applyRole(); });
+  }
+
+  function applyRole() {
+    var r = myRole();
+    document.body.setAttribute("data-role", r);
+    var admin = r === "admin";
+    var canStock = admin || r === "staffstock";
+    var canEditBill = admin || r === "staffstock";
+    if ($("openSettings")) $("openSettings").style.display = admin ? "" : "none";
+    if ($("openBulk")) $("openBulk").style.display = admin ? "" : "none";
+    if ($("bvEdit")) $("bvEdit").style.display = canEditBill ? "" : "none";
+    if ($("bvDelete")) $("bvDelete").style.display = canEditBill ? "" : "none";
+    if ($("backupReminder")) $("backupReminder").style.display = (r === "view") ? "none" : "";
+    if ($("tabUsers")) $("tabUsers").style.display = admin ? "" : "none";
+    /* view only: no new bill, no adding warranty */
+    if ($("openBill")) $("openBill").style.display = (r === "view") ? "none" : "";
+    if ($("addWarrBtn")) $("addWarrBtn").style.display = (r === "view") ? "none" : "";
+    applyRoleToFrame();
+  }
+
+  function applyRoleToFrame() {
+    try {
+      var d = frame.contentDocument;
+      if (!d || !d.body) return;
+      var r = myRole();
+      var hideP = (r === "staff" || r === "view");
+      d.body.classList.toggle("hide-purchase", hideP);
+      d.body.classList.toggle("hide-wholesale", hideP);
+      var st = d.getElementById("pmRoleStyle");
+      if (!st) { st = d.createElement("style"); st.id = "pmRoleStyle"; d.head.appendChild(st); }
+      if (r === "view") {
+        st.textContent = "#addBtn,#backupBtn,#restoreBtn,#exportBtn,.acts,.stkbtns,#hidePurchaseList,#hidePurchasePrint,#hideWholesaleList,#hideWholesalePrint{display:none!important}";
+      } else if (r === "staff") {
+        st.textContent = ".stkbtns{display:none!important}";
+      } else if (r === "staffstock") {
+        st.textContent = "";
+      } else {
+        st.textContent = "";
+      }
+    } catch (e) {}
+  }
+
   function cloudHdr(tok) {
     var c = cloudCfg();
     return { "apikey": c.key, "Authorization": "Bearer " + (tok || c.key), "Content-Type": "application/json" };
@@ -3720,7 +3810,7 @@ var APPS = {
       writeKey(K_CLOUD, { url: url, key: key, email: email, token: res.j.access_token, lastSync: "" });
       $("setCloudPass").value = "";
       toast("Logged in · " + email);
-      cloudSync(true);
+      fetchRole().then(function () { cloudSync(true); });
     }).catch(function (e) {
       $("setCloudStatus").textContent = "Login failed: " + e.message;
       toast("Login failed");
@@ -3795,6 +3885,75 @@ var APPS = {
       if ($("setCloudStatus")) $("setCloudStatus").textContent = "Sync fail: " + e.message;
       if (!silent) toast("Sync fail: " + e.message);
     });
+  }
+
+  function paintUsers(rows) {
+    var el = $("usersList");
+    if (!el) return;
+    if (!rows || !rows.length) { el.innerHTML = '<p class="hint2" style="margin:0">No users yet.</p>'; return; }
+    el.innerHTML = rows.map(function (u) {
+      var opts = ["admin", "staffstock", "staff", "view"].map(function (r) {
+        return '<option value="' + r + '"' + (u.role === r ? " selected" : "") + ">" + ROLE_NAMES[r] + "</option>";
+      }).join("");
+      return '<div class="srow" style="align-items:center;gap:8px">' +
+        "<div style='flex:1;min-width:0;word-break:break-all'><b>" + esc(u.email) + "</b></div>" +
+        '<select data-role-email="' + esc(u.email) + '" style="max-width:150px">' + opts + "</select>" +
+        '<button class="bt sm danger" type="button" data-user-del="' + esc(u.email) + '">Remove</button></div>';
+    }).join("");
+  }
+
+  function loadUsers() {
+    var c = cloudCfg();
+    if (!c.token) { paintUsers([]); if ($("usersMsg")) $("usersMsg").textContent = "Log in to Cloud sync first."; return; }
+    if (myRole() !== "admin") { paintUsers([]); if ($("usersMsg")) $("usersMsg").textContent = "Only admin can see this."; return; }
+    fetch(c.url + "/rest/v1/shop_roles?select=email,role&order=email.asc", { headers: cloudHdr(c.token) })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) { paintUsers(rows); if ($("usersMsg")) $("usersMsg").textContent = rows.length + " user(s)"; })
+      .catch(function (e) { if ($("usersMsg")) $("usersMsg").textContent = "Could not load users"; });
+  }
+
+  function saveUserRole(email, role) {
+    var c = cloudCfg();
+    if (!c.token) return;
+    fetch(c.url + "/rest/v1/shop_roles", {
+      method: "POST",
+      headers: Object.assign({ "Prefer": "resolution=merge-duplicates" }, cloudHdr(c.token)),
+      body: JSON.stringify([{ email: email, role: role, updated_at: new Date().toISOString() }])
+    }).then(function (r) {
+      if (!r.ok) throw new Error("save " + r.status);
+      toast("Role saved for " + email);
+      loadUsers();
+    }).catch(function (e) { toast("Could not save role: " + e.message); });
+  }
+
+  function removeUser(email) {
+    var c = cloudCfg();
+    if (!c.token) return;
+    fetch(c.url + "/rest/v1/shop_roles?email=eq." + encodeURIComponent(email), {
+      method: "DELETE", headers: cloudHdr(c.token)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("delete " + r.status);
+      toast("User removed: " + email);
+      loadUsers();
+    }).catch(function (e) { toast("Could not remove: " + e.message); });
+  }
+
+  if ($("usersList")) {
+    $("usersList").addEventListener("change", function (e) {
+      var sel = e.target.closest("[data-role-email]");
+      if (sel) saveUserRole(sel.getAttribute("data-role-email"), sel.value);
+    });
+    $("usersList").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-user-del]");
+      if (b) removeUser(b.getAttribute("data-user-del"));
+    });
+    $("userAdd").addEventListener("click", function () {
+      var email = ($("newUserEmail").value || "").trim().toLowerCase();
+      if (!email || email.indexOf("@") === -1) { toast("Enter a valid email"); return; }
+      saveUserRole(email, $("newUserRole").value);
+      $("newUserEmail").value = "";
+    });
+    $("usersRefresh").addEventListener("click", loadUsers);
   }
 
   function cloudLogout() {
@@ -4166,7 +4325,7 @@ var APPS = {
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) { allowExit = false; keepHash(); pushGuard(); }
   });
-  var BUILD = "v5.4.46 \u00b7 24 Dec 2026";
+  var BUILD = "v5.4.47 \u00b7 24 Dec 2026";
   $("buildTag").textContent = BUILD;
   /* some browsers only allow history changes after the first tap: try again then */
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
@@ -4178,13 +4337,15 @@ var APPS = {
   window.addEventListener("online", function () { if (cloudCfg().token) cloudSync(true); });
   setInterval(function () { if (cloudCfg().token) cloudSync(true); }, 60000);
 
+  applyRole();
+  fetchRole();
   setNav("home");
   refreshHome();
   renderLines();
   purgeTrash();
   migrateExpiryRule();
   showLockIfNeeded();
-  window.__pm = { firm: firm, catalog: catalog, bills: bills, lowItems: lowItems, inWords: inWords, billPrintHTML: billPrintHTML };
+  window.__pm = { firm: firm, catalog: catalog, bills: bills, lowItems: lowItems, inWords: inWords, billPrintHTML: billPrintHTML, myRole: myRole, fetchRole: fetchRole, applyRole: applyRole };
 })();
 </script>
 </body>
