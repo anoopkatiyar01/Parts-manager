@@ -658,7 +658,7 @@
 
   <footer>
     <span class="footmsg">Data stays in this browser on this device. Use <b>Backup</b> inside each app to keep a copy.</span>
-    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.36</span><span class="buildtag" id="lastBackupTag"></span></span>
+    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.37</span><span class="buildtag" id="lastBackupTag"></span></span>
   </footer>
 </div>
 
@@ -832,6 +832,7 @@
       <button type="button" class="set-tab" data-stab="stock" aria-selected="false">Stock</button>
       <button type="button" class="set-tab" data-stab="backup" aria-selected="false">Backup &amp; Restore</button>
       <button type="button" class="set-tab" data-stab="security" aria-selected="false">Security</button>
+      <button type="button" class="set-tab" data-stab="cloud" aria-selected="false">Cloud sync</button>
     </div>
 
     <!-- Profile Section -->
@@ -940,6 +941,26 @@
           <input id="setTh" type="number" min="0" step="1">
         </div>
         <p class="hint2">Items with stock at or below this number appear in the Low Stock list under Sales and stock.</p>
+      </div>
+    </div>
+
+    <!-- Cloud sync -->
+    <div class="set-panel" id="spanel-cloud" hidden>
+      <div class="card">
+        <h3>Cloud sync (Supabase)</h3>
+        <p class="hint2" style="margin:0 0 10px">Dono phone ek hi data dekhenge. Login ke baad bills, stock, warranty aur settings apne aap sync hote hain — net na ho to baad me.</p>
+        <div class="grid2">
+          <div><label class="fl" for="setCloudUrl">Project URL</label><input id="setCloudUrl" type="text" placeholder="https://xxxx.supabase.co"></div>
+          <div><label class="fl" for="setCloudKey">Publishable key</label><input id="setCloudKey" type="text" placeholder="sb_publishable_..."></div>
+          <div><label class="fl" for="setCloudEmail">Email</label><input id="setCloudEmail" type="text" autocomplete="off"></div>
+          <div><label class="fl" for="setCloudPass">Password</label><input id="setCloudPass" type="password" autocomplete="off"></div>
+        </div>
+        <div class="btnrow" style="margin-top:10px">
+          <button class="bt primary" type="button" id="setCloudLogin">Login</button>
+          <button class="bt" type="button" id="setCloudSync">Sync now</button>
+          <button class="bt danger" type="button" id="setCloudOut">Logout</button>
+        </div>
+        <p class="hint2" id="setCloudStatus" style="margin:10px 0 0"></p>
       </div>
     </div>
 
@@ -1292,7 +1313,11 @@ var APPS = {
   function plain(n) { return num(n).toLocaleString("en-IN", { maximumFractionDigits: 2 }); }
 
   function readKey(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
-  function writeKey(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function writeKey(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return false; }
+    try { markDirty(k); } catch (e) {}
+    return true;
+  }
 
   /* ---------- firm ---------- */
   function firm() {
@@ -1684,6 +1709,7 @@ var APPS = {
     renderTrash();
     paintPinStatus();
     if ($("setThermal")) $("setThermal").value = thermalSize();
+    fillCloudForm();
     fillTplSelect();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -3308,7 +3334,7 @@ var APPS = {
     Array.prototype.forEach.call($("setTabs").children, function (x) {
       x.setAttribute("aria-selected", x === b ? "true" : "false");
     });
-    ["profile", "billing", "print", "stock", "backup", "security"].forEach(function (id) {
+    ["profile", "billing", "print", "stock", "backup", "security", "cloud"].forEach(function (id) {
       var p = $("spanel-" + id);
       if (p) p.hidden = (id !== tab);
     });
@@ -3528,6 +3554,137 @@ var APPS = {
   $("setThermal").addEventListener("input", onSizeChange);
   $("setBillTpl").addEventListener("focus", fillTplSelect);
   $("setBillTpl").addEventListener("mousedown", fillTplSelect);
+
+  /* ---------- cloud sync (Supabase) ---------- */
+  var K_CLOUD = "pm.cloud", K_DIRTY = "pm.dirty", K_SYNC_META = "pm.syncMeta";
+  var SYNC_KEYS = ["pm.bills", "pm.warranties", "tyreRates.v1", "fibreParts.v1", "batteries.v1", "pm.settings", "pm.firm"];
+  var CLOUD_URL_DEFAULT = "https://dddwltbtgdosigfrfucr.supabase.co";
+  var CLOUD_KEY_DEFAULT = "sb_publishable_O-iipqx3eeHyo8ljfMvPVQ_3l7FeB47";
+
+  function cloudCfg() {
+    var c = readKey(K_CLOUD) || {};
+    return {
+      url: String(c.url || CLOUD_URL_DEFAULT).replace(/\/+$/, ""),
+      key: String(c.key || CLOUD_KEY_DEFAULT),
+      email: c.email || "",
+      token: c.token || "",
+      lastSync: c.lastSync || ""
+    };
+  }
+
+  function markDirty(k) {
+    if (SYNC_KEYS.indexOf(k) === -1) return;
+    var d = readKey(K_DIRTY) || {};
+    d[k] = new Date().toISOString();
+    try { localStorage.setItem(K_DIRTY, JSON.stringify(d)); } catch (e) {}
+  }
+
+  function cloudHdr(tok) {
+    var c = cloudCfg();
+    return { "apikey": c.key, "Authorization": "Bearer " + (tok || c.key), "Content-Type": "application/json" };
+  }
+
+  function paintCloudStatus() {
+    if (!$("setCloudStatus")) return;
+    var c = cloudCfg();
+    if (!c.token) { $("setCloudStatus").textContent = "Logged in nahi hain."; return; }
+    var when = c.lastSync ? new Date(c.lastSync).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "abhi tak nahi";
+    $("setCloudStatus").textContent = "Logged in: " + c.email + " · Last sync: " + when;
+  }
+
+  function fillCloudForm() {
+    var c = cloudCfg();
+    if ($("setCloudUrl") && !$("setCloudUrl").value) $("setCloudUrl").value = c.url;
+    if ($("setCloudKey") && !$("setCloudKey").value) $("setCloudKey").value = c.key;
+    if ($("setCloudEmail") && !$("setCloudEmail").value) $("setCloudEmail").value = c.email;
+    paintCloudStatus();
+  }
+
+  function cloudLogin() {
+    var c = cloudCfg();
+    var url = ($("setCloudUrl").value || c.url).trim().replace(/\/+$/, "");
+    var key = ($("setCloudKey").value || c.key).trim();
+    var email = ($("setCloudEmail").value || "").trim();
+    var pass = ($("setCloudPass").value || "").trim();
+    if (!url || !key || !email || !pass) { toast("URL, key, email aur password sab bharein"); return; }
+    $("setCloudStatus").textContent = "Logging in…";
+    fetch(url + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { "apikey": key, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, password: pass })
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+    }).then(function (res) {
+      if (!res.ok || !res.j.access_token) throw new Error((res.j && (res.j.error_description || res.j.msg || res.j.message)) || "Login failed");
+      writeKey(K_CLOUD, { url: url, key: key, email: email, token: res.j.access_token, lastSync: "" });
+      $("setCloudPass").value = "";
+      toast("Logged in · " + email);
+      cloudSync(true);
+    }).catch(function (e) {
+      $("setCloudStatus").textContent = "Login failed: " + e.message;
+      toast("Login failed");
+    });
+  }
+
+  function cloudSync(silent) {
+    var c = cloudCfg();
+    if (!c.token) { if (!silent) toast("Pehle login karein"); return; }
+    var dirty = readKey(K_DIRTY) || {};
+    var meta = readKey(K_SYNC_META) || {};
+    var rows = [], stamps = {};
+    SYNC_KEYS.forEach(function (k) {
+      if (!dirty[k]) return;
+      var v = readKey(k);
+      if (v === null || v === undefined) return;
+      var stamp = new Date().toISOString();
+      rows.push({ id: k, data: v, updated_at: stamp });
+      stamps[k] = stamp;
+    });
+
+    var p = Promise.resolve();
+    if (rows.length) {
+      p = fetch(c.url + "/rest/v1/shop_data", {
+        method: "POST",
+        headers: Object.assign({ "Prefer": "resolution=merge-duplicates" }, cloudHdr(c.token)),
+        body: JSON.stringify(rows)
+      }).then(function (r) { if (!r.ok) throw new Error("push " + r.status); });
+    }
+
+    return p.then(function () {
+      return fetch(c.url + "/rest/v1/shop_data?select=id,data,updated_at", { headers: cloudHdr(c.token) });
+    }).then(function (r) {
+      if (!r.ok) throw new Error("pull " + r.status);
+      return r.json();
+    }).then(function (all) {
+      Object.keys(stamps).forEach(function (k) { meta[k] = stamps[k]; });
+      var applied = 0;
+      (all || []).forEach(function (row) {
+        if (SYNC_KEYS.indexOf(row.id) === -1) return;
+        if (dirty[row.id]) return;
+        if (meta[row.id] && String(row.updated_at) <= String(meta[row.id])) return;
+        try { localStorage.setItem(row.id, JSON.stringify(row.data)); } catch (e) {}
+        meta[row.id] = row.updated_at;
+        applied++;
+      });
+      try { localStorage.setItem(K_SYNC_META, JSON.stringify(meta)); localStorage.setItem(K_DIRTY, "{}"); } catch (e) {}
+      var c2 = cloudCfg();
+      c2.lastSync = new Date().toISOString();
+      try { localStorage.setItem(K_CLOUD, JSON.stringify(c2)); } catch (e) {}
+      if (applied) { frameDirty = true; refreshHome(); }
+      paintCloudStatus();
+      if (!silent) toast(applied ? applied + " data set sync hue" : "Sync ho gaya");
+    }).catch(function (e) {
+      paintCloudStatus();
+      if (!silent) toast("Sync fail: " + e.message);
+    });
+  }
+
+  function cloudLogout() {
+    var c = cloudCfg();
+    writeKey(K_CLOUD, { url: c.url, key: c.key, email: "", token: "", lastSync: "" });
+    paintCloudStatus();
+    toast("Logged out");
+  }
 
   /* ---------- trash ---------- */
   var K_TRASH = "pm.trash";
@@ -3874,12 +4031,18 @@ var APPS = {
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) { allowExit = false; keepHash(); pushGuard(); }
   });
-  var BUILD = "v5.4.36 \u00b7 24 Dec 2026";
+  var BUILD = "v5.4.37 \u00b7 24 Dec 2026";
   $("buildTag").textContent = BUILD;
   /* some browsers only allow history changes after the first tap: try again then */
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
     window.addEventListener(ev, function () { ensureGuard(); }, { passive: true });
   });
+  $("setCloudLogin").addEventListener("click", cloudLogin);
+  $("setCloudSync").addEventListener("click", function () { cloudSync(false); });
+  $("setCloudOut").addEventListener("click", cloudLogout);
+  window.addEventListener("online", function () { if (cloudCfg().token) cloudSync(true); });
+  setInterval(function () { if (cloudCfg().token) cloudSync(true); }, 60000);
+
   setNav("home");
   refreshHome();
   renderLines();
