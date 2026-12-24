@@ -751,7 +751,7 @@
 
   <footer>
     <span class="footmsg">Data stays in this browser on this device. Use <b>Backup</b> inside each app to keep a copy.</span>
-    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.51</span><span class="buildtag" id="lastBackupTag"></span></span>
+    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.53</span><span class="buildtag" id="lastBackupTag"></span></span>
   </footer>
 </div>
 
@@ -1043,23 +1043,8 @@
     <div class="set-panel" id="spanel-users" hidden>
       <div class="card">
         <h3>Users &amp; roles</h3>
-        <p class="hint2" style="margin:0 0 10px">Har email ke saamne uska role chunein. Role badalne par agle login par lagu hoga.</p>
+        <p class="hint2" style="margin:0 0 10px">Change the role for an existing user. The change applies on their next login.</p>
         <div id="usersList"></div>
-        <div class="grid2" style="margin-top:12px">
-          <div><label class="fl" for="newUserEmail">New user email</label><input id="newUserEmail" type="text" placeholder="name@gmail.com" autocomplete="off"></div>
-          <div><label class="fl" for="newUserRole">Role</label>
-            <select id="newUserRole">
-              <option value="staff">Staff</option>
-              <option value="staffstock">Staff + Stock</option>
-              <option value="view">View only</option>
-              <option value="admin">Admin</option>
-            </select>
-          </div>
-        </div>
-        <div class="btnrow" style="margin-top:10px">
-          <button class="bt primary" type="button" id="userAdd">Add user</button>
-          <button class="bt" type="button" id="usersRefresh">Refresh</button>
-        </div>
         <p class="hint2" id="usersMsg" style="margin:10px 0 0"></p>
       </div>
     </div>
@@ -1839,7 +1824,6 @@ var APPS = {
     if ($("setThermal")) $("setThermal").value = thermalSize();
     fillCloudForm();
     fillTplSelect();
-    /* non-admin: sirf Cloud sync tab dikhta hai, use hi kholo */
     if (myRole() !== "admin") {
       var ct = document.querySelector('#setTabs [data-stab="cloud"]');
       if (ct) ct.click();
@@ -3461,6 +3445,8 @@ var APPS = {
   $("exportBillsCsv").addEventListener("click", exportBillsCSV);
 
   $("setTabs").addEventListener("click", function (e) {
+    var tb = e.target.closest("[data-stab]");
+    if (tb && tb.getAttribute("data-stab") === "users") setTimeout(loadUsers, 30);
     var b = e.target.closest("[data-stab]");
     if (!b) return;
     var tab = b.getAttribute("data-stab");
@@ -3714,23 +3700,24 @@ var APPS = {
 
   var K_ROLE = "pm.role";
   var ROLE_NAMES = { admin: "Admin", staffstock: "Staff + Stock", staff: "Staff", view: "View only" };
+  var ROLE_ORDER = ["admin", "staffstock", "staff", "view"];
 
   function myRole() {
     var c = cloudCfg();
-    if (!c.token) return "view";           /* not logged in = view only */
+    if (!c.token) return "view";                  /* not logged in: view only */
     var r = readKey(K_ROLE) || {};
-    if (String(r.email || "").toLowerCase() !== String(c.email || "").toLowerCase()) return "view";   /* role abhi fetch nahi hua */
-    return r.role || "view";
+    if (String(r.email || "").toLowerCase() !== String(c.email || "").toLowerCase()) return "view";
+    return ROLE_ORDER.indexOf(r.role) > -1 ? r.role : "view";
   }
 
   function fetchRole() {
     var c = cloudCfg();
     if (!c.token || !c.email) { applyRole(); return Promise.resolve(); }
-    return fetch(c.url + "/rest/v1/shop_roles?email=eq." + encodeURIComponent(String(c.email || "").toLowerCase()) + "&select=role",
+    return fetch(c.url + "/rest/v1/shop_roles?email=eq." + encodeURIComponent(String(c.email).toLowerCase()) + "&select=role",
       { headers: cloudHdr(c.token) })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (rows) {
-        var role = (rows && rows[0] && rows[0].role) || "view";   /* no role row = view only */
+        var role = (rows && rows[0] && rows[0].role) || "view";
         writeKey(K_ROLE, { email: c.email, role: role });
         applyRole();
       }).catch(function () { applyRole(); });
@@ -3738,21 +3725,19 @@ var APPS = {
 
   function applyRole() {
     var r = myRole();
-    document.body.setAttribute("data-role", r);
     var admin = r === "admin";
-    var canStock = admin || r === "staffstock";
     var canEditBill = admin || r === "staffstock";
-    if ($("openSettings")) $("openSettings").style.display = "";   /* sabko dikhe: login/logout ke liye */
+    document.body.setAttribute("data-role", r);
+
     Array.prototype.forEach.call(document.querySelectorAll("#setTabs .set-tab"), function (t) {
-      var isCloud = t.getAttribute("data-stab") === "cloud";
-      t.style.display = (admin || isCloud) ? "" : "none";
+      var id = t.getAttribute("data-stab");
+      var keep = admin || id === "cloud";
+      t.style.display = keep ? "" : "none";
     });
     if ($("openBulk")) $("openBulk").style.display = admin ? "" : "none";
     if ($("bvEdit")) $("bvEdit").style.display = canEditBill ? "" : "none";
     if ($("bvDelete")) $("bvDelete").style.display = canEditBill ? "" : "none";
     if ($("backupReminder")) $("backupReminder").style.display = (r === "view") ? "none" : "";
-    if ($("tabUsers")) $("tabUsers").style.display = admin ? "" : "none";
-    /* view only: no new bill, no adding warranty */
     if ($("openBill")) $("openBill").style.display = (r === "view") ? "none" : "";
     if ($("addWarrBtn")) $("addWarrBtn").style.display = (r === "view") ? "none" : "";
     applyRoleToFrame();
@@ -3763,17 +3748,15 @@ var APPS = {
       var d = frame.contentDocument;
       if (!d || !d.body) return;
       var r = myRole();
-      var hideP = (r === "staff" || r === "view");
-      d.body.classList.toggle("hide-purchase", hideP);
-      d.body.classList.toggle("hide-wholesale", hideP);
+      var hidePrice = (r === "staff" || r === "view");
+      d.body.classList.toggle("hide-purchase", hidePrice);
+      d.body.classList.toggle("hide-wholesale", hidePrice);
       var st = d.getElementById("pmRoleStyle");
       if (!st) { st = d.createElement("style"); st.id = "pmRoleStyle"; d.head.appendChild(st); }
       if (r === "view") {
         st.textContent = "#addBtn,#backupBtn,#restoreBtn,#exportBtn,.acts,.stkbtns,#hidePurchaseList,#hidePurchasePrint,#hideWholesaleList,#hideWholesalePrint{display:none!important}";
       } else if (r === "staff") {
         st.textContent = ".stkbtns{display:none!important}";
-      } else if (r === "staffstock") {
-        st.textContent = "";
       } else {
         st.textContent = "";
       }
@@ -3900,15 +3883,14 @@ var APPS = {
   function paintUsers(rows) {
     var el = $("usersList");
     if (!el) return;
-    if (!rows || !rows.length) { el.innerHTML = '<p class="hint2" style="margin:0">No users yet.</p>'; return; }
+    if (!rows || !rows.length) { el.innerHTML = '<p class="hint2" style="margin:0">No users found.</p>'; return; }
     el.innerHTML = rows.map(function (u) {
-      var opts = ["admin", "staffstock", "staff", "view"].map(function (r) {
+      var opts = ROLE_ORDER.map(function (r) {
         return '<option value="' + r + '"' + (u.role === r ? " selected" : "") + ">" + ROLE_NAMES[r] + "</option>";
       }).join("");
       return '<div class="srow" style="align-items:center;gap:8px">' +
         "<div style='flex:1;min-width:0;word-break:break-all'><b>" + esc(u.email) + "</b></div>" +
-        '<select data-role-email="' + esc(u.email) + '" style="max-width:150px">' + opts + "</select>" +
-        '<button class="bt sm danger" type="button" data-user-del="' + esc(u.email) + '">Remove</button></div>';
+        '<select data-role-email="' + esc(u.email) + '" style="max-width:170px">' + opts + "</select></div>";
     }).join("");
   }
 
@@ -3919,7 +3901,7 @@ var APPS = {
     fetch(c.url + "/rest/v1/shop_roles?select=email,role&order=email.asc", { headers: cloudHdr(c.token) })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (rows) { paintUsers(rows); if ($("usersMsg")) $("usersMsg").textContent = rows.length + " user(s)"; })
-      .catch(function (e) { if ($("usersMsg")) $("usersMsg").textContent = "Could not load users"; });
+      .catch(function () { if ($("usersMsg")) $("usersMsg").textContent = "Could not load users"; });
   }
 
   function saveUserRole(email, role) {
@@ -3936,34 +3918,11 @@ var APPS = {
     }).catch(function (e) { toast("Could not save role: " + e.message); });
   }
 
-  function removeUser(email) {
-    var c = cloudCfg();
-    if (!c.token) return;
-    fetch(c.url + "/rest/v1/shop_roles?email=eq." + encodeURIComponent(email), {
-      method: "DELETE", headers: cloudHdr(c.token)
-    }).then(function (r) {
-      if (!r.ok) throw new Error("delete " + r.status);
-      toast("User removed: " + email);
-      loadUsers();
-    }).catch(function (e) { toast("Could not remove: " + e.message); });
-  }
-
   if ($("usersList")) {
     $("usersList").addEventListener("change", function (e) {
       var sel = e.target.closest("[data-role-email]");
       if (sel) saveUserRole(sel.getAttribute("data-role-email"), sel.value);
     });
-    $("usersList").addEventListener("click", function (e) {
-      var b = e.target.closest("[data-user-del]");
-      if (b) removeUser(b.getAttribute("data-user-del"));
-    });
-    $("userAdd").addEventListener("click", function () {
-      var email = ($("newUserEmail").value || "").trim().toLowerCase();
-      if (!email || email.indexOf("@") === -1) { toast("Enter a valid email"); return; }
-      saveUserRole(email, $("newUserRole").value);
-      $("newUserEmail").value = "";
-    });
-    $("usersRefresh").addEventListener("click", loadUsers);
   }
 
   function cloudLogout() {
@@ -4335,7 +4294,7 @@ var APPS = {
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) { allowExit = false; keepHash(); pushGuard(); }
   });
-  var BUILD = "v5.4.51 \u00b7 24 Dec 2026";
+  var BUILD = "v5.4.53 \u00b7 24 Dec 2026";
   $("buildTag").textContent = BUILD;
   /* some browsers only allow history changes after the first tap: try again then */
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
