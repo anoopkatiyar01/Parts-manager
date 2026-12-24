@@ -751,7 +751,7 @@
 
   <footer>
     <span class="footmsg">Data stays in this browser on this device. Use <b>Backup</b> inside each app to keep a copy.</span>
-    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.58</span><span class="buildtag" id="lastBackupTag"></span></span>
+    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.59</span><span class="buildtag" id="lastBackupTag"></span></span>
   </footer>
 </div>
 
@@ -1751,6 +1751,16 @@ var APPS = {
     try {
       var d = frame.contentDocument || frame.contentWindow.document;
       d.open(); d.write(html); d.close();
+      /* Esc inside the app frame must work like the shell's Esc (one page back) */
+      d.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        var dlgOpen = ["modal", "ask", "stk", "txt"].some(function (id) {
+          var el = d.getElementById(id);
+          return el && !el.hidden;
+        });
+        if (dlgOpen) return;                 /* the app closes its own dialog */
+        handleBack();
+      }, true);
     } catch (e) {
       frame.srcdoc = html;
     }
@@ -1765,6 +1775,7 @@ var APPS = {
 
   function goHome() {
     view = "home";
+    try { frame.blur(); } catch (e) {}
     hideAll();   /* the loaded app is kept in the frame, so coming back is instant */
     try { document.body.style.overflow = ""; document.documentElement.style.overflow = ""; } catch (e) {}
     home.hidden = false;
@@ -4306,7 +4317,7 @@ var APPS = {
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) { allowExit = false; keepHash(); pushGuard(); }
   });
-  var BUILD = "v5.4.58 \u00b7 24 Dec 2026";
+  var BUILD = "v5.4.59 \u00b7 24 Dec 2026";
   $("buildTag").textContent = BUILD;
   /* some browsers only allow history changes after the first tap: try again then */
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
