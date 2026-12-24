@@ -751,7 +751,7 @@
 
   <footer>
     <span class="footmsg">Data stays in this browser on this device. Use <b>Backup</b> inside each app to keep a copy.</span>
-    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.49</span><span class="buildtag" id="lastBackupTag"></span></span>
+    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.50</span><span class="buildtag" id="lastBackupTag"></span></span>
   </footer>
 </div>
 
@@ -3719,7 +3719,7 @@ var APPS = {
     var c = cloudCfg();
     if (!c.token) return "admin";          /* local use, no cloud login */
     var r = readKey(K_ROLE) || {};
-    if (String(r.email || "").toLowerCase() !== String(c.email || "").toLowerCase()) return "admin";   /* role abhi fetch nahi hua */
+    if (String(r.email || "").toLowerCase() !== String(c.email || "").toLowerCase()) return "view";   /* role abhi fetch nahi hua */
     return r.role || "view";
   }
 
@@ -3730,7 +3730,7 @@ var APPS = {
       { headers: cloudHdr(c.token) })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (rows) {
-        var role = (rows && rows[0] && rows[0].role) || "admin";   /* no row = owner, keep full access */
+        var role = (rows && rows[0] && rows[0].role) || "view";   /* no role row = view only */
         writeKey(K_ROLE, { email: c.email, role: role });
         applyRole();
       }).catch(function () { applyRole(); });
@@ -4335,7 +4335,7 @@ var APPS = {
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) { allowExit = false; keepHash(); pushGuard(); }
   });
-  var BUILD = "v5.4.49 \u00b7 24 Dec 2026";
+  var BUILD = "v5.4.50 \u00b7 24 Dec 2026";
   $("buildTag").textContent = BUILD;
   /* some browsers only allow history changes after the first tap: try again then */
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
