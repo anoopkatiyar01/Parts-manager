@@ -658,7 +658,7 @@
 
   <footer>
     <span class="footmsg">Data stays in this browser on this device. Use <b>Backup</b> inside each app to keep a copy.</span>
-    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.37</span><span class="buildtag" id="lastBackupTag"></span></span>
+    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.38</span><span class="buildtag" id="lastBackupTag"></span></span>
   </footer>
 </div>
 
@@ -3647,14 +3647,25 @@ var APPS = {
         method: "POST",
         headers: Object.assign({ "Prefer": "resolution=merge-duplicates" }, cloudHdr(c.token)),
         body: JSON.stringify(rows)
-      }).then(function (r) { if (!r.ok) throw new Error("push " + r.status); });
+      }).then(function (r) {
+        if (r.ok) return;
+        return r.text().then(function (t) {
+          var msg = t;
+          try { var j = JSON.parse(t); msg = j.message || j.hint || t; } catch (e) {}
+          throw new Error("push " + r.status + " — " + String(msg).slice(0, 160));
+        });
+      });
     }
 
     return p.then(function () {
       return fetch(c.url + "/rest/v1/shop_data?select=id,data,updated_at", { headers: cloudHdr(c.token) });
     }).then(function (r) {
-      if (!r.ok) throw new Error("pull " + r.status);
-      return r.json();
+      if (r.ok) return r.json();
+      return r.text().then(function (t) {
+        var msg = t;
+        try { var j = JSON.parse(t); msg = j.message || j.hint || t; } catch (e) {}
+        throw new Error("pull " + r.status + " — " + String(msg).slice(0, 160));
+      });
     }).then(function (all) {
       Object.keys(stamps).forEach(function (k) { meta[k] = stamps[k]; });
       var applied = 0;
@@ -3675,6 +3686,7 @@ var APPS = {
       if (!silent) toast(applied ? applied + " data set sync hue" : "Sync ho gaya");
     }).catch(function (e) {
       paintCloudStatus();
+      if ($("setCloudStatus")) $("setCloudStatus").textContent = "Sync fail: " + e.message;
       if (!silent) toast("Sync fail: " + e.message);
     });
   }
@@ -4031,7 +4043,7 @@ var APPS = {
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) { allowExit = false; keepHash(); pushGuard(); }
   });
-  var BUILD = "v5.4.37 \u00b7 24 Dec 2026";
+  var BUILD = "v5.4.38 \u00b7 24 Dec 2026";
   $("buildTag").textContent = BUILD;
   /* some browsers only allow history changes after the first tap: try again then */
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
