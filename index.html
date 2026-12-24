@@ -751,7 +751,7 @@
 
   <footer>
     <span class="footmsg">Data stays in this browser on this device. Use <b>Backup</b> inside each app to keep a copy.</span>
-    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.47</span><span class="buildtag" id="lastBackupTag"></span></span>
+    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.48</span><span class="buildtag" id="lastBackupTag"></span></span>
   </footer>
 </div>
 
@@ -1839,6 +1839,11 @@ var APPS = {
     if ($("setThermal")) $("setThermal").value = thermalSize();
     fillCloudForm();
     fillTplSelect();
+    /* non-admin: sirf Cloud sync tab dikhta hai, use hi kholo */
+    if (myRole() !== "admin") {
+      var ct = document.querySelector('#setTabs [data-stab="cloud"]');
+      if (ct) ct.click();
+    }
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -3714,7 +3719,8 @@ var APPS = {
     var c = cloudCfg();
     if (!c.token) return "admin";          /* local use, no cloud login */
     var r = readKey(K_ROLE) || {};
-    return r.email === c.email ? (r.role || "view") : "view";
+    if (r.email !== c.email) return "admin";   /* role abhi fetch nahi hua */
+    return r.role || "view";
   }
 
   function fetchRole() {
@@ -3736,7 +3742,11 @@ var APPS = {
     var admin = r === "admin";
     var canStock = admin || r === "staffstock";
     var canEditBill = admin || r === "staffstock";
-    if ($("openSettings")) $("openSettings").style.display = admin ? "" : "none";
+    if ($("openSettings")) $("openSettings").style.display = "";   /* sabko dikhe: login/logout ke liye */
+    Array.prototype.forEach.call(document.querySelectorAll("#setTabs .set-tab"), function (t) {
+      var isCloud = t.getAttribute("data-stab") === "cloud";
+      t.style.display = (admin || isCloud) ? "" : "none";
+    });
     if ($("openBulk")) $("openBulk").style.display = admin ? "" : "none";
     if ($("bvEdit")) $("bvEdit").style.display = canEditBill ? "" : "none";
     if ($("bvDelete")) $("bvDelete").style.display = canEditBill ? "" : "none";
@@ -4325,7 +4335,7 @@ var APPS = {
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) { allowExit = false; keepHash(); pushGuard(); }
   });
-  var BUILD = "v5.4.47 \u00b7 24 Dec 2026";
+  var BUILD = "v5.4.48 \u00b7 24 Dec 2026";
   $("buildTag").textContent = BUILD;
   /* some browsers only allow history changes after the first tap: try again then */
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
