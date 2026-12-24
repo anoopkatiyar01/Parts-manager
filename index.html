@@ -751,7 +751,7 @@
 
   <footer>
     <span class="footmsg">Data stays in this browser on this device. Use <b>Backup</b> inside each app to keep a copy.</span>
-    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.57</span><span class="buildtag" id="lastBackupTag"></span></span>
+    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.58</span><span class="buildtag" id="lastBackupTag"></span></span>
   </footer>
 </div>
 
@@ -3740,6 +3740,7 @@ var APPS = {
     ["wvEdit", "wvClaim", "wvDelete", "wExportCsv"].forEach(function (id) {
       if ($(id)) $(id).style.display = viewOnly ? "none" : "";
     });
+    if ($("openReports")) $("openReports").style.display = viewOnly ? "none" : "";   /* whole Sales and stock tile */
     var lowTab = document.querySelector('#repTabs [data-tab="low"]');
     if (lowTab) lowTab.style.display = viewOnly ? "none" : "";
     if (viewOnly) {
@@ -4305,7 +4306,7 @@ var APPS = {
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) { allowExit = false; keepHash(); pushGuard(); }
   });
-  var BUILD = "v5.4.57 \u00b7 24 Dec 2026";
+  var BUILD = "v5.4.58 \u00b7 24 Dec 2026";
   $("buildTag").textContent = BUILD;
   /* some browsers only allow history changes after the first tap: try again then */
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
