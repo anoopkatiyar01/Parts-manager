@@ -1,5 +1,5 @@
 /* Shakti Traders - Parts Manager : offline cache */
-const CACHE = "parts-manager-v1";
+const CACHE = "parts-manager-v2";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {

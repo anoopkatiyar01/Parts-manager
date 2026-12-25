@@ -16,7 +16,7 @@
 <title>Shakti Traders – Parts Manager</title>
 <!--
   Shakti Traders - Parts Manager
-  BUILD v3.6 . 22 Dec 2026
+  BUILD v5.4.61 . 25 Dec 2026
   One file, one build. The versions below are the feature sets inside this build.
 
   v3.0    Modern UI redesign
@@ -40,8 +40,6 @@
   .firm{min-width:0}
   .firm h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .firm .sub{font-size:12px;color:#94a3b8;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .editfirm{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#e2e8f0;border-radius:999px;font-size:11px;font-weight:700;padding:3px 9px;cursor:pointer;font-family:inherit}
-  .editfirm:hover{background:rgba(255,255,255,.16)}
   main{flex:1 1 auto;max-width:1000px;width:100%;margin:0 auto;padding:24px 14px 36px}
   .lead{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 14px}
   .choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -89,9 +87,6 @@
   button.bt.primary:hover{background:#0b857a}
   button.bt.danger{color:#b91c1c;border-color:#fecaca}
   button.bt.sm{padding:5px 9px;font-size:12px;border-radius:7px}
-  .seg{display:inline-flex;border:1px solid #cbd5e1;border-radius:999px;overflow:hidden}
-  .seg button{border:0;background:#fff;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#475569}
-  .seg button[aria-pressed=true]{background:#0d9488;color:#fff}
   .results{border:1px solid #e2e8f0;border-radius:10px;margin-top:8px;max-height:250px;overflow:auto}
   .results[hidden]{display:none}
   .res{display:flex;gap:10px;align-items:center;padding:9px 11px;border-bottom:1px solid #eef2f7;cursor:pointer}
@@ -155,7 +150,6 @@
   .dot.rt{background:#16a34a}
   .dot.wh{background:#dc2626}
   .bvhead{display:inline-flex;align-items:center;gap:7px}
-  .lines td.ser{font-size:12px;color:#475569;max-width:150px;word-break:break-word}
   .bcard .dot.rt{background:#16a34a}
   .bcard .dot.wh{background:#dc2626}
   .bvmeta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
@@ -163,9 +157,6 @@
   .bvmeta span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8}
   .bvmeta b{font-size:14px;color:#0f172a}
   .bvmeta small{display:block;font-size:12px;color:#64748b;margin-top:2px}
-  .bvmeta .bvtype{font-size:12px;padding:2px 8px;border-radius:999px;display:inline-block}
-  .bvmeta .bvtype.retail{background:#ecfdf5;color:#047857}
-  .bvmeta .bvtype.whole{background:#eff6ff;color:#1d4ed8}
   tr.grp td{background:#f8fafc;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#475569}
   @media(max-width:760px){
     #tabBills .card table{display:none}
@@ -190,7 +181,6 @@
   table.lines td{padding:11px 8px}
   table.lines tbody tr:last-child td{border-bottom:0}
   table.lines tbody tr:hover{background:#fbfdff}
-  .linename{font-weight:700;font-size:13.5px}
   .linesub{font-size:11.5px;color:#94a3b8;margin-top:2px}
   .summary h3{margin-bottom:12px}
   .trashsec{margin-bottom:14px}
@@ -269,14 +259,12 @@
 
   /* --- settings --- */
   .appbar .spacer{flex:1 1 auto}
-  .iconbtn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;padding:0 !important;border-radius:999px !important}
   .chk2{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#334155;padding:8px 0;border-bottom:1px dashed #eef2f7}
   .chk2:last-of-type{border-bottom:0}
   .chk2 input{width:17px;height:17px;accent-color:#0d9488;flex:0 0 auto}
-  .setsec{margin-bottom:12px}
 
 
-  :root{--brand:#1d4ed8;--brand-dark:#1e40af;--brand-soft:#dbeafe;--bg:#f4f6f9;--surface:#ffffff;--line:#dfe4ec;--ink:#1b2430;--muted:#64748b;--shadow:0 2px 8px rgba(15,23,42,.06);--shadow-lg:0 8px 22px rgba(15,23,42,.10)}
+  :root{--brand:#1d4ed8;--brand-dark:#1e40af;--bg:#f4f6f9;--line:#dfe4ec;--ink:#1b2430;--muted:#64748b;--shadow:0 2px 8px rgba(15,23,42,.06);--shadow-lg:0 8px 22px rgba(15,23,42,.10)}
   body{background:var(--bg);color:var(--ink)}
   .top{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);padding:18px 20px;box-shadow:var(--shadow)}
   .top-in{max-width:1180px}
@@ -308,7 +296,6 @@
   button.bt{border-radius:8px;border-color:var(--line);transition:background .15s,border-color .15s}
   button.bt.primary{background:var(--brand);border-color:var(--brand);color:#fff}
   button.bt.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
-  .seg button[aria-pressed=true]{background:var(--brand);color:#fff}
   .kpi div{flex:1 1 180px;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line);padding:14px 16px}
   .kpi b{font-size:1.45rem;color:var(--ink)}
   .gstbox{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin:6px 0}
@@ -368,19 +355,12 @@
   .tpl-preview-inner .sign .sigspace{height:34px}
   .tpl-preview-inner .sign .sigline{border-top:1px solid #333;padding-top:3px;min-width:150px;display:inline-block}
   .tpl-preview-inner .note{margin-top:10px;font-weight:700;color:#111;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic}
-  .tpl-preview-inner .inv.tpl-modern .inv-head{background:#0f172a;color:#fff;padding:10px 12px;border-radius:6px;border-bottom:0;margin-bottom:8px}
-  .tpl-preview-inner .inv.tpl-modern .inv-tag{color:#93c5fd}
-  .tpl-preview-inner .inv.tpl-modern .inv-right{color:#e2e8f0}
-  .tpl-preview-inner .inv.tpl-modern .inv-right b{color:#fff}
-  .tpl-preview-inner .inv.tpl-modern thead th{background:#1d4ed8;color:#fff}
-  .tpl-preview-inner .inv.tpl-modern .inv-sum tr.grand td{color:#1d4ed8;border-top:2px solid #1d4ed8}
   .pvzoom{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-weight:700}
   .pvzoom button{border:1px solid #cbd5e1;background:#fff;border-radius:7px;padding:3px 9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#334155}
   .pvzoom button:active{background:#f1f5f9}
   .pvzoom span{font-size:11px;color:#64748b;min-width:38px;text-align:right}
   .tpl-preview-inner.page-a4{width:210mm;max-width:210mm;min-height:297mm;font-size:11.5px;padding:14mm;border-radius:4px;box-shadow:0 2px 10px rgba(15,23,42,.08)}
   .tpl-preview-inner.thermal-58{width:54mm;max-width:54mm;font-size:9px;padding:8px}
-  .tpl-preview-inner.thermal-80{width:74mm;max-width:74mm;font-size:10px;padding:10px}
   /* ===== A4 premium templates ===== */
   .inv.tpl-exec .inv-head{background:#0b1f3a;color:#fff;padding:16px 18px;border-bottom:3px solid #c9a227;border-radius:2px}
   .inv.tpl-exec .inv-firm{font-family:Georgia,"Times New Roman",serif;letter-spacing:.02em}
@@ -439,47 +419,12 @@
   .inv.tpl-parchi-clean thead th{background:transparent;color:#111;border-bottom:1px solid #999}
 
   /* extra templates: A4 */
-  #printArea .inv.tpl-elegant,.tpl-preview-inner .inv.tpl-elegant{font-family:Georgia,"Times New Roman",serif}
-  #printArea .inv.tpl-elegant .inv-head,.tpl-preview-inner .inv.tpl-elegant .inv-head{display:block;text-align:center;border-bottom:3px double #111;padding-bottom:8px}
-  #printArea .inv.tpl-elegant .inv-right,.tpl-preview-inner .inv.tpl-elegant .inv-right{text-align:center;margin-top:4px}
-  #printArea .inv.tpl-elegant thead th,.tpl-preview-inner .inv.tpl-elegant thead th{background:#f3f4f6;color:#111;border-bottom:2px solid #111}
-  #printArea .inv.tpl-elegant .inv-sum tr.grand td,.tpl-preview-inner .inv.tpl-elegant .inv-sum tr.grand td{border-top:3px double #111}
 
-  #printArea .inv.tpl-bold .inv-head,.tpl-preview-inner .inv.tpl-bold .inv-head{background:#111;color:#fff;padding:12px 14px;border-radius:4px;border-bottom:0}
-  #printArea .inv.tpl-bold .inv-tag,.tpl-preview-inner .inv.tpl-bold .inv-tag{color:#fbbf24}
-  #printArea .inv.tpl-bold .inv-right,.tpl-preview-inner .inv.tpl-bold .inv-right{color:#e5e7eb}
-  #printArea .inv.tpl-bold .inv-right b,.tpl-preview-inner .inv.tpl-bold .inv-right b{color:#fff}
-  #printArea .inv.tpl-bold thead th,.tpl-preview-inner .inv.tpl-bold thead th{background:#111;color:#fff}
-  #printArea .inv.tpl-bold .inv-sum tr.grand td,.tpl-preview-inner .inv.tpl-bold .inv-sum tr.grand td{font-size:15px;border-top:3px solid #111}
 
-  #printArea .inv.tpl-minimal .inv-head,.tpl-preview-inner .inv.tpl-minimal .inv-head{border-bottom:1px solid #cbd5e1;padding-bottom:6px}
-  #printArea .inv.tpl-minimal thead th,.tpl-preview-inner .inv.tpl-minimal thead th{background:transparent;color:#64748b;border-bottom:1px solid #cbd5e1;font-size:9px}
-  #printArea .inv.tpl-minimal tbody td,.tpl-preview-inner .inv.tpl-minimal tbody td{border-bottom:1px dotted #e2e8f0}
-  #printArea .inv.tpl-minimal .inv-sum tr.grand td,.tpl-preview-inner .inv.tpl-minimal .inv-sum tr.grand td{border-top:1px solid #cbd5e1}
 
   /* thermal variants */
-  #printArea .inv.tpl-thermal-bold .inv-firm,.tpl-preview-inner .inv.tpl-thermal-bold .inv-firm{font-size:16px;font-weight:800}
-  #printArea .inv.tpl-thermal-bold thead th,.tpl-preview-inner .inv.tpl-thermal-bold thead th{font-weight:800;border-bottom:2px solid #111}
-  #printArea .inv.tpl-thermal-clean .inv-head,.tpl-preview-inner .inv.tpl-thermal-clean .inv-head{border-bottom:1px solid #999}
-  #printArea .inv.tpl-thermal-clean .inv-meta,.tpl-preview-inner .inv.tpl-thermal-clean .inv-meta{border-bottom:1px solid #999}
 
   /* 58 mm variants */
-  #printArea .inv.tpl-t58 .inv-firm{font-size:13px}
-  #printArea .inv.tpl-t58 thead th{font-size:8px;padding:2px 3px}
-  #printArea .inv.tpl-t58 .inv-sum table{width:100%}
-  #printArea .inv.tpl-t58-bold .inv-firm{font-size:14px;font-weight:800}
-  #printArea .inv.tpl-t58-bold thead th{font-weight:800;border-bottom:2px solid #111}
-  #printArea .inv.tpl-t58-clean .inv-head{border-bottom:1px solid #999}
-  #printArea .inv.tpl-t58-clean .inv-meta{border-bottom:1px solid #999}
-  .tpl-preview-inner .inv.tpl-thermal{max-width:74mm;margin:0 auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px}
-  .tpl-preview-inner .inv.tpl-thermal .inv-head{display:block;text-align:center;border-bottom:1px dashed #111;padding-bottom:5px}
-  .tpl-preview-inner .inv.tpl-thermal .inv-right{text-align:center;margin-top:3px}
-  .tpl-preview-inner .inv.tpl-thermal .inv-meta{display:block;border-bottom:1px dashed #111;padding-bottom:4px}
-  .tpl-preview-inner .inv.tpl-thermal thead th{background:transparent;color:#111;border-bottom:1px dashed #111}
-  .tpl-preview-inner .inv.tpl-thermal .inv-sum table{width:100%}
-  .tpl-preview-inner .inv.tpl-compact{border:1px solid #333;padding:8px}
-  .tpl-preview-inner .inv.tpl-compact thead th{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
-  .tpl-preview-inner .inv.tpl-compact tbody td{border:1px solid #cbd5e1}
 
   #printArea{display:none}
   @media print{
@@ -559,87 +504,23 @@
     #printArea .inv.tpl-parchi-bold .inv-sum tr.grand td{font-size:13px;border-top:2px solid #111}
     #printArea .inv.tpl-parchi-clean .inv-meta{display:block;border-bottom:1px solid #999;padding-bottom:4px}
     #printArea .inv.tpl-parchi-clean thead th{background:transparent;color:#111;border-bottom:1px solid #999}
-    #printArea .inv.tpl-elegant, #printArea .tpl-preview-inner .inv.tpl-elegant{font-family:Georgia,"Times New Roman",serif}
-    #printArea .inv.tpl-elegant .inv-head, #printArea .tpl-preview-inner .inv.tpl-elegant .inv-head{display:block;text-align:center;border-bottom:3px double #111;padding-bottom:8px}
-    #printArea .inv.tpl-elegant .inv-right, #printArea .tpl-preview-inner .inv.tpl-elegant .inv-right{text-align:center;margin-top:4px}
-    #printArea .inv.tpl-elegant thead th, #printArea .tpl-preview-inner .inv.tpl-elegant thead th{background:#f3f4f6;color:#111;border-bottom:2px solid #111}
-    #printArea .inv.tpl-elegant .inv-sum tr.grand td, #printArea .tpl-preview-inner .inv.tpl-elegant .inv-sum tr.grand td{border-top:3px double #111}
-    #printArea .inv.tpl-bold .inv-head, #printArea .tpl-preview-inner .inv.tpl-bold .inv-head{background:#111;color:#fff;padding:12px 14px;border-radius:4px;border-bottom:0}
-    #printArea .inv.tpl-bold .inv-tag, #printArea .tpl-preview-inner .inv.tpl-bold .inv-tag{color:#fbbf24}
-    #printArea .inv.tpl-bold .inv-right, #printArea .tpl-preview-inner .inv.tpl-bold .inv-right{color:#e5e7eb}
-    #printArea .inv.tpl-bold .inv-right b, #printArea .tpl-preview-inner .inv.tpl-bold .inv-right b{color:#fff}
-    #printArea .inv.tpl-bold thead th, #printArea .tpl-preview-inner .inv.tpl-bold thead th{background:#111;color:#fff}
-    #printArea .inv.tpl-bold .inv-sum tr.grand td, #printArea .tpl-preview-inner .inv.tpl-bold .inv-sum tr.grand td{font-size:15px;border-top:3px solid #111}
-    #printArea .inv.tpl-minimal .inv-head, #printArea .tpl-preview-inner .inv.tpl-minimal .inv-head{border-bottom:1px solid #cbd5e1;padding-bottom:6px}
-    #printArea .inv.tpl-minimal thead th, #printArea .tpl-preview-inner .inv.tpl-minimal thead th{background:transparent;color:#64748b;border-bottom:1px solid #cbd5e1;font-size:9px}
-    #printArea .inv.tpl-minimal tbody td, #printArea .tpl-preview-inner .inv.tpl-minimal tbody td{border-bottom:1px dotted #e2e8f0}
-    #printArea .inv.tpl-minimal .inv-sum tr.grand td, #printArea .tpl-preview-inner .inv.tpl-minimal .inv-sum tr.grand td{border-top:1px solid #cbd5e1}
-    #printArea .inv.tpl-thermal-bold .inv-firm, #printArea .tpl-preview-inner .inv.tpl-thermal-bold .inv-firm{font-size:16px;font-weight:800}
-    #printArea .inv.tpl-thermal-bold thead th, #printArea .tpl-preview-inner .inv.tpl-thermal-bold thead th{font-weight:800;border-bottom:2px solid #111}
-    #printArea .inv.tpl-thermal-clean .inv-head, #printArea .tpl-preview-inner .inv.tpl-thermal-clean .inv-head{border-bottom:1px solid #999}
-    #printArea .inv.tpl-thermal-clean .inv-meta, #printArea .tpl-preview-inner .inv.tpl-thermal-clean .inv-meta{border-bottom:1px solid #999}
-    #printArea .inv.tpl-t58 .inv-firm{font-size:13px}
-    #printArea .inv.tpl-t58 thead th{font-size:8px;padding:2px 3px}
-    #printArea .inv.tpl-t58 .inv-sum table{width:100%}
-    #printArea .inv.tpl-t58-bold .inv-firm{font-size:14px;font-weight:800}
-    #printArea .inv.tpl-t58-bold thead th{font-weight:800;border-bottom:2px solid #111}
-    #printArea .inv.tpl-t58-clean .inv-head{border-bottom:1px solid #999}
-    #printArea .inv.tpl-t58-clean .inv-meta{border-bottom:1px solid #999}
-    #printArea .tpl-preview-inner .inv.tpl-thermal{max-width:74mm;margin:0 auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px}
-    #printArea .tpl-preview-inner .inv.tpl-thermal .inv-head{display:block;text-align:center;border-bottom:1px dashed #111;padding-bottom:5px}
-    #printArea .tpl-preview-inner .inv.tpl-thermal .inv-right{text-align:center;margin-top:3px}
-    #printArea .tpl-preview-inner .inv.tpl-thermal .inv-meta{display:block;border-bottom:1px dashed #111;padding-bottom:4px}
-    #printArea .tpl-preview-inner .inv.tpl-thermal thead th{background:transparent;color:#111;border-bottom:1px dashed #111}
-    #printArea .tpl-preview-inner .inv.tpl-thermal .inv-sum table{width:100%}
-    #printArea .tpl-preview-inner .inv.tpl-compact{border:1px solid #333;padding:8px}
-    #printArea .tpl-preview-inner .inv.tpl-compact thead th{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
-    #printArea .tpl-preview-inner .inv.tpl-compact tbody td{border:1px solid #cbd5e1}
 
-    #printArea td.ser{font-size:9.5px;font-variant-numeric:tabular-nums;word-break:break-word;max-width:110px}
     #printArea .sign{text-align:right;margin-left:auto;margin-top:6px}
     #printArea .sign .sigspace{height:38px}
     #printArea .sign .sigline{border-top:1px solid #333;padding-top:4px;min-width:170px;display:inline-block}
     #printArea .sign .line{display:inline-block;margin-top:30px;border-top:1px solid #333;padding-top:4px;min-width:150px}
 
-    #printArea .inv.tpl-modern .inv-head{background:#0f172a;color:#fff;padding:14px 16px;border-radius:8px;border-bottom:0;margin-bottom:12px}
-    #printArea .inv.tpl-modern .inv-tag{color:#93c5fd}
-    #printArea .inv.tpl-modern .inv-right{color:#e2e8f0}
-    #printArea .inv.tpl-modern .inv-right b{color:#fff}
-    #printArea .inv.tpl-modern thead th{background:#1d4ed8;color:#fff}
-    #printArea .inv.tpl-modern .inv-sum tr.grand td{color:#1d4ed8;border-top:2px solid #1d4ed8}
 
-    #printArea .inv.tpl-thermal{max-width:76mm;margin:0 auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px}
-    #printArea .inv.tpl-thermal .inv-head{display:block;text-align:center;border-bottom:1px dashed #111;padding-bottom:6px}
-    #printArea .inv.tpl-thermal .inv-firm{font-size:15px}
-    #printArea .inv.tpl-thermal .inv-right{text-align:center;margin-top:4px;font-size:9.5px}
-    #printArea .inv.tpl-thermal .inv-meta{display:block;border-bottom:1px dashed #111;padding-bottom:5px;font-size:9.5px}
-    #printArea .inv.tpl-thermal .inv-meta div{text-align:left !important}
-    #printArea .inv.tpl-thermal table{font-size:9.5px}
-    #printArea .inv.tpl-thermal thead th{background:transparent;color:#111;border-bottom:1px dashed #111;padding:4px 2px}
-    #printArea .inv.tpl-thermal tbody td{border-bottom:1px dotted #ccc;padding:3px 2px;background:transparent !important}
-    #printArea .inv.tpl-thermal .inv-sum table{width:100%}
-    #printArea .inv.tpl-thermal .inv-sum tr.grand td{font-size:12.5px;border-top:1px dashed #111}
-    #printArea .inv.tpl-thermal .inv-foot{display:block;text-align:center;margin-top:14px;font-size:9.5px}
-    #printArea .inv.tpl-thermal .sign{text-align:center;margin-top:8px}
-    #printArea .inv.tpl-thermal .sign .line{margin-top:18px;min-width:110px}
 
-    #printArea .inv.tpl-compact{border:1px solid #333;padding:10px}
-    #printArea .inv.tpl-compact .inv-head{border-bottom:1.5px solid #333;padding-bottom:6px}
-    #printArea .inv.tpl-compact .inv-firm{font-size:17px}
-    #printArea .inv.tpl-compact table{margin-top:8px;font-size:10.5px}
-    #printArea .inv.tpl-compact thead th{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
-    #printArea .inv.tpl-compact tbody td{border:1px solid #cbd5e1;padding:4px 6px;background:#fff !important}
-    #printArea .inv.tpl-compact .inv-sum tr.grand td{border-top:1.5px solid #333;font-size:13.5px}
 
     @page{margin:12mm}
   @media print{
     #printArea.thermal-58{width:54mm;font-size:9px}
-    #printArea.thermal-80{width:74mm;font-size:10px}
-    #printArea.thermal-58 .inv-head,#printArea.thermal-80 .inv-head{border-bottom-width:1px}
-    #printArea.thermal-58 table,#printArea.thermal-80 table{font-size:9px}
-    #printArea.thermal-58 th,#printArea.thermal-80 th{padding:3px 4px;font-size:8px}
-    #printArea.thermal-58 td,#printArea.thermal-80 td{padding:3px 4px}
-    #printArea.thermal-58 .inv-sum table,#printArea.thermal-80 .inv-sum table{width:100%}
+    #printArea.thermal-58 .inv-head{border-bottom-width:1px}
+    #printArea.thermal-58 table{font-size:9px}
+    #printArea.thermal-58 th{padding:3px 4px;font-size:8px}
+    #printArea.thermal-58 td{padding:3px 4px}
+    #printArea.thermal-58 .inv-sum table{width:100%}
   }
   }
 </style>
@@ -671,6 +552,11 @@
     <div id="backupReminder" hidden style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <span id="backupReminderText"></span>
       <button class="bt sm" type="button" id="backupNowBtn" style="margin-left:auto">Backup now</button>
+    </div>
+    <div id="warrantyReminder" hidden style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span id="warrantyReminderText"></span>
+      <button class="bt sm" type="button" id="warrantyReminderBtn" style="margin-left:auto">Open warranty</button>
+      <button class="bt sm" type="button" id="warrantyNotifyBtn">Enable alerts</button>
     </div>
     <p class="lead">What would you like to do</p>
     <div class="choices">
@@ -760,8 +646,8 @@
   </main>
 
   <footer>
-    <span class="footmsg">Data stays in this browser on this device. Use <b>Backup</b> inside each app to keep a copy.</span>
-    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.60</span><span class="buildtag" id="lastBackupTag"></span></span>
+    <span class="footmsg">Data stays in this browser on this device. Use <b>Full Backup</b> to keep a copy.</span>
+    <span class="footrow"><span class="buildtag" id="buildTag">v5.4.61</span><span class="buildtag" id="lastBackupTag"></span></span>
   </footer>
 </div>
 
@@ -788,7 +674,12 @@
           </div>
           <div class="grid3">
             <div><label class="fl" for="bNo">Bill no</label><input id="bNo" type="text"></div>
-            <div><label class="fl" for="bDate">Date</label><input id="bDate" type="text" placeholder="dd/mm/yyyy"></div>
+            <div><label class="fl" for="bDate">Date</label>
+              <div class="date-combo">
+                <input id="bDate" type="text" placeholder="dd/mm/yyyy" maxlength="10">
+                <input id="bDatePicker" type="date" title="Pick bill date from calendar" aria-label="Pick bill date from calendar">
+              </div>
+            </div>
             <div class="plist-wrap">
               <label class="plist-switch" title="Switch price mode">
                 <input type="checkbox" id="bTypeSwitch" aria-label="Price mode">
@@ -936,7 +827,7 @@
       <button type="button" class="set-tab" data-stab="backup" aria-selected="false">Backup &amp; Restore</button>
       <button type="button" class="set-tab" data-stab="security" aria-selected="false">Security</button>
       <button type="button" class="set-tab" data-stab="cloud" aria-selected="false">Cloud sync</button>
-      <button type="button" class="set-tab" data-stab="users" aria-selected="false" id="tabUsers">Users &amp; roles</button>
+      <button type="button" class="set-tab" data-stab="users" aria-selected="false">Users &amp; roles</button>
     </div>
 
     <!-- Profile Section -->
@@ -1306,22 +1197,6 @@
   </div>
 </div>
 
-<div class="modal" id="firmModal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="firmTitle">
-    <header><h2 id="firmTitle">Firm details</h2><button class="bt ghost" type="button" id="firmClose">✕</button></header>
-    <div class="body">
-      <div><label class="fl" for="fName">Firm name</label><input id="fName" type="text" placeholder="jaise: Katiyar Tyre & Fibre Works"></div>
-      <div><label class="fl" for="fPhone">Mobile</label><input id="fPhone" type="tel" placeholder="Optional"></div>
-      <div><label class="fl" for="fAddr">Address</label><input id="fAddr" type="text" placeholder="Optional"></div>
-      <p class="muted" style="font-size:11.5px;margin:0">This name appears on the welcome page and on bills.</p>
-    </div>
-    <div class="foot">
-      <button class="bt primary" type="button" id="firmSave">Save</button>
-      <button class="bt" type="button" id="firmCancel">Cancel</button>
-    </div>
-  </div>
-</div>
-
 <div id="printArea"></div>
 
 <div class="modal" id="wModal" hidden>
@@ -1414,7 +1289,7 @@
 (function () {
   "use strict";
 
-  var BUILD = "v3.6 . 22 Dec 2026";
+  var BUILD = "v5.4.61 . 25 Dec 2026";
 
   var TYRE_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Tyre Rate Manager<\/title>\n<style>\n  *{box-sizing:border-box}\n  html,body{margin:0;padding:0}\n  body{\n    font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;\n    background:#eef2f6;color:#0f172a;font-size:15px;line-height:1.45;\n  }\n  header{background:#0f172a;color:#fff;padding:14px 16px}\n  .head-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}\n  .logo{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#334155 0 38%,#0f172a 39% 62%,#334155 63% 100%);border:2px solid #64748b;flex:0 0 auto}\n  h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.2px}\n  .sub{font-size:12px;color:#94a3b8;margin-top:1px}\n  main{max-width:1080px;margin:0 auto;padding:14px 12px 40px}\n  .card{background:#fff;border:1px solid #dbe3ec;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}\n  .toolbar{padding:12px;display:grid;grid-template-columns:1.4fr 1fr 1fr .9fr .9fr;gap:8px}\n  @media(max-width:760px){.toolbar{grid-template-columns:1fr 1fr}}\n  input,select,textarea,button{font:inherit;color:inherit}\n  input[type=text],input[type=number],select,textarea{\n    width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;outline:none\n  }\n  input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:#0d9488;box-shadow:0 0 0 3px rgba(13,148,136,.14)}\n  label.fl{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:4px}\n  .btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 12px 12px}\n  button{cursor:pointer;border-radius:8px;padding:9px 13px;border:1px solid #cbd5e1;background:#fff;font-weight:600;font-size:14px}\n  button:hover{background:#f8fafc}\n  button.primary{background:#0d9488;border-color:#0d9488;color:#fff}\n  button.primary:hover{background:#0b857a}\n  button.ghost{background:transparent;border-color:transparent;color:#475569;font-weight:500}\n  button.danger{color:#b91c1c;border-color:#fecaca;background:#fff}\n  .spacer{flex:1 1 auto}\n  .stats{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 12px}\n  .stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:7px 11px;font-size:13px;color:#475569}\n  .stat b{color:#0f172a;font-size:15px;margin-left:5px}\n  .tablewrap{overflow:auto;border-top:1px solid #e2e8f0}\n  table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}\n  thead th{\n    position:sticky;top:0;background:#f8fafc;text-align:left;font-size:12px;text-transform:uppercase;\n    letter-spacing:.04em;color:#64748b;padding:10px 12px;border-bottom:1px solid #e2e8f0;white-space:nowrap\n  }\n  tbody td{padding:10px 12px;border-bottom:1px solid #eef2f7;vertical-align:top}\n  tbody tr:hover{background:#fbfdff}\n  .co{font-weight:600}\n  .pat{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#eef2ff;color:#3730a3;letter-spacing:.2px}\n  .sz{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}\n  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}\n  .chip{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:600}\n  .chip.tube{background:#fff7ed;color:#9a3412}\n  .chip.other{background:#f1f5f9;color:#475569}\n  .stkbtns{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}\n  .stkbtns button{padding:1px 7px;font-size:13px;line-height:1.4;font-weight:700;border-radius:6px}\n  body.hide-purchase .col-p,body.hide-purchase .col-m{display:none !important}\n  .stk-low{color:#b45309;font-weight:700}\n  .stk-out{color:#b91c1c;font-weight:700}\n  .pos{color:#047857;font-weight:600}\n  .neg{color:#b91c1c;font-weight:600}\n  .muted{color:#94a3b8}\n  .acts{display:flex;gap:4px;justify-content:flex-end}\n  .acts button{padding:5px 8px;font-size:12px;font-weight:600}\n  .cards{display:none}\n  @media(max-width:760px){\n    .tablewrap{display:none}\n    .cards{display:block;border-top:1px solid #e2e8f0}\n    .tcard{padding:12px;border-bottom:1px solid #eef2f7;background:#fff}\n    .tcard .top{background:none !important;padding:0 !important;box-shadow:none !important;border-radius:0 !important;color:inherit}\n    .tcard .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}\n    .tcard .rate{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}\n    .tcard .meta{font-size:12px;color:#64748b;margin-top:3px}\n    .tcard .acts{justify-content:flex-start;margin-top:8px}\n  }\n  .empty{padding:44px 18px;text-align:center;color:#64748b}\n  .empty h2{font-size:16px;margin:0 0 6px;color:#0f172a}\n  footer{max-width:1080px;margin:0 auto;padding:0 14px 24px;font-size:11px;color:#94a3b8;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}\n  .filterbtn{display:none;margin:0 12px 10px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#334155;cursor:pointer;text-align:left}\n  .modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}\n  @media(min-width:640px){.modal{align-items:center;padding:20px}}\n  .modal[hidden]{display:none}\n  .sheet{background:#fff;width:100%;max-width:560px;border-radius:14px 14px 0 0;max-height:92vh;overflow:auto;box-shadow:0 -8px 30px rgba(15,23,42,.25)}\n  @media(min-width:640px){.sheet{border-radius:14px}}\n  .sheet header{background:#fff;color:#0f172a;padding:14px 16px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center}\n  .sheet header h2{font-size:16px;margin:0}\n  .sheet .body{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}\n  .sheet .body .full{grid-column:1/-1}\n  @media(max-width:480px){.sheet .body{grid-template-columns:1fr}}\n  .sheet .foot{padding:12px 16px 16px;display:flex;gap:8px;border-top:1px solid #e2e8f0;position:sticky;bottom:0;background:#fff}\n  .err{color:#b91c1c;font-size:12px;margin-top:4px;display:none}\n  .err.show{display:block}\n  .hint{font-size:12px;color:#64748b;margin-top:4px}\n  .toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.25s;z-index:80;pointer-events:none}\n  .toast.show{opacity:1;transform:translate(-50%,0)}\n  .printonly{display:none}\n\n  /* --- v3.0 Modern UI Redesign --- */\n  :root{--brand:#0f766e;--brand-dark:#115e59;--brand-soft:#ccfbf1;--accent:#0284c7;--bg:#f1f5f9;--surface:#ffffff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--shadow:0 4px 18px rgba(15,23,42,.06);--shadow-lg:0 12px 32px rgba(15,23,42,.12)}\n  body{background:var(--bg);color:var(--ink)}\n  .top{background:linear-gradient(135deg,#0f172a 0%,#0f766e 100%);padding:22px 18px;box-shadow:0 6px 24px rgba(15,23,42,.15)}\n  .mark{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);border:1.5px solid rgba(94,234,212,.6);backdrop-filter:blur(6px)}\n  .firm h1{font-size:21px;font-weight:800;letter-spacing:-.2px}\n  .firm .sub{color:#cbd5e1;font-size:12.5px}\n  .choice{border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}\n  .choice:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--brand)}\n  .choice.warr .ic{background:#f0fdf4;border-color:#bbf7d0}\n  .choice .t{font-size:16px;font-weight:800;color:var(--ink)}\n  .choice .d{font-size:12.8px;color:var(--muted)}\n  .appbar{height:52px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 14px;box-shadow:0 1px 6px rgba(15,23,42,.04)}\n  .page{padding-top:52px}\n  #frame{top:52px;height:calc(100% - 52px)}\n  .card{border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}\n  button.bt{border-radius:10px;transition:background .15s,border-color .15s,transform .06s}\n  button.bt:active{transform:translateY(1px)}\n  button.bt.primary{background:linear-gradient(135deg,#0d9488,#0f766e);border-color:#0f766e;box-shadow:0 2px 8px rgba(13,148,136,.25)}\n  button.bt.primary:hover{background:linear-gradient(135deg,#0f766e,#115e59)}\n  .kpi div{flex:1 1 130px;border-radius:12px;box-shadow:0 1px 4px rgba(15,23,42,.04);border:1px solid var(--line);padding:10px 14px}\n  .kpi b{font-size:17.5px;letter-spacing:-.2px}\n  .gstbox{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:6px 0}\n  .gstbox label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer;margin:0}\n  .gstbox input[type=checkbox]{width:16px;height:16px;accent-color:#0d9488}\n  .gstrow{display:flex;align-items:center;gap:8px;margin-top:8px}\n  .gstrow select{padding:6px 8px;font-size:13px}\n  .wbadge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}\n  .wbadge.active{background:#dcfce7;color:#15803d}\n  .wbadge.soon{background:#fef3c7;color:#b45309}\n  .wbadge.exp{background:#fee2e2;color:#b91c1c}\n  .wbadge.claimed{background:#e0e7ff;color:#3730a3}\n  .wcard-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}\n  @media(max-width:720px){.wcard-grid{grid-template-columns:1fr}}\n\n  #printArea{display:none}\n  .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:#475569;padding:0 12px 12px}\n  .chk input{width:16px;height:16px;accent-color:#0d9488}\n  .banner{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap;line-height:1.4}\n  .banner[hidden]{display:none}\n  #ask .sheet{max-width:420px}\n  #txt .sheet{max-width:560px}\n  .txtmsg{font-size:13px;color:#475569;margin:0 0 8px;line-height:1.45}\n  .txtbox{width:100%;min-height:130px;max-height:36vh;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;border:1px solid #cbd5e1;border-radius:8px;padding:8px;resize:vertical;background:#f8fafc;color:#0f172a}\n  #ask .body1{padding:14px 16px;font-size:14px;color:#334155;line-height:1.5}\n  #ask .body1 p{margin:0;white-space:pre-line}\n  @media print{\n    body{background:#fff}\n    .app,footer,.modal,.toast{display:none !important}\n    #printArea{display:block !important}\n    #printArea h2{font-size:18px;margin:0 0 2px}\n    #printArea .meta{font-size:11px;color:#555;margin-bottom:10px}\n    #printArea table{min-width:0;width:100%;font-size:11px;border-collapse:collapse}\n    #printArea th,#printArea td{border:1px solid #bbb;padding:4px 6px}\n    #printArea th{background:#f2f2f2;text-transform:none;font-size:11px;position:static}\n    #printArea tr.grp td{background:#eaeaea;font-weight:700}\n    @page{margin:12mm}\n  }\n<\/style>\n<\/head>\n<body>\n<div class=\"app\">\n  <header>\n    <div class=\"head-in\">\n      <div class=\"logo\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\"><circle cx=\"12\" cy=\"12\" r=\"9\"><\/circle><circle cx=\"12\" cy=\"12\" r=\"3.4\"><\/circle><path d=\"M12 3v5.6M12 15.4V21M3 12h5.6M15.4 12H21\"><\/path><\/svg><\/div>\n      <div>\n        <h1>Tyre Rate Manager<\/h1>\n        <div class=\"sub\">Companies, sizes and rates in one place<\/div>\n      <\/div>\n    <\/div>\n  <\/header>\n\n  <main>\n    <div class=\"banner\" id=\"storageBanner\" hidden>\n      <b>Data cannot be saved in this browser.<\/b>\n      <span>Storage is blocked here, so entries disappear when the page is closed. Use <b>Backup<\/b> to keep a file.<\/span>\n    <\/div>\n    <section class=\"card\">\n      <div class=\"toolbar\">\n        <div>\n          <label class=\"fl\" for=\"q\">Search<\/label>\n          <input id=\"q\" type=\"text\" placeholder=\"Company, size, pattern…\" autocomplete=\"off\">\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"fCompany\">Company<\/label>\n          <select id=\"fCompany\"><option value=\"\">All companies<\/option><\/select>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"fSize\">Size<\/label>\n          <select id=\"fSize\"><option value=\"\">All sizes<\/option><\/select>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"fType\">Type<\/label>\n          <select id=\"fType\">\n            <option value=\"\">All types<\/option>\n            <option value=\"Tubeless\">Tubeless<\/option>\n            <option value=\"Tube\">Tube<\/option>\n            <option value=\"Other\">Other<\/option>\n          <\/select>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"fStock\">Stock<\/label>\n          <select id=\"fStock\">\n            <option value=\"\">All stock<\/option>\n            <option value=\"in\">In stock<\/option>\n            <option value=\"low\">Low (1–3)<\/option>\n            <option value=\"out\">Out of stock<\/option>\n          <\/select>\n        <\/div>\n      <\/div>\n\n      <div class=\"btnrow\">\n        <button id=\"addBtn\" class=\"primary\" type=\"button\">+ Add tyre<\/button>\n        <button id=\"exportBtn\" type=\"button\">Export CSV (Excel)<\/button>\n        <button id=\"backupBtn\" type=\"button\">Backup<\/button>\n        <button id=\"restoreBtn\" type=\"button\">Restore<\/button>\n        <input id=\"restoreFile\" type=\"file\" accept=\".json,application/json\" hidden>\n        <div class=\"spacer\"><\/div>\n        <label class=\"chk\" style=\"padding:0 0 0 4px\"><input id=\"hidePurchaseList\" type=\"checkbox\"> Hide purchase in list<\/label>\n        <label class=\"chk\" style=\"padding:0 0 0 4px\"><input id=\"hidePurchase\" type=\"checkbox\" checked> Hide purchase price in print<\/label>\n        <button id=\"printBtn\" type=\"button\">Print rate list<\/button>\n      <\/div>\n\n      <div class=\"stats\" id=\"stats\"><\/div>\n\n      <div class=\"tablewrap\">\n        <table>\n          <thead>\n            <tr>\n              <th>Company<\/th>\n              <th>Size<\/th>\n              <th>Pattern / Model<\/th>\n              <th>Type<\/th>\n              <th class=\"num col-s\">Stock<\/th>\n              <th class=\"num col-p\">Purchase<\/th>\n              <th class=\"num\">Rate<\/th>\n              <th class=\"num col-m\">Margin<\/th>\n              <th><\/th>\n            <\/tr>\n          <\/thead>\n          <tbody id=\"tbody\"><\/tbody>\n        <\/table>\n      <\/div>\n\n      <div class=\"cards\" id=\"cards\"><\/div>\n      <div class=\"empty\" id=\"empty\" hidden>\n        <h2>No tyres yet<\/h2>\n        <div>Tap <b>+ Add tyre<\/b> to enter your first company, size and rate.<\/div>\n      <\/div>\n    <\/section>\n  <\/main>\n\n  <footer>\n    <span>Data is saved in this browser on this device. Use <b>Backup<\/b> regularly to keep a copy.<\/span>\n    <span><span id=\"lastSaved\"><\/span> · <span id=\"build\"><\/span><\/span>\n  <\/footer>\n<\/div>\n\n<div id=\"printArea\"><\/div>\n\n<div class=\"modal\" id=\"modal\" hidden>\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"modalTitle\">\n    <header>\n      <h2 id=\"modalTitle\">Add tyre<\/h2>\n      <button class=\"ghost\" id=\"closeBtn\" type=\"button\" aria-label=\"Close\">✕<\/button>\n    <\/header>\n    <form id=\"form\" novalidate>\n      <div class=\"body\">\n        <div>\n          <label class=\"fl\" for=\"company\">Company *<\/label>\n          <input id=\"company\" type=\"text\" list=\"companyList\" autocomplete=\"off\" placeholder=\"e.g. MRF\">\n          <datalist id=\"companyList\"><\/datalist>\n          <div class=\"err\" id=\"errCompany\">Please enter a company name.<\/div>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"size\">Size *<\/label>\n          <input id=\"size\" type=\"text\" list=\"sizeList\" autocomplete=\"off\" placeholder=\"e.g. 100/90-17\">\n          <datalist id=\"sizeList\"><\/datalist>\n          <div class=\"err\" id=\"errSize\">Please enter the tyre size.<\/div>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"pattern\">Pattern / Model<\/label>\n          <input id=\"pattern\" type=\"text\" list=\"patternList\" autocomplete=\"off\" placeholder=\"e.g. Zapper FX\">\n          <datalist id=\"patternList\"><\/datalist>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"type\">Type<\/label>\n          <select id=\"type\">\n            <option value=\"Tubeless\">Tubeless<\/option>\n            <option value=\"Tube\">Tube<\/option>\n            <option value=\"Other\">Other<\/option>\n          <\/select>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"purchase\">Purchase price (₹)<\/label>\n          <input id=\"purchase\" type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"0.01\" placeholder=\"0\">\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"sell\">Selling rate (₹) *<\/label>\n          <input id=\"sell\" type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"0.01\" placeholder=\"0\">\n          <div class=\"err\" id=\"errSell\">Please enter a selling rate.<\/div>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"warranty\">Warranty (months)<\/label>\n          <input id=\"warranty\" type=\"number\" inputmode=\"numeric\" min=\"1\" step=\"1\" value=\"36\">\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"stock\">Stock (qty)<\/label>\n          <input id=\"stock\" type=\"number\" inputmode=\"numeric\" min=\"0\" step=\"1\" placeholder=\"0\">\n        <\/div>\n        <div class=\"full\">\n          <label class=\"fl\" for=\"notes\">Notes<\/label>\n          <input id=\"notes\" type=\"text\" autocomplete=\"off\" placeholder=\"Optional\">\n        <\/div>\n        <div class=\"full hint\" id=\"marginPreview\">Margin: —<\/div>\n      <\/div>\n      <div class=\"foot\">\n        <button class=\"primary\" id=\"saveBtn\" type=\"submit\">Save<\/button>\n        <button type=\"button\" id=\"cancelBtn\">Cancel<\/button>\n      <\/div>\n    <\/form>\n  <\/div>\n<\/div>\n\n<div class=\"modal\" id=\"stk\" hidden>\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"stkTitle\">\n    <header><h2 id=\"stkTitle\">Stock<\/h2><button class=\"ghost\" id=\"stkClose\" type=\"button\" aria-label=\"Close\">✕<\/button><\/header>\n    <div class=\"body1\">\n      <p class=\"txtmsg\" id=\"stkInfo\"><\/p>\n      <label class=\"fl\" for=\"stkQty\">Qty<\/label>\n      <input id=\"stkQty\" type=\"number\" inputmode=\"numeric\" min=\"1\" step=\"1\" value=\"1\">\n      <p class=\"txtmsg\" id=\"stkPreview\" style=\"margin:10px 0 0\"><\/p>\n    <\/div>\n    <div class=\"foot\">\n      <button class=\"primary\" id=\"stkIn\" type=\"button\">+ Stock in (purchase)<\/button>\n      <button id=\"stkOut\" type=\"button\">− Stock out (sale)<\/button>\n    <\/div>\n  <\/div>\n<\/div>\n\n<div class=\"modal\" id=\"txt\" hidden>\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"txtTitle\">\n    <header><h2 id=\"txtTitle\">Backup<\/h2><button class=\"ghost\" id=\"txtClose\" type=\"button\" aria-label=\"Close\">✕<\/button><\/header>\n    <div class=\"body1\">\n      <p id=\"txtMsg\" class=\"txtmsg\"><\/p>\n      <textarea id=\"txtArea\" class=\"txtbox\" readonly spellcheck=\"false\"><\/textarea>\n      <div id=\"txtRestoreWrap\" hidden>\n        <button type=\"button\" id=\"txtPick\">Choose backup file<\/button>\n        <p class=\"txtmsg\" style=\"margin:12px 0 8px\">Or paste the backup text here:<\/p>\n        <textarea id=\"txtPaste\" class=\"txtbox\" placeholder=\"Paste backup text here\"><\/textarea>\n      <\/div>\n    <\/div>\n    <div class=\"foot\">\n      <button class=\"primary\" id=\"txtCopy\" type=\"button\">Copy text<\/button>\n      <button id=\"txtDownload\" type=\"button\">Download file<\/button>\n      <button class=\"primary\" id=\"txtRestoreGo\" type=\"button\" hidden>Restore<\/button>\n    <\/div>\n  <\/div>\n<\/div>\n\n<div class=\"modal\" id=\"ask\" hidden>\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"askTitle\">\n    <header><h2 id=\"askTitle\">Confirm<\/h2><\/header>\n    <div class=\"body1\"><p id=\"askMsg\"><\/p><\/div>\n    <div class=\"foot\">\n      <button class=\"primary\" id=\"askOk\" type=\"button\">OK<\/button>\n      <button id=\"askCancel\" type=\"button\">Cancel<\/button>\n    <\/div>\n  <\/div>\n<\/div>\n\n<div class=\"toast\" id=\"toast\"><\/div>\n\n<script>\n(function () {\n  \"use strict\";\n\n  var BUILD = \"v1.6 · 17 Dec 2026\";\n  var KEY = \"tyreRates.v1\";\n\n  var state = { entries: [], settings: { hidePurchaseInPrint: true, hidePurchaseInList: false }, savedAt: 0 };\n  var editingId = null;\n  var filters = { q: \"\", company: \"\", size: \"\", type: \"\", stock: \"\" };\n\n  var $ = function (id) { return document.getElementById(id); };\n\n  function esc(s) {\n    return String(s == null ? \"\" : s).replace(/[&<>\"']/g, function (c) {\n      return { \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" }[c];\n    });\n  }\n\n  function num(v) {\n    var n = parseFloat(v);\n    return isFinite(n) ? n : 0;\n  }\n\n  function money(n) {\n    var v = num(n);\n    return \"₹\" + v.toLocaleString(\"en-IN\", { maximumFractionDigits: 2 });\n  }\n\n  function plain(n) {\n    return num(n).toLocaleString(\"en-IN\", { maximumFractionDigits: 2 });\n  }\n\n  function uid() {\n    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);\n  }\n\n  function nat(a, b) {\n    a = String(a == null ? \"\" : a);\n    b = String(b == null ? \"\" : b);\n    var re = /(\\d+)|(\\D+)/g;\n    var ax = a.match(re) || [], bx = b.match(re) || [];\n    var n = Math.min(ax.length, bx.length);\n    for (var i = 0; i < n; i++) {\n      var x = ax[i], y = bx[i];\n      var xn = /^\\d/.test(x), yn = /^\\d/.test(y);\n      if (xn && yn) {\n        var d = parseInt(x, 10) - parseInt(y, 10);\n        if (d) return d;\n      } else {\n        var c = x.localeCompare(y, undefined, { sensitivity: \"base\" });\n        if (c) return c;\n      }\n    }\n    return ax.length - bx.length;\n  }\n\n  /* ---------- storage ---------- */\n  var PROBE = \"__tyre_boot\";\n\n  function readRaw() {\n    try { return localStorage.getItem(KEY); } catch (e) { return null; }\n  }\n\n  function normalizeEntry(e) {\n    e.warranty = Math.max(1, Math.round(num(e.warranty) || 36));\n    e.stock = Math.round(num(e.stock));\n    return e;\n  }\n\n  function load() {\n    var raw = readRaw();\n    if (!raw) return;\n    try {\n      var data = JSON.parse(raw);\n      if (data && Array.isArray(data.entries)) {\n        state.entries = data.entries.filter(function (e) { return e && e.id; }).map(normalizeEntry);\n        if (data.settings && typeof data.settings.hidePurchaseInPrint === \"boolean\") {\n          state.settings.hidePurchaseInPrint = data.settings.hidePurchaseInPrint;\n        }\n        if (data.settings && typeof data.settings.hidePurchaseInList === \"boolean\") {\n          state.settings.hidePurchaseInList = data.settings.hidePurchaseInList;\n        }\n        state.savedAt = data.savedAt || 0;\n      }\n    } catch (e) {\n      toast(\"Saved data could not be read; starting empty.\");\n    }\n  }\n\n  /* a copy of the data is also kept in the page address, for browsers that wipe storage on reload */\n  function hashSave() {\n    try {\n      var enc = encodeURIComponent(JSON.stringify({\n        entries: state.entries, settings: state.settings, savedAt: state.savedAt\n      }));\n      if (enc.length > 120000) return false;\n      history.replaceState(null, \"\", \"#d=\" + enc);\n      return true;\n    } catch (e) { return false; }\n  }\n\n  function hashLoad() {\n    var m = (location.hash || \"\").match(/^#d=(.+)$/);\n    if (!m) return null;\n    try {\n      var d = JSON.parse(decodeURIComponent(m[1]));\n      if (d && Array.isArray(d.entries)) return d;\n    } catch (e) {}\n    return null;\n  }\n\n  function save() {\n    state.savedAt = Date.now();\n    var ok = false;\n    try {\n      localStorage.setItem(KEY, JSON.stringify(state));\n      ok = true;\n    } catch (e) { ok = false; }\n    if (!ok) hashSave();   /* the address-bar copy is only a fallback: it made saving slow */\n    showSaved(ok);\n    return ok;\n  }\n\n  function applyPurchaseVisibility() {\n    var hide = !!state.settings.hidePurchaseInList;\n    document.body.classList.toggle(\"hide-purchase\", hide);\n    $(\"hidePurchaseList\").checked = hide;\n  }\n\n  function showSaved(ok) {\n    var when = state.savedAt\n      ? new Date(state.savedAt).toLocaleTimeString(\"en-GB\", { hour: \"2-digit\", minute: \"2-digit\" })\n      : \"—\";\n    $(\"lastSaved\").textContent = \"Last saved \" + when + (ok ? \"\" : \" · storage blocked\");\n  }\n\n  /* ---------- helpers ---------- */\n  function uniq(field) {\n    var seen = {}, out = [];\n    state.entries.forEach(function (e) {\n      var v = (e[field] || \"\").trim();\n      if (v && !seen[v.toLowerCase()]) { seen[v.toLowerCase()] = 1; out.push(v); }\n    });\n    out.sort(nat);\n    return out;\n  }\n\n  function currentList() {\n    var q = filters.q.trim().toLowerCase();\n    var list = state.entries.filter(function (e) {\n      if (filters.company && e.company !== filters.company) return false;\n      if (filters.size && e.size !== filters.size) return false;\n      if (filters.type && e.type !== filters.type) return false;\n      var st = num(e.stock);\n      if (filters.stock === \"in\" && st <= 0) return false;\n      if (filters.stock === \"out\" && st > 0) return false;\n      if (filters.stock === \"low\" && !(st > 0 && st <= 3)) return false;\n      if (!q) return true;\n      return [e.company, e.size, e.pattern, e.type, e.notes]\n        .join(\" \").toLowerCase().indexOf(q) !== -1;\n    });\n    list.sort(function (a, b) {\n      return nat(a.company, b.company) || nat(a.size, b.size) || nat(a.pattern, b.pattern);\n    });\n    return list;\n  }\n\n  function marginOf(e) {\n    var m = num(e.sell) - num(e.purchase);\n    var pct = num(e.purchase) > 0 ? (m / num(e.purchase)) * 100 : null;\n    return { margin: m, pct: pct };\n  }\n\n  function typeClass(t) {\n    if (t === \"Tube\") return \"chip tube\";\n    if (t === \"Other\") return \"chip other\";\n    return \"chip\";\n  }\n\n  function stockClass(e) {\n    var s = num(e.stock);\n    if (s <= 0) return \"stk-out\";\n    if (s <= 3) return \"stk-low\";\n    return \"\";\n  }\n\n  function byId(id) {\n    for (var i = 0; i < state.entries.length; i++) {\n      if (state.entries[i].id === id) return state.entries[i];\n    }\n    return null;\n  }\n\n  /* ---------- render ---------- */\n  function fillSelect(sel, values, label) {\n    var keep = sel.value;\n    sel.innerHTML = '<option value=\"\">' + label + \"<\/option>\" +\n      values.map(function (v) { return '<option value=\"' + esc(v) + '\">' + esc(v) + \"<\/option>\"; }).join(\"\");\n    sel.value = values.indexOf(keep) !== -1 ? keep : \"\";\n  }\n\n  function render() {\n    fillSelect($(\"fCompany\"), uniq(\"company\"), \"All companies\");\n    fillSelect($(\"fSize\"), uniq(\"size\"), \"All sizes\");\n    $(\"fCompany\").value = filters.company;\n    $(\"fSize\").value = filters.size;\n    $(\"fType\").value = filters.type;\n    $(\"fStock\").value = filters.stock;\n    $(\"q\").value = filters.q;\n\n    [\"company\", \"size\", \"pattern\"].forEach(function (f) {\n      var listId = f + \"List\";\n      var el = $(listId);\n      if (el) el.innerHTML = uniq(f).map(function (v) { return '<option value=\"' + esc(v) + '\">'; }).join(\"\");\n    });\n\n    var list = currentList();\n\n    var rows = list.map(function (e) {\n      var m = marginOf(e);\n      var sign = m.margin > 0 ? \"pos\" : (m.margin < 0 ? \"neg\" : \"muted\");\n      var mTxt = money(m.margin) + (m.pct == null ? \"\" : \" · \" + m.pct.toFixed(1) + \"%\");\n      return '<tr data-id=\"' + esc(e.id) + '\">' +\n        '<td class=\"co\">' + esc(e.company) + '<\/td>' +\n        '<td class=\"sz\">' + esc(e.size) + '<\/td>' +\n        '<td>' + (e.pattern ? '<span class=\"pat\">' + esc(e.pattern) + '<\/span>' : '<span class=\"muted\">—<\/span>') +\n          (e.notes ? '<div class=\"muted\" style=\"font-size:12px\">' + esc(e.notes) + '<\/div>' : '') + '<\/td>' +\n        '<td><span class=\"' + typeClass(e.type) + '\">' + esc(e.type || \"—\") + '<\/span><\/td>' +\n        '<td class=\"num col-s\"><b class=\"' + stockClass(e) + '\">' + num(e.stock) + '<\/b>' +\n          '<span class=\"stkbtns\">' +\n            '<button type=\"button\" data-act=\"stkin\" data-id=\"' + esc(e.id) + '\" title=\"Stock in\">+<\/button>' +\n            '<button type=\"button\" data-act=\"stkout\" data-id=\"' + esc(e.id) + '\" title=\"Stock out\">−<\/button>' +\n          '<\/span><\/td>' +\n        '<td class=\"num col-p\">' + (num(e.purchase) ? money(e.purchase) : '<span class=\"muted\">—<\/span>') + '<\/td>' +\n        '<td class=\"num\"><b>' + money(e.sell) + '<\/b><\/td>' +\n        '<td class=\"num col-m ' + sign + '\">' + (num(e.purchase) ? mTxt : '<span class=\"muted\">—<\/span>') + '<\/td>' +\n        '<td><div class=\"acts\">' +\n          '<button type=\"button\" data-act=\"edit\" data-id=\"' + esc(e.id) + '\">Edit<\/button>' +\n          '<button type=\"button\" data-act=\"dup\" data-id=\"' + esc(e.id) + '\">Copy<\/button>' +\n          '<button type=\"button\" class=\"danger\" data-act=\"del\" data-id=\"' + esc(e.id) + '\">Delete<\/button>' +\n        '<\/div><\/td>' +\n      '<\/tr>';\n    }).join(\"\");\n\n    $(\"tbody\").innerHTML = rows;\n\n    $(\"cards\").innerHTML = list.map(function (e) {\n      var m = marginOf(e);\n      var sign = m.margin > 0 ? \"pos\" : (m.margin < 0 ? \"neg\" : \"muted\");\n      return '<div class=\"tcard\" data-id=\"' + esc(e.id) + '\">' +\n        '<div class=\"top\">' +\n          '<div><div class=\"co\">' + esc(e.company) + '<\/div>' +\n          '<div class=\"sz\" style=\"font-size:15px;margin-top:2px\">' + esc(e.size) + '<\/div><\/div>' +\n          '<div style=\"text-align:right\"><div class=\"rate\">' + money(e.sell) + '<\/div>' +\n          '<span class=\"' + typeClass(e.type) + '\">' + esc(e.type || \"—\") + '<\/span><\/div>' +\n        '<\/div>' +\n        '<div class=\"meta\">' +\n          (e.pattern ? '<span class=\"pat\">' + esc(e.pattern) + '<\/span>' : \"No pattern\") +\n          (num(e.purchase) ? '<span class=\"col-p\"> · Purchase ' + money(e.purchase) + '<\/span><span class=\"col-m\"> · <span class=\"' + sign + '\">Margin ' + money(m.margin) +\n            (m.pct == null ? \"\" : \" (\" + m.pct.toFixed(1) + \"%)\") + '<\/span><\/span>' : \"\") +\n          (e.notes ? '<br>' + esc(e.notes) : \"\") +\n        '<\/div>' +\n        '<div class=\"meta\" style=\"margin-top:6px\">Stock: <b class=\"' + stockClass(e) + '\">' + num(e.stock) + '<\/b>' +\n          '<span class=\"stkbtns\">' +\n            '<button type=\"button\" data-act=\"stkin\" data-id=\"' + esc(e.id) + '\">+ In<\/button>' +\n            '<button type=\"button\" data-act=\"stkout\" data-id=\"' + esc(e.id) + '\">− Out<\/button>' +\n          '<\/span><\/div>' +\n        '<div class=\"acts\">' +\n          '<button type=\"button\" data-act=\"edit\" data-id=\"' + esc(e.id) + '\">Edit<\/button>' +\n          '<button type=\"button\" data-act=\"dup\" data-id=\"' + esc(e.id) + '\">Copy<\/button>' +\n          '<button type=\"button\" class=\"danger\" data-act=\"del\" data-id=\"' + esc(e.id) + '\">Delete<\/button>' +\n        '<\/div>' +\n      '<\/div>';\n    }).join(\"\");\n\n    $(\"empty\").hidden = state.entries.length !== 0;\n    if (state.entries.length && list.length === 0) {\n      $(\"empty\").hidden = false;\n      $(\"empty\").innerHTML = \"<h2>No match<\/h2><div>No tyre matches these filters. Clear the search or filters to see all.<\/div>\";\n    } else if (state.entries.length) {\n      $(\"empty\").hidden = true;\n    } else {\n      $(\"empty\").innerHTML = \"<h2>No tyres yet<\/h2><div>Tap <b>+ Add tyre<\/b> to enter your first company, size and rate.<\/div>\";\n    }\n\n    var companies = uniq(\"company\").length;\n    var sizes = uniq(\"size\").length;\n    var totalStock = state.entries.reduce(function (s, e) { return s + num(e.stock); }, 0);\n    var lowCount = state.entries.filter(function (e) { return num(e.stock) > 0 && num(e.stock) <= 3; }).length;\n    var outCount = state.entries.filter(function (e) { return num(e.stock) <= 0; }).length;\n    $(\"stats\").innerHTML =\n      '<div class=\"stat\">Tyres <b>' + state.entries.length + '<\/b><\/div>' +\n      '<div class=\"stat\">Companies <b>' + companies + '<\/b><\/div>' +\n      '<div class=\"stat\">Sizes <b>' + sizes + '<\/b><\/div>' +\n      '<div class=\"stat\">Total stock <b>' + totalStock + '<\/b><\/div>' +\n      (lowCount ? '<div class=\"stat\">Low stock <b class=\"stk-low\">' + lowCount + '<\/b><\/div>' : \"\") +\n      (outCount ? '<div class=\"stat\">Out of stock <b class=\"stk-out\">' + outCount + '<\/b><\/div>' : \"\") +\n      (list.length !== state.entries.length\n        ? '<div class=\"stat\">Showing <b>' + list.length + '<\/b><\/div>' : \"\");\n  }\n\n  function toast(msg) {\n    var t = $(\"toast\");\n    t.textContent = msg;\n    t.classList.add(\"show\");\n    clearTimeout(toast._t);\n    toast._t = setTimeout(function () { t.classList.remove(\"show\"); }, 2600);\n  }\n\n  /* in-app dialogs: browser confirm()/alert() can be blocked in phone browsers and app viewers */\n  var askResolve = null;\n  function ask(o) {\n    o = o || {};\n    return new Promise(function (res) {\n      askResolve = res;\n      $(\"askTitle\").textContent = o.title || \"Confirm\";\n      $(\"askMsg\").textContent = o.msg || \"\";\n      $(\"askOk\").textContent = o.ok || \"OK\";\n      $(\"askCancel\").textContent = o.cancel || \"Cancel\";\n      $(\"askCancel\").hidden = !!o.hideCancel;\n      $(\"ask\").hidden = false;\n    });\n  }\n  function askDone(v) {\n    if ($(\"ask\").hidden) return;\n    $(\"ask\").hidden = true;\n    var r = askResolve;\n    askResolve = null;\n    if (r) r(v);\n  }\n  function notify(o) {\n    ask({ title: (o && o.title) || \"Notice\", msg: (o && o.msg) || \"\", ok: (o && o.ok) || \"OK\", hideCancel: true });\n  }\n  function banner(title, msg) {\n    var b = $(\"storageBanner\");\n    b.innerHTML = \"<b>\" + esc(title) + \"<\/b><span>\" + esc(msg) + \"<\/span>\";\n    b.hidden = false;\n  }\n  function storageOK() {\n    try {\n      localStorage.setItem(\"__tyre_test\", \"1\");\n      localStorage.removeItem(\"__tyre_test\");\n      return true;\n    } catch (e) { return false; }\n  }\n\n  /* ---------- form ---------- */\n  function openForm(entry) {\n    editingId = entry ? entry.id : null;\n    $(\"modalTitle\").textContent = entry ? \"Edit tyre\" : \"Add tyre\";\n    $(\"company\").value = entry ? entry.company : (filters.company || \"\");\n    $(\"size\").value = entry ? entry.size : (filters.size || \"\");\n    $(\"pattern\").value = entry ? (entry.pattern || \"\") : \"\";\n    $(\"type\").value = entry ? (entry.type || \"Tubeless\") : \"Tubeless\";\n    $(\"purchase\").value = entry && entry.purchase !== \"\" && entry.purchase != null ? entry.purchase : \"\";\n    $(\"sell\").value = entry ? entry.sell : \"\";\n    $(\"warranty\").value = entry ? (entry.warranty || 36) : 36;\n    $(\"stock\").value = entry && entry.stock != null && entry.stock !== \"\" ? entry.stock : 0;\n    $(\"notes\").value = entry ? (entry.notes || \"\") : \"\";\n    [\"errCompany\", \"errSize\", \"errSell\"].forEach(function (id) { $(id).classList.remove(\"show\"); });\n    previewMargin();\n    $(\"modal\").hidden = false;\n    $(\"company\").focus();\n  }\n\n  function closeForm() {\n    $(\"modal\").hidden = true;\n    editingId = null;\n  }\n\n  function previewMargin() {\n    var p = num($(\"purchase\").value);\n    var s = num($(\"sell\").value);\n    var el = $(\"marginPreview\");\n    if (!s) { el.textContent = \"Margin: —\"; return; }\n    if (!p) { el.textContent = \"Selling rate \" + money(s); return; }\n    var m = s - p;\n    el.textContent = \"Margin: \" + money(m) + \" (\" + ((m / p) * 100).toFixed(1) + \"%)\";\n    el.style.color = m < 0 ? \"#b91c1c\" : \"#475569\";\n  }\n\n  function submitForm(ev) {\n    ev.preventDefault();\n    var company = $(\"company\").value.trim();\n    var size = $(\"size\").value.trim();\n    var sellRaw = $(\"sell\").value.trim();\n    var ok = true;\n\n    $(\"errCompany\").classList.toggle(\"show\", !company); if (!company) ok = false;\n    $(\"errSize\").classList.toggle(\"show\", !size); if (!size) ok = false;\n    var sellOk = sellRaw !== \"\" && isFinite(parseFloat(sellRaw)) && parseFloat(sellRaw) >= 0;\n    $(\"errSell\").classList.toggle(\"show\", !sellOk); if (!sellOk) ok = false;\n    if (!ok) return;\n\n    var rec = {\n      id: editingId || uid(),\n      company: company,\n      size: size,\n      pattern: $(\"pattern\").value.trim(),\n      type: $(\"type\").value,\n      purchase: $(\"purchase\").value.trim() === \"\" ? \"\" : num($(\"purchase\").value),\n      sell: num(sellRaw),\n      warranty: Math.max(1, Math.round(num($(\"warranty\").value) || 36)),\n      stock: Math.round(num($(\"stock\").value)),\n      notes: $(\"notes\").value.trim(),\n      updated: new Date().toISOString()\n    };\n\n    var dup = state.entries.some(function (e) {\n      return e.id !== rec.id &&\n        e.company.toLowerCase() === rec.company.toLowerCase() &&\n        e.size.toLowerCase() === rec.size.toLowerCase() &&\n        (e.pattern || \"\").toLowerCase() === (rec.pattern || \"\").toLowerCase() &&\n        (e.type || \"\") === (rec.type || \"\");\n    });\n    if (!dup) { commit(rec); return; }\n    ask({\n      title: \"Already in the list\",\n      msg: rec.company + \" \" + rec.size + (rec.pattern ? \" (\" + rec.pattern + \")\" : \"\") +\n        \" of the same type is already saved.\\n\\nSave this as a separate entry anyway?\",\n      ok: \"Save anyway\"\n    }).then(function (yes) { if (yes) commit(rec); });\n  }\n\n  function commit(rec) {\n    var wasEdit = !!(editingId && state.entries.some(function (e) { return e.id === editingId; }));\n    if (wasEdit) {\n      state.entries = state.entries.map(function (e) { return e.id === editingId ? rec : e; });\n    } else {\n      state.entries.push(rec);\n    }\n    var stored = save();\n    closeForm();\n    render();\n    if (!stored) {\n      banner(\"Storage is blocked in this browser.\", \"Entries will be lost when the page is closed. Open the file in Chrome, or use Backup to keep a file.\");\n      toast(\"Added, but not saved on this device\");\n    } else {\n      toast(wasEdit ? \"Rate updated\" : \"Tyre added\");\n    }\n  }\n\n  /* ---------- actions ---------- */\n  function del(id) {\n    var e = state.entries.filter(function (x) { return x.id === id; })[0];\n    if (!e) return;\n    ask({\n      title: \"Delete tyre\",\n      msg: \"Delete \" + e.company + \" \" + e.size + \" (\" + money(e.sell) + \")?\",\n      ok: \"Delete\"\n    }).then(function (yes) {\n      if (!yes) return;\n      state.entries = state.entries.filter(function (x) { return x.id !== id; });\n      save();\n      render();\n      toast(\"Deleted\");\n    });\n  }\n\n  function dup(id) {\n    var e = state.entries.filter(function (x) { return x.id === id; })[0];\n    if (!e) return;\n    openForm({\n      id: null, company: e.company, size: e.size, pattern: e.pattern,\n      type: e.type, purchase: e.purchase, sell: e.sell, notes: e.notes, stock: 0\n    });\n    editingId = null;\n    $(\"modalTitle\").textContent = \"Copy of \" + e.company + \" \" + e.size;\n  }\n\n  function csvCell(v) {\n    var s = String(v == null ? \"\" : v);\n    if (/[\",\\n\\r]/.test(s)) return '\"' + s.replace(/\"/g, '\"\"') + '\"';\n    return s;\n  }\n\n  function buildCSV(list) {\n    var head = [\"Company\", \"Size\", \"Pattern / Model\", \"Type\", \"Warranty Months\", \"Stock\", \"Purchase Price\", \"Selling Rate\", \"Margin\", \"Margin %\", \"Notes\", \"Updated\"];\n    var lines = [head.map(csvCell).join(\",\")];\n    list.forEach(function (e) {\n      var m = marginOf(e);\n      lines.push([\n        e.company, e.size, e.pattern || \"\", e.type || \"\", num(e.warranty), num(e.stock),\n        num(e.purchase) ? num(e.purchase) : \"\",\n        num(e.sell),\n        num(e.purchase) ? m.margin.toFixed(2) : \"\",\n        m.pct == null ? \"\" : m.pct.toFixed(2),\n        e.notes || \"\",\n        e.updated ? new Date(e.updated).toLocaleDateString(\"en-GB\") : \"\"\n      ].map(csvCell).join(\",\"));\n    });\n    return \"\\uFEFF\" + lines.join(\"\\r\\n\");\n  }\n\n  function stamp() {\n    var d = new Date();\n    var p = function (n) { return String(n).padStart(2, \"0\"); };\n    return d.getFullYear() + \"-\" + p(d.getMonth() + 1) + \"-\" + p(d.getDate());\n  }\n\n  function download(name, text, mime) {\n    var blob = new Blob([text], { type: mime || \"text/plain;charset=utf-8\" });\n    var url = URL.createObjectURL(blob);\n    var a = document.createElement(\"a\");\n    a.href = url;\n    a.download = name;\n    document.body.appendChild(a);\n    a.click();\n    setTimeout(function () {\n      document.body.removeChild(a);\n      URL.revokeObjectURL(url);\n    }, 400);\n  }\n\n  /* ---------- stock ---------- */\n  var stkId = null;\n\n  function openStock(id) {\n    var e = byId(id);\n    if (!e) return;\n    stkId = id;\n    $(\"stkTitle\").textContent = \"Stock\";\n    $(\"stkInfo\").textContent = e.company + \" \" + e.size + (e.pattern ? \" · \" + e.pattern : \"\") +\n      (e.type ? \" · \" + e.type : \"\") + \"\\nCurrent stock: \" + num(e.stock) + \" pcs\";\n    $(\"stkQty\").value = \"1\";\n    updateStockPreview();\n    $(\"stk\").hidden = false;\n    $(\"stkQty\").focus();\n    $(\"stkQty\").select();\n  }\n\n  function updateStockPreview() {\n    var e = byId(stkId);\n    if (!e) return;\n    var q = Math.round(num($(\"stkQty\").value));\n    var cur = num(e.stock);\n    $(\"stkPreview\").textContent = \"After stock in: \" + (cur + q) + \"   ·   After stock out: \" + (cur - q);\n  }\n\n  function applyStock(dir) {\n    var e = byId(stkId);\n    if (!e) return;\n    var q = Math.round(num($(\"stkQty\").value));\n    if (!(q > 0)) { toast(\"Enter a quantity of 1 or more\"); return; }\n    if (dir < 0 && q > num(e.stock)) { toast(\"Only \" + num(e.stock) + \" pcs in stock\"); return; }\n    e.stock = num(e.stock) + dir * q;\n    e.updated = new Date().toISOString();\n    save();\n    render();\n    $(\"stk\").hidden = true;\n    toast(dir > 0 ? (q + \" stock in · ab \" + num(e.stock) + \" pcs\") : (q + \" stock out · ab \" + num(e.stock) + \" pcs\"));\n  }\n\n  /* ---------- text / copy fallback: file download is blocked on file:// pages ---------- */\n  var txtState = { kind: \"\", value: \"\" };\n\n  function openText(o) {\n    txtState.kind = o.kind || \"\";\n    txtState.value = o.value || \"\";\n    $(\"txtTitle\").textContent = o.title || \"Text\";\n    $(\"txtMsg\").textContent = o.msg || \"\";\n    $(\"txtArea\").value = txtState.value;\n    var isRestore = o.kind === \"restore\";\n    $(\"txtArea\").hidden = isRestore;\n    $(\"txtCopy\").hidden = isRestore;\n    $(\"txtDownload\").hidden = isRestore;\n    $(\"txtRestoreWrap\").hidden = !isRestore;\n    $(\"txtRestoreGo\").hidden = !isRestore;\n    $(\"txtPaste\").value = \"\";\n    $(\"txt\").hidden = false;\n  }\n\n  function closeText() { $(\"txt\").hidden = true; }\n\n  function copyText(str) {\n    function legacy() {\n      var ok = false;\n      try {\n        var ta = $(\"txtArea\");\n        ta.value = str;\n        ta.focus();\n        ta.select();\n        ta.setSelectionRange(0, str.length);\n        ok = document.execCommand(\"copy\");\n      } catch (e) { ok = false; }\n      toast(ok ? \"Copied\" : \"Copy failed — select the text and copy it\");\n    }\n    if (navigator.clipboard && navigator.clipboard.writeText) {\n      navigator.clipboard.writeText(str).then(function () { toast(\"Copied\"); }, legacy);\n    } else {\n      legacy();\n    }\n  }\n\n  function exportCSV() {\n    var list = currentList();\n    if (!list.length) { toast(\"Nothing to export\"); return; }\n    var csv = buildCSV(list);\n    download(\"tyre-rates-\" + stamp() + \".csv\", csv, \"text/csv;charset=utf-8\");\n    openText({\n      kind: \"csv\",\n      title: \"CSV / Excel\",\n      msg: \"If the file does not download, press \\\"Copy text\\\" and paste it into an empty Excel sheet (Data > Text to Columns > Comma).\",\n      value: csv\n    });\n  }\n\n  function backup() {\n    download(\"tyre-rates-backup-\" + stamp() + \".json\", JSON.stringify(state, null, 2), \"application/json\");\n    toast(\"Backup file downloaded\");\n  }\n\n  function restore() {\n    openText({\n      kind: \"restore\",\n      title: \"Restore backup\",\n      msg: \"Choose a backup file, or paste the backup text you saved earlier.\"\n    });\n  }\n\n  function applyRestoreText(text) {\n    var data;\n    try { data = JSON.parse(String(text)); }\n    catch (e) { notify({ title: \"Backup not readable\", msg: \"This is not valid backup text (JSON could not be read).\" }); return; }\n    applyRestore(data);\n  }\n\n  function applyRestore(data) {\n    var incoming = data && Array.isArray(data.entries) ? data.entries : (Array.isArray(data) ? data : null);\n    if (!incoming) { notify({ title: \"No entries\", msg: \"No tyre entries were found in this backup.\" }); return; }\n    incoming = incoming.filter(function (e) { return e && e.company && e.size; })\n      .map(function (e) {\n        return {\n          id: e.id || uid(), company: String(e.company), size: String(e.size),\n          pattern: e.pattern || \"\", type: e.type || \"Tubeless\",\n          purchase: e.purchase === 0 || e.purchase ? e.purchase : \"\",\n          sell: num(e.sell), stock: Math.round(num(e.stock)), notes: e.notes || \"\", updated: e.updated || new Date().toISOString()\n        };\n      });\n    if (!incoming.length) { notify({ title: \"No entries\", msg: \"This backup has no usable entries.\" }); return; }\n    ask({\n      title: \"Restore backup\",\n      msg: \"Backup me \" + incoming.length + \" entries. The list right now has \" + state.entries.length + \".\\n\\nReplace all = keep only the backup.\\nMerge = add the backup entries to the current list.\",\n      ok: \"Replace all\",\n      cancel: \"Merge\"\n    }).then(function (replace) {\n      if (replace) {\n        state.entries = incoming;\n      } else {\n        var have = {};\n        state.entries.forEach(function (e) { have[e.id] = 1; });\n        incoming.forEach(function (e) {\n          if (!have[e.id]) { state.entries.push(e); have[e.id] = 1; }\n        });\n      }\n      save();\n      render();\n      toast(\"Restored \" + incoming.length + \" entries\");\n    });\n  }\n\n  function buildPrintHTML(list) {\n    var hide = state.settings.hidePurchaseInPrint;\n    var head = \"<tr><th>Size<\/th><th>Pattern / Model<\/th><th>Type<\/th>\" +\n      (hide ? \"\" : \"<th>Purchase<\/th>\") + \"<th>Rate<\/th><th>Notes<\/th><\/tr>\";\n    var body = \"\", last = null;\n    list.forEach(function (e) {\n      if (e.company !== last) {\n        body += '<tr class=\"grp\"><td colspan=\"' + (hide ? 5 : 6) + '\">' + esc(e.company) + \"<\/td><\/tr>\";\n        last = e.company;\n      }\n      body += \"<tr><td>\" + esc(e.size) + \"<\/td><td>\" + esc(e.pattern || \"\") + \"<\/td><td>\" + esc(e.type || \"\") + \"<\/td>\" +\n        (hide ? \"\" : \"<td>\" + (num(e.purchase) ? plain(e.purchase) : \"\") + \"<\/td>\") +\n        \"<td>\" + plain(e.sell) + \"<\/td><td>\" + esc(e.notes || \"\") + \"<\/td><\/tr>\";\n    });\n    var d = new Date();\n    var when = d.toLocaleDateString(\"en-GB\", { day: \"2-digit\", month: \"short\", year: \"numeric\" });\n    var filterNote = [filters.company, filters.size, filters.type, filters.q ? 'search \"' + filters.q + '\"' : \"\"]\n      .filter(Boolean).join(\" · \");\n    return '<h2>Tyre Rate List<\/h2>' +\n      '<div class=\"meta\">' + when + (filterNote ? \" · \" + esc(filterNote) : \"\") +\n      \" · \" + list.length + \" entries<\/div>\" +\n      \"<table><thead>\" + head + \"<\/thead><tbody>\" + body + \"<\/tbody><\/table>\" +\n      '<div class=\"meta\" style=\"margin-top:8px\">Rates in ₹. Prices are subject to change without notice.<\/div>';\n  }\n\n  function printList() {\n    var list = currentList();\n    if (!list.length) { toast(\"Nothing to print\"); return; }\n    $(\"printArea\").innerHTML = buildPrintHTML(list);\n    window.print();\n  }\n\n  /* ---------- events ---------- */\n  $(\"addBtn\").addEventListener(\"click\", function () { openForm(null); });\n  $(\"closeBtn\").addEventListener(\"click\", closeForm);\n  $(\"cancelBtn\").addEventListener(\"click\", closeForm);\n  $(\"modal\").addEventListener(\"click\", function (e) { if (e.target === $(\"modal\")) closeForm(); });\n  document.addEventListener(\"keydown\", function (e) {\n    if (e.key !== \"Escape\") return;\n    if (!$(\"ask\").hidden) { askDone(false); return; }\n    if (!$(\"stk\").hidden) { $(\"stk\").hidden = true; return; }\n    if (!$(\"txt\").hidden) { closeText(); return; }\n    if (!$(\"modal\").hidden) closeForm();\n  });\n  $(\"form\").addEventListener(\"submit\", submitForm);\n  $(\"saveBtn\").addEventListener(\"click\", function (e) {\n    e.preventDefault();\n    submitForm(e);\n  });\n  $(\"askOk\").addEventListener(\"click\", function () { askDone(true); });\n  $(\"askCancel\").addEventListener(\"click\", function () { askDone(false); });\n  $(\"ask\").addEventListener(\"click\", function (e) { if (e.target === $(\"ask\")) askDone(false); });\n  $(\"purchase\").addEventListener(\"input\", previewMargin);\n  $(\"sell\").addEventListener(\"input\", previewMargin);\n\n  $(\"q\").addEventListener(\"input\", function () { filters.q = this.value; render(); });\n  $(\"fCompany\").addEventListener(\"change\", function () { filters.company = this.value; render(); });\n  $(\"fSize\").addEventListener(\"change\", function () { filters.size = this.value; render(); });\n  $(\"fType\").addEventListener(\"change\", function () { filters.type = this.value; render(); });\n  $(\"fStock\").addEventListener(\"change\", function () { filters.stock = this.value; render(); });\n  $(\"stkClose\").addEventListener(\"click\", function () { $(\"stk\").hidden = true; });\n  $(\"stk\").addEventListener(\"click\", function (e) { if (e.target === $(\"stk\")) $(\"stk\").hidden = true; });\n  $(\"stkIn\").addEventListener(\"click\", function () { applyStock(1); });\n  $(\"stkOut\").addEventListener(\"click\", function () { applyStock(-1); });\n  $(\"stkQty\").addEventListener(\"input\", updateStockPreview);\n\n  $(\"tbody\").addEventListener(\"click\", onAct);\n  $(\"cards\").addEventListener(\"click\", onAct);\n  function onAct(e) {\n    var b = e.target.closest(\"button[data-act]\");\n    if (!b) return;\n    var id = b.getAttribute(\"data-id\");\n    var act = b.getAttribute(\"data-act\");\n    if (act === \"edit\") {\n      var ent = byId(id);\n      if (ent) openForm(ent);\n    } else if (act === \"del\") {\n      del(id);\n    } else if (act === \"dup\") {\n      dup(id);\n    } else if (act === \"stkin\" || act === \"stkout\") {\n      openStock(id);\n    }\n  }\n\n  $(\"exportBtn\").addEventListener(\"click\", exportCSV);\n  $(\"backupBtn\").addEventListener(\"click\", backup);\n  $(\"restoreBtn\").addEventListener(\"click\", restore);\n  $(\"txtClose\").addEventListener(\"click\", closeText);\n  $(\"txt\").addEventListener(\"click\", function (e) { if (e.target === $(\"txt\")) closeText(); });\n  $(\"txtCopy\").addEventListener(\"click\", function () { copyText(txtState.value); });\n  $(\"txtDownload\").addEventListener(\"click\", function () {\n    var isCsv = txtState.kind === \"csv\";\n    download((isCsv ? \"tyre-rates-\" : \"tyre-rates-backup-\") + stamp() + (isCsv ? \".csv\" : \".json\"),\n      txtState.value, isCsv ? \"text/csv;charset=utf-8\" : \"application/json\");\n  });\n  $(\"txtPick\").addEventListener(\"click\", function () { $(\"restoreFile\").click(); });\n  $(\"txtRestoreGo\").addEventListener(\"click\", function () {\n    var t = $(\"txtPaste\").value.trim();\n    if (!t) { toast(\"Paste the backup text first\"); return; }\n    applyRestoreText(t);\n  });\n  $(\"restoreFile\").addEventListener(\"change\", function () {\n    var f = this.files && this.files[0];\n    this.value = \"\";\n    if (!f) return;\n    var reader = new FileReader();\n    reader.onload = function () { closeText(); applyRestoreText(String(reader.result)); };\n    reader.onerror = function () { notify({ title: \"File error\", msg: \"The file could not be read.\" }); };\n    reader.readAsText(f);\n  });\n  $(\"printBtn\").addEventListener(\"click\", printList);\n  $(\"hidePurchase\").addEventListener(\"change\", function () {\n    state.settings.hidePurchaseInPrint = this.checked;\n    save();\n  });\n  $(\"hidePurchaseList\").addEventListener(\"change\", function () {\n    state.settings.hidePurchaseInList = this.checked;\n    save();\n    applyPurchaseVisibility();\n  });\n\n  /* ---------- boot ---------- */\n  var fb = document.getElementById(\"filterBtn\");\n  if (fb) fb.addEventListener(\"click\", function () {\n    var tb = document.querySelector(\".toolbar\");\n    if (!tb) return;\n    tb.classList.toggle(\"open\");\n    fb.textContent = tb.classList.contains(\"open\") ? \"Hide filters \\u25b4\" : \"Filters \\u25be\";\n  });\n  $(\"build\").textContent = \"Build \" + BUILD;\n  var prevProbe = null;\n  try { prevProbe = localStorage.getItem(PROBE); } catch (e) { prevProbe = null; }\n  var canStore = storageOK();\n  var storedRaw = readRaw();\n  load();\n\n  var fromHash = hashLoad();\n  if (fromHash && (!state.entries.length || (fromHash.savedAt || 0) > (state.savedAt || 0))) {\n    state.entries = fromHash.entries.filter(function (e) { return e && e.id; }).map(normalizeEntry);\n    if (fromHash.settings && typeof fromHash.settings.hidePurchaseInPrint === \"boolean\") {\n      state.settings.hidePurchaseInPrint = fromHash.settings.hidePurchaseInPrint;\n    }\n    if (fromHash.settings && typeof fromHash.settings.hidePurchaseInList === \"boolean\") {\n      state.settings.hidePurchaseInList = fromHash.settings.hidePurchaseInList;\n    }\n    state.savedAt = fromHash.savedAt || 0;\n    if (canStore) {\n      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}\n    }\n  }\n  try { localStorage.setItem(PROBE, String(Date.now())); } catch (e) {}\n\n  $(\"hidePurchase\").checked = state.settings.hidePurchaseInPrint;\n  applyPurchaseVisibility();\n  if (!canStore) {\n    banner(\"Data cannot be saved in this browser.\", \"Storage is blocked here, so entries disappear when the page is closed. Use Backup to keep a file.\");\n  } else if (fromHash && !storedRaw) {\n    banner(\"This browser clears saved data on reload.\", \"Your entries were restored from the page address. Open the file in Chrome for normal saving, and use Backup regularly.\");\n  } else if (!prevProbe && !storedRaw && state.entries.length === 0 && !fromHash) {\n    /* first run in this browser */\n  } else if (!prevProbe && !storedRaw && state.entries.length > 0) {\n    banner(\"Saving may not survive a reload here.\", \"Please reload the page once to check. If entries disappear, open the file in Chrome or use Backup.\");\n  }\n  showSaved(canStore && !!state.savedAt);\n  render();\n\n  window.__tyre = { state: state, buildCSV: buildCSV, buildPrintHTML: buildPrintHTML, currentList: currentList, render: render };\n})();\n<\/script>\n<\/body>\n<\/html>\n";
 var FIBRE_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Fibre Parts Manager<\/title>\n<style>\n  *{box-sizing:border-box}\n  html,body{margin:0;padding:0}\n  body{\n    font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif;\n    background:#eef2f6;color:#0f172a;font-size:15px;line-height:1.45;\n  }\n  header{background:#0f172a;color:#fff;padding:14px 16px}\n  .head-in{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}\n  .logo{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#0d9488,#0f766e);position:relative;flex:0 0 auto;border:2px solid #5eead4}\n  .logo:after{display:none !important;content:\"\";position:absolute;inset:8px 7px;border-radius:3px 9px 3px 9px;background:#e2f7f4}\n  h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.2px}\n  .sub{font-size:12px;color:#94a3b8;margin-top:1px}\n  main{max-width:1140px;margin:0 auto;padding:14px 12px 40px}\n  .card{background:#fff;border:1px solid #dbe3ec;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}\n  .tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 12px 0}\n  .tab{\n    border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 13px;font-weight:600;font-size:13px;\n    white-space:nowrap;display:flex;align-items:center;gap:6px;color:#334155\n  }\n  .tab .n{font-size:11px;background:#eef2f7;color:#475569;border-radius:999px;padding:1px 6px;font-weight:700}\n  .tab[aria-selected=true]{background:#0d9488;border-color:#0d9488;color:#fff}\n  .tab[aria-selected=true] .n{background:rgba(255,255,255,.22);color:#fff}\n  .toolbar{padding:12px;display:grid;grid-template-columns:1.5fr 1fr 1fr .9fr;gap:8px}\n  @media(max-width:760px){.toolbar{grid-template-columns:1fr 1fr}}\n  input,select,textarea,button{font:inherit;color:inherit}\n  input[type=text],input[type=number],select,textarea{\n    width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;outline:none\n  }\n  input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:#0d9488;box-shadow:0 0 0 3px rgba(13,148,136,.14)}\n  label.fl{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:4px}\n  .btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 12px 12px}\n  button{cursor:pointer;border-radius:8px;padding:9px 13px;border:1px solid #cbd5e1;background:#fff;font-weight:600;font-size:14px}\n  button:hover{background:#f8fafc}\n  button.primary{background:#0d9488;border-color:#0d9488;color:#fff}\n  button.primary:hover{background:#0b857a}\n  button.ghost{background:transparent;border-color:transparent;color:#475569;font-weight:500}\n  button.danger{color:#b91c1c;border-color:#fecaca;background:#fff}\n  .spacer{flex:1 1 auto}\n  .stats{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 12px}\n  .stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:7px 11px;font-size:13px;color:#475569}\n  .stat b{color:#0f172a;font-size:15px;margin-left:5px}\n  .tablewrap{overflow:auto;border-top:1px solid #e2e8f0}\n  table{width:100%;border-collapse:collapse;font-size:14px;min-width:980px}\n  thead th{\n    position:sticky;top:0;background:#f8fafc;text-align:left;font-size:12px;text-transform:uppercase;\n    letter-spacing:.04em;color:#64748b;padding:10px 12px;border-bottom:1px solid #e2e8f0;white-space:nowrap;z-index:1\n  }\n  tbody td{padding:10px 12px;border-bottom:1px solid #eef2f7;vertical-align:top}\n  tbody tr:hover{background:#fbfdff}\n  .veh{font-weight:700}\n  .colr{font-weight:700}\n  .mdl{font-weight:600;font-variant-numeric:tabular-nums}\n  .pno{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;white-space:nowrap}\n  .bchip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}\n  .cpill{display:inline-block;background:#0d9488;color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;letter-spacing:.2px}\n  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}\n  .sub2{font-size:11px;color:#94a3b8;display:block;font-weight:600}\n  .price{font-weight:700}\n  .price.w{color:#0f766e}\n  .price.r{color:#0f172a}\n  .chip{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:#f1f5f9;color:#475569;font-weight:600}\n  .chip.mud{background:#ecfdf5;color:#047857}\n  .chip.vis{background:#eff6ff;color:#1d4ed8}\n  .chip.tail{background:#fff7ed;color:#9a3412}\n  .chip.side{background:#f5f3ff;color:#5b21b6}\n  .stkbtns{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}\n  .stkbtns button{padding:1px 7px;font-size:13px;line-height:1.4;font-weight:700;border-radius:6px}\n  body.hide-wholesale .col-w{display:none !important}\n  .stk-low{color:#b45309;font-weight:700}\n  .stk-out{color:#b91c1c;font-weight:700}\n  .warn{color:#b45309;font-weight:600}\n  .muted{color:#94a3b8}\n  .acts{display:flex;gap:4px;justify-content:flex-end}\n  .acts button{padding:5px 8px;font-size:12px;font-weight:600}\n  .cards{display:none}\n  @media(max-width:760px){\n    .tablewrap{display:none}\n    .cards{display:block;border-top:1px solid #e2e8f0}\n    .tcard{padding:12px;border-bottom:1px solid #eef2f7;background:#fff}\n    .tcard .top{background:none !important;padding:0 !important;box-shadow:none !important;border-radius:0 !important;color:inherit}\n    .tcard .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}\n    .tcard .rate{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}\n    .tcard .meta{font-size:12px;color:#64748b;margin-top:3px}\n    .tcard .acts{justify-content:flex-start;margin-top:8px}\n  }\n  .empty{padding:44px 18px;text-align:center;color:#64748b}\n  .empty h2{font-size:16px;margin:0 0 6px;color:#0f172a}\n  footer{max-width:1140px;margin:0 auto;padding:0 14px 24px;font-size:11px;color:#94a3b8;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}\n  .filterbtn{display:none;margin:0 12px 10px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#334155;cursor:pointer;text-align:left}\n  .modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}\n  @media(min-width:640px){.modal{align-items:center;padding:20px}}\n  .modal[hidden]{display:none}\n  .sheet{background:#fff;width:100%;max-width:600px;border-radius:14px 14px 0 0;max-height:92vh;overflow:auto;box-shadow:0 -8px 30px rgba(15,23,42,.25)}\n  @media(min-width:640px){.sheet{border-radius:14px}}\n  .sheet header{background:#fff;color:#0f172a;padding:14px 16px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center}\n  .sheet header h2{font-size:16px;margin:0}\n  .sheet .body{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}\n  .sheet .body .full{grid-column:1/-1}\n  @media(max-width:480px){.sheet .body{grid-template-columns:1fr}}\n  .sheet .foot{padding:12px 16px 16px;display:flex;gap:8px;border-top:1px solid #e2e8f0;position:sticky;bottom:0;background:#fff}\n  .err{color:#b91c1c;font-size:12px;margin-top:4px;display:none}\n  .err.show{display:block}\n  .hint{font-size:12px;color:#64748b;margin-top:4px}\n  .preview{grid-column:1/-1;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px 12px;font-size:13px;color:#334155;line-height:1.6}\n  .preview b{font-variant-numeric:tabular-nums}\n  .toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.25s;z-index:80;pointer-events:none}\n  .toast.show{opacity:1;transform:translate(-50%,0)}\n\n  /* --- v3.0 Modern UI Redesign --- */\n  :root{--brand:#0f766e;--brand-dark:#115e59;--brand-soft:#ccfbf1;--accent:#0284c7;--bg:#f1f5f9;--surface:#ffffff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--shadow:0 4px 18px rgba(15,23,42,.06);--shadow-lg:0 12px 32px rgba(15,23,42,.12)}\n  body{background:var(--bg);color:var(--ink)}\n  .top{background:linear-gradient(135deg,#0f172a 0%,#0f766e 100%);padding:22px 18px;box-shadow:0 6px 24px rgba(15,23,42,.15)}\n  .mark{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);border:1.5px solid rgba(94,234,212,.6);backdrop-filter:blur(6px)}\n  .firm h1{font-size:21px;font-weight:800;letter-spacing:-.2px}\n  .firm .sub{color:#cbd5e1;font-size:12.5px}\n  .choice{border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}\n  .choice:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--brand)}\n  .choice.warr .ic{background:#f0fdf4;border-color:#bbf7d0}\n  .choice .t{font-size:16px;font-weight:800;color:var(--ink)}\n  .choice .d{font-size:12.8px;color:var(--muted)}\n  .appbar{height:52px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 14px;box-shadow:0 1px 6px rgba(15,23,42,.04)}\n  .page{padding-top:52px}\n  #frame{top:52px;height:calc(100% - 52px)}\n  .card{border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}\n  button.bt{border-radius:10px;transition:background .15s,border-color .15s,transform .06s}\n  button.bt:active{transform:translateY(1px)}\n  button.bt.primary{background:linear-gradient(135deg,#0d9488,#0f766e);border-color:#0f766e;box-shadow:0 2px 8px rgba(13,148,136,.25)}\n  button.bt.primary:hover{background:linear-gradient(135deg,#0f766e,#115e59)}\n  .kpi div{flex:1 1 130px;border-radius:12px;box-shadow:0 1px 4px rgba(15,23,42,.04);border:1px solid var(--line);padding:10px 14px}\n  .kpi b{font-size:17.5px;letter-spacing:-.2px}\n  .gstbox{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:6px 0}\n  .gstbox label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer;margin:0}\n  .gstbox input[type=checkbox]{width:16px;height:16px;accent-color:#0d9488}\n  .gstrow{display:flex;align-items:center;gap:8px;margin-top:8px}\n  .gstrow select{padding:6px 8px;font-size:13px}\n  .wbadge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}\n  .wbadge.active{background:#dcfce7;color:#15803d}\n  .wbadge.soon{background:#fef3c7;color:#b45309}\n  .wbadge.exp{background:#fee2e2;color:#b91c1c}\n  .wbadge.claimed{background:#e0e7ff;color:#3730a3}\n  .wcard-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}\n  @media(max-width:720px){.wcard-grid{grid-template-columns:1fr}}\n\n  #printArea{display:none}\n  .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:#475569;padding:0 12px 12px}\n  .chk input{width:16px;height:16px;accent-color:#0d9488}\n  .banner{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap;line-height:1.4}\n  .banner[hidden]{display:none}\n  #ask .sheet{max-width:420px}\n  #txt .sheet{max-width:560px}\n  .txtmsg{font-size:13px;color:#475569;margin:0 0 8px;line-height:1.45}\n  .txtbox{width:100%;min-height:130px;max-height:36vh;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;border:1px solid #cbd5e1;border-radius:8px;padding:8px;resize:vertical;background:#f8fafc;color:#0f172a}\n  #ask .body1{padding:14px 16px;font-size:14px;color:#334155;line-height:1.5}\n  #ask .body1 p{margin:0;white-space:pre-line}\n  #stk .body1{padding:14px 16px}\n  @media print{\n    body{background:#fff}\n    .app,footer,.modal,.toast{display:none !important}\n    #printArea{display:block !important}\n    #printArea h2{font-size:18px;margin:0 0 2px}\n    #printArea .meta{font-size:11px;color:#555;margin-bottom:10px}\n    #printArea table{min-width:0;width:100%;font-size:11px;border-collapse:collapse}\n    #printArea th,#printArea td{border:1px solid #bbb;padding:4px 6px}\n    #printArea th{background:#f2f2f2;text-transform:none;font-size:11px;position:static}\n    #printArea tr.grp td{background:#eaeaea;font-weight:700}\n    #printArea td.n{text-align:right}\n    @page{margin:12mm}\n  }\n<\/style>\n<\/head>\n<body>\n<div class=\"app\">\n  <header>\n    <div class=\"head-in\">\n      <div class=\"logo\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\"><path d=\"M4 15c0-4 2.2-7.5 6-9l4-1.5 2 3.5 4 .8c.9.2 1.3 1.2.9 2L19 15c-3 3.5-7.5 4.6-12 4z\"><\/path><path d=\"M9 12.5c1.6-1.4 3.6-2 5.6-1.8\"><\/path><\/svg><\/div>\n      <div>\n        <h1>Fibre Parts Manager<\/h1>\n        <div class=\"sub\">Mudguard · Visor · Tail panel · Side panel — MRP, wholesale &amp; retail<\/div>\n      <\/div>\n    <\/div>\n  <\/header>\n\n  <main>\n    <div class=\"banner\" id=\"storageBanner\" hidden><\/div>\n\n    <section class=\"card\">\n      <div class=\"tabs\" id=\"tabs\" role=\"tablist\"><\/div>\n\n      <div class=\"toolbar\">\n        <div>\n          <label class=\"fl\" for=\"q\">Search<\/label>\n          <input id=\"q\" type=\"text\" placeholder=\"Brand, vehicle, colour…\" autocomplete=\"off\">\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"fBrand\">Brand<\/label>\n          <select id=\"fBrand\"><option value=\"\">All brands<\/option><\/select>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"fVehicle\">Vehicle / Model<\/label>\n          <select id=\"fVehicle\"><option value=\"\">All vehicles<\/option><\/select>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"fStock\">Stock<\/label>\n          <select id=\"fStock\">\n            <option value=\"\">All stock<\/option>\n            <option value=\"in\">In stock<\/option>\n            <option value=\"low\">Low (1–3)<\/option>\n            <option value=\"out\">Out of stock<\/option>\n          <\/select>\n        <\/div>\n      <\/div>\n\n      <div class=\"btnrow\">\n        <button id=\"addBtn\" class=\"primary\" type=\"button\">+ Add part<\/button>\n        <button id=\"exportBtn\" type=\"button\">Export CSV (Excel)<\/button>\n        <button id=\"backupBtn\" type=\"button\">Backup<\/button>\n        <button id=\"restoreBtn\" type=\"button\">Restore<\/button>\n        <input id=\"restoreFile\" type=\"file\" accept=\".json,application/json\" hidden>\n        <div class=\"spacer\"><\/div>\n        <label class=\"chk\" style=\"padding:0 0 0 4px\"><input id=\"hideWholesaleList\" type=\"checkbox\"> Hide wholesale in list<\/label>\n        <label class=\"chk\" style=\"padding:0 0 0 4px\"><input id=\"hideWholesalePrint\" type=\"checkbox\" checked> Hide wholesale in print<\/label>\n        <button id=\"printBtn\" type=\"button\">Print rate list<\/button>\n      <\/div>\n\n      <div class=\"stats\" id=\"stats\"><\/div>\n\n      <div class=\"tablewrap\">\n        <table>\n          <thead>\n            <tr>\n              <th>Vehicle / Model<\/th>\n              <th>Colour<\/th>\n              <th>Brand<\/th>\n              <th>Part No<\/th>\n              <th class=\"num\">MRP<\/th>\n              <th class=\"num col-w\">Wholesale<\/th>\n              <th class=\"num\">Retail<\/th>\n              <th class=\"num col-s\">Stock<\/th>\n              <th><\/th>\n            <\/tr>\n          <\/thead>\n          <tbody id=\"tbody\"><\/tbody>\n        <\/table>\n      <\/div>\n\n      <div class=\"cards\" id=\"cards\"><\/div>\n      <div class=\"empty\" id=\"empty\" hidden><\/div>\n    <\/section>\n  <\/main>\n\n  <footer>\n    <span>Data is saved in this browser on this device. Use <b>Backup<\/b> regularly to keep a copy.<\/span>\n    <span><span id=\"lastSaved\"><\/span> · <span id=\"build\"><\/span><\/span>\n  <\/footer>\n<\/div>\n\n<div id=\"printArea\"><\/div>\n\n<div class=\"modal\" id=\"modal\" hidden>\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"modalTitle\">\n    <header>\n      <h2 id=\"modalTitle\">Add part<\/h2>\n      <button class=\"ghost\" id=\"closeBtn\" type=\"button\" aria-label=\"Close\">✕<\/button>\n    <\/header>\n    <form id=\"form\" novalidate>\n      <div class=\"body\">\n        <div class=\"full\">\n          <label class=\"fl\" for=\"cat\">Category *<\/label>\n          <select id=\"cat\"><\/select>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"brand\">Brand *<\/label>\n          <input id=\"brand\" type=\"text\" list=\"brandList\" autocomplete=\"off\" placeholder=\"e.g. Sai, Oriental\">\n          <datalist id=\"brandList\"><\/datalist>\n          <div class=\"err\" id=\"errBrand\">Please enter the brand.<\/div>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"vehicle\">Vehicle / Model *<\/label>\n          <input id=\"vehicle\" type=\"text\" list=\"vehicleList\" autocomplete=\"off\" placeholder=\"e.g. Hero Splendor+ BS6\">\n          <datalist id=\"vehicleList\"><\/datalist>\n          <div class=\"err\" id=\"errVehicle\">Please enter the vehicle and model.<\/div>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"partNo\">Part No<\/label>\n          <input id=\"partNo\" type=\"text\" list=\"partNoList\" autocomplete=\"off\" placeholder=\"e.g. 61100-KWP-900\">\n          <datalist id=\"partNoList\"><\/datalist>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"colour\">Colour<\/label>\n          <input id=\"colour\" type=\"text\" list=\"colourList\" autocomplete=\"off\" placeholder=\"e.g. Black\">\n          <datalist id=\"colourList\"><\/datalist>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"mrp\">MRP (₹) *<\/label>\n          <input id=\"mrp\" type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"0.01\" placeholder=\"0\">\n          <div class=\"err\" id=\"errMrp\">Please enter the MRP.<\/div>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"wdisc\">Wholesale discount (%)<\/label>\n          <input id=\"wdisc\" type=\"number\" inputmode=\"decimal\" min=\"0\" max=\"100\" step=\"0.01\" placeholder=\"0\">\n          <div class=\"err\" id=\"errWdisc\">Discount 0–100% only.<\/div>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"rdisc\">Retail discount (%)<\/label>\n          <input id=\"rdisc\" type=\"number\" inputmode=\"decimal\" min=\"0\" max=\"100\" step=\"0.01\" placeholder=\"0\">\n          <div class=\"err\" id=\"errRdisc\">Discount 0–100% only.<\/div>\n        <\/div>\n        <div>\n          <label class=\"fl\" for=\"stock\">Stock (qty)<\/label>\n          <input id=\"stock\" type=\"number\" inputmode=\"numeric\" min=\"0\" step=\"1\" placeholder=\"0\">\n        <\/div>\n        <div class=\"full\">\n          <label class=\"fl\" for=\"notes\">Notes<\/label>\n          <input id=\"notes\" type=\"text\" autocomplete=\"off\" placeholder=\"Optional\">\n        <\/div>\n        <div class=\"full hint\" id=\"discHint\" hidden><\/div>\n        <div class=\"preview\" id=\"preview\">—<\/div>\n      <\/div>\n      <div class=\"foot\">\n        <button class=\"primary\" id=\"saveBtn\" type=\"submit\">Save<\/button>\n        <button type=\"button\" id=\"cancelBtn\">Cancel<\/button>\n      <\/div>\n    <\/form>\n  <\/div>\n<\/div>\n\n<div class=\"modal\" id=\"stk\" hidden>\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"stkTitle\">\n    <header><h2 id=\"stkTitle\">Stock<\/h2><button class=\"ghost\" id=\"stkClose\" type=\"button\" aria-label=\"Close\">✕<\/button><\/header>\n    <div class=\"body1\">\n      <p class=\"txtmsg\" id=\"stkInfo\"><\/p>\n      <label class=\"fl\" for=\"stkQty\">Qty<\/label>\n      <input id=\"stkQty\" type=\"number\" inputmode=\"numeric\" min=\"1\" step=\"1\" value=\"1\">\n      <p class=\"txtmsg\" id=\"stkPreview\" style=\"margin:10px 0 0\"><\/p>\n    <\/div>\n    <div class=\"foot\">\n      <button class=\"primary\" id=\"stkIn\" type=\"button\">+ Stock in<\/button>\n      <button id=\"stkOut\" type=\"button\">− Stock out<\/button>\n    <\/div>\n  <\/div>\n<\/div>\n\n<div class=\"modal\" id=\"txt\" hidden>\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"txtTitle\">\n    <header><h2 id=\"txtTitle\">Backup<\/h2><button class=\"ghost\" id=\"txtClose\" type=\"button\" aria-label=\"Close\">✕<\/button><\/header>\n    <div class=\"body1\">\n      <p id=\"txtMsg\" class=\"txtmsg\"><\/p>\n      <textarea id=\"txtArea\" class=\"txtbox\" readonly spellcheck=\"false\"><\/textarea>\n      <div id=\"txtRestoreWrap\" hidden>\n        <button type=\"button\" id=\"txtPick\">Choose backup file<\/button>\n        <p class=\"txtmsg\" style=\"margin:12px 0 8px\">Or paste backup text here:<\/p>\n        <textarea id=\"txtPaste\" class=\"txtbox\" placeholder=\"Paste backup text here\"><\/textarea>\n      <\/div>\n    <\/div>\n    <div class=\"foot\">\n      <button class=\"primary\" id=\"txtCopy\" type=\"button\">Copy text<\/button>\n      <button id=\"txtDownload\" type=\"button\">Download file<\/button>\n      <button class=\"primary\" id=\"txtRestoreGo\" type=\"button\" hidden>Restore<\/button>\n    <\/div>\n  <\/div>\n<\/div>\n\n<div class=\"modal\" id=\"ask\" hidden>\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"askTitle\">\n    <header><h2 id=\"askTitle\">Confirm<\/h2><\/header>\n    <div class=\"body1\"><p id=\"askMsg\"><\/p><\/div>\n    <div class=\"foot\">\n      <button class=\"primary\" id=\"askOk\" type=\"button\">OK<\/button>\n      <button id=\"askCancel\" type=\"button\">Cancel<\/button>\n    <\/div>\n  <\/div>\n<\/div>\n\n<div class=\"toast\" id=\"toast\"><\/div>\n\n<script>\n(function () {\n  \"use strict\";\n\n  var BUILD = \"v1.5 · 20 Dec 2026\";\n  var KEY = \"fibreParts.v1\";\n  var PROBE = \"__fibre_boot\";\n  var CATS = [\"Mudguard\", \"Visor\", \"Tail Panel\", \"Side Panel\"];\n\n  var state = {\n    entries: [],\n    settings: { hideWholesaleInPrint: true, hideWholesaleInList: false },\n    savedAt: 0\n  };\n  var editingId = null;\n  var filters = { q: \"\", cat: \"\", brand: \"\", vehicle: \"\", stock: \"\" };\n\n  var $ = function (id) { return document.getElementById(id); };\n\n  function esc(s) {\n    return String(s == null ? \"\" : s).replace(/[&<>\"']/g, function (c) {\n      return { \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" }[c];\n    });\n  }\n\n  function num(v) {\n    var n = parseFloat(v);\n    return isFinite(n) ? n : 0;\n  }\n\n  function round2(n) { return Math.round(num(n) * 100) / 100; }\n\n  function money(n) {\n    return \"₹\" + num(n).toLocaleString(\"en-IN\", { maximumFractionDigits: 2 });\n  }\n\n  function plain(n) {\n    return num(n).toLocaleString(\"en-IN\", { maximumFractionDigits: 2 });\n  }\n\n  function uid() {\n    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);\n  }\n\n  function nat(a, b) {\n    a = String(a == null ? \"\" : a);\n    b = String(b == null ? \"\" : b);\n    var re = /(\\d+)|(\\D+)/g;\n    var ax = a.match(re) || [], bx = b.match(re) || [];\n    var n = Math.min(ax.length, bx.length);\n    for (var i = 0; i < n; i++) {\n      var x = ax[i], y = bx[i];\n      var xn = /^\\d/.test(x), yn = /^\\d/.test(y);\n      if (xn && yn) {\n        var d = parseInt(x, 10) - parseInt(y, 10);\n        if (d) return d;\n      } else {\n        var c = x.localeCompare(y, undefined, { sensitivity: \"base\" });\n        if (c) return c;\n      }\n    }\n    return ax.length - bx.length;\n  }\n\n  /* ---------- prices ---------- */\n  /* wholesale and retail price both come from MRP, each at its own discount */\n  function pricesOf(e) {\n    var mrp = num(e.mrp);\n    var wd = Math.min(100, Math.max(0, num(e.wdisc)));\n    var rd = Math.min(100, Math.max(0, num(e.rdisc)));\n    return {\n      mrp: mrp,\n      wdisc: wd,\n      rdisc: rd,\n      wholesale: round2(mrp * (1 - wd / 100)),\n      retail: round2(mrp * (1 - rd / 100))\n    };\n  }\n\n  function catClass(c) {\n    if (c === \"Mudguard\") return \"chip mud\";\n    if (c === \"Visor\") return \"chip vis\";\n    if (c === \"Tail Panel\") return \"chip tail\";\n    if (c === \"Side Panel\") return \"chip side\";\n    return \"chip\";\n  }\n\n  /* each brand gets its own colour, so the same company is easy to spot in the list */\n  var BRAND_COLORS = [\n    { bg: \"#ecfdf5\", fg: \"#047857\" },\n    { bg: \"#eff6ff\", fg: \"#1d4ed8\" },\n    { bg: \"#fff7ed\", fg: \"#9a3412\" },\n    { bg: \"#f5f3ff\", fg: \"#5b21b6\" },\n    { bg: \"#fdf2f8\", fg: \"#9d174d\" },\n    { bg: \"#f0fdfa\", fg: \"#0f766e\" },\n    { bg: \"#fefce8\", fg: \"#854d0e\" },\n    { bg: \"#eef2ff\", fg: \"#3730a3\" },\n    { bg: \"#fef2f2\", fg: \"#b91c1c\" },\n    { bg: \"#f1f5f9\", fg: \"#334155\" }\n  ];\n\n  function brandColor(brand) {\n    var s = String(brand || \"\").trim().toLowerCase();\n    var h = 0;\n    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003;\n    return BRAND_COLORS[h % BRAND_COLORS.length];\n  }\n\n  function brandChip(brand) {\n    var c = brandColor(brand);\n    return '<span class=\"bchip\" style=\"background:' + c.bg + \";color:\" + c.fg + '\">' + esc(brand) + \"<\/span>\";\n  }\n\n  function stockClass(e) {\n    var s = num(e.stock);\n    if (s <= 0) return \"stk-out\";\n    if (s <= 3) return \"stk-low\";\n    return \"\";\n  }\n\n  function byId(id) {\n    for (var i = 0; i < state.entries.length; i++) {\n      if (state.entries[i].id === id) return state.entries[i];\n    }\n    return null;\n  }\n\n  /* ---------- storage ---------- */\n  function readRaw() {\n    try { return localStorage.getItem(KEY); } catch (e) { return null; }\n  }\n\n  function normalizeEntry(e) {\n    e.cat = CATS.indexOf(e.cat) === -1 ? (e.cat || CATS[0]) : e.cat;\n    /* older backups kept vehicle and model in two fields; join them into one */\n    if (e.model && String(e.model).trim()) {\n      var v = String(e.vehicle || \"\").trim();\n      var m = String(e.model).trim();\n      if (!v) e.vehicle = m;\n      else if (v.toLowerCase().indexOf(m.toLowerCase()) === -1) e.vehicle = v + \" \" + m;\n    }\n    delete e.model;\n    e.brand = String(e.brand || \"\").trim();\n    e.vehicle = String(e.vehicle || \"\").trim();\n    e.partNo = String(e.partNo || \"\").trim();\n    e.stock = Math.round(num(e.stock));\n    e.mrp = round2(e.mrp);\n    e.wdisc = Math.min(100, Math.max(0, num(e.wdisc)));\n    e.rdisc = Math.min(100, Math.max(0, num(e.rdisc)));\n    return e;\n  }\n\n  function applySettings(s) {\n    if (!s) return;\n    if (typeof s.hideWholesaleInPrint === \"boolean\") state.settings.hideWholesaleInPrint = s.hideWholesaleInPrint;\n    if (typeof s.hideWholesaleInList === \"boolean\") state.settings.hideWholesaleInList = s.hideWholesaleInList;\n  }\n\n  function load() {\n    var raw = readRaw();\n    if (!raw) return;\n    try {\n      var data = JSON.parse(raw);\n      if (data && Array.isArray(data.entries)) {\n        state.entries = data.entries.filter(function (e) { return e && e.id; }).map(normalizeEntry);\n        applySettings(data.settings);\n        state.savedAt = data.savedAt || 0;\n      }\n    } catch (e) {\n      toast(\"Saved data could not be read; starting empty.\");\n    }\n  }\n\n  /* a copy of the data is also kept in the page address, for browsers that wipe storage on reload */\n  function hashSave() {\n    try {\n      var enc = encodeURIComponent(JSON.stringify({\n        entries: state.entries, settings: state.settings, savedAt: state.savedAt\n      }));\n      if (enc.length > 120000) return false;\n      history.replaceState(null, \"\", \"#d=\" + enc);\n      return true;\n    } catch (e) { return false; }\n  }\n\n  function hashLoad() {\n    var m = (location.hash || \"\").match(/^#d=(.+)$/);\n    if (!m) return null;\n    try {\n      var d = JSON.parse(decodeURIComponent(m[1]));\n      if (d && Array.isArray(d.entries)) return d;\n    } catch (e) {}\n    return null;\n  }\n\n  function save() {\n    state.savedAt = Date.now();\n    var ok = false;\n    try {\n      localStorage.setItem(KEY, JSON.stringify(state));\n      ok = true;\n    } catch (e) { ok = false; }\n    if (!ok) hashSave();   /* the address-bar copy is only a fallback: it made saving slow */\n    showSaved(ok);\n    return ok;\n  }\n\n  function applyVisibility() {\n    var hide = !!state.settings.hideWholesaleInList;\n    document.body.classList.toggle(\"hide-wholesale\", hide);\n    $(\"hideWholesaleList\").checked = hide;\n    $(\"hideWholesalePrint\").checked = !!state.settings.hideWholesaleInPrint;\n  }\n\n  function showSaved(ok) {\n    var when = state.savedAt\n      ? new Date(state.savedAt).toLocaleTimeString(\"en-GB\", { hour: \"2-digit\", minute: \"2-digit\" })\n      : \"—\";\n    $(\"lastSaved\").textContent = \"Last saved \" + when + (ok ? \"\" : \" · storage blocked\");\n  }\n\n  /* ---------- helpers ---------- */\n  function uniq(field, list) {\n    var seen = {}, out = [];\n    (list || state.entries).forEach(function (e) {\n      var v = (e[field] || \"\").trim();\n      if (v && !seen[v.toLowerCase()]) { seen[v.toLowerCase()] = 1; out.push(v); }\n    });\n    out.sort(nat);\n    return out;\n  }\n\n  function currentList() {\n    var q = filters.q.trim().toLowerCase();\n    var list = state.entries.filter(function (e) {\n      if (filters.cat && e.cat !== filters.cat) return false;\n      if (filters.brand && e.brand !== filters.brand) return false;\n      if (filters.vehicle && e.vehicle !== filters.vehicle) return false;\n      var st = num(e.stock);\n      if (filters.stock === \"in\" && st <= 0) return false;\n      if (filters.stock === \"out\" && st > 0) return false;\n      if (filters.stock === \"low\" && !(st > 0 && st <= 3)) return false;\n      if (!q) return true;\n      return [e.cat, e.brand, e.vehicle, e.partNo, e.colour, e.notes]\n        .join(\" \").toLowerCase().indexOf(q) !== -1;\n    });\n    list.sort(function (a, b) {\n      return (CATS.indexOf(a.cat) - CATS.indexOf(b.cat)) ||\n        nat(a.vehicle, b.vehicle) || nat(a.brand, b.brand) ||\n        nat(a.colour, b.colour) || nat(a.notes, b.notes);\n    });\n    return list;\n  }\n\n  function fillSelect(sel, values, label) {\n    var keep = sel.value;\n    sel.innerHTML = '<option value=\"\">' + esc(label) + \"<\/option>\" +\n      values.map(function (v) { return '<option value=\"' + esc(v) + '\">' + esc(v) + \"<\/option>\"; }).join(\"\");\n    sel.value = values.indexOf(keep) !== -1 ? keep : \"\";\n  }\n\n  /* ---------- render ---------- */\n  function renderTabs() {\n    var total = state.entries.length;\n    var html = '<button class=\"tab\" type=\"button\" data-cat=\"\" role=\"tab\" aria-selected=\"' +\n      (filters.cat === \"\" ? \"true\" : \"false\") + '\">All<span class=\"n\">' + total + \"<\/span><\/button>\";\n    CATS.forEach(function (c) {\n      var n = state.entries.filter(function (e) { return e.cat === c; }).length;\n      html += '<button class=\"tab\" type=\"button\" data-cat=\"' + esc(c) + '\" role=\"tab\" aria-selected=\"' +\n        (filters.cat === c ? \"true\" : \"false\") + '\">' + esc(c) + '<span class=\"n\">' + n + \"<\/span><\/button>\";\n    });\n    $(\"tabs\").innerHTML = html;\n  }\n\n  function stockBtns(e, compact) {\n    return '<span class=\"stkbtns\">' +\n      '<button type=\"button\" data-act=\"stkin\" data-id=\"' + esc(e.id) + '\" title=\"Stock in\">' + (compact ? \"+ In\" : \"+\") + \"<\/button>\" +\n      '<button type=\"button\" data-act=\"stkout\" data-id=\"' + esc(e.id) + '\" title=\"Stock out\">' + (compact ? \"− Out\" : \"−\") + \"<\/button>\" +\n      \"<\/span>\";\n  }\n\n  function rowHTML(e) {\n    var p = pricesOf(e);\n    return '<tr data-id=\"' + esc(e.id) + '\">' +\n      '<td class=\"veh\">' + esc(e.vehicle) +\n        '<span class=\"sub2\"><span class=\"' + catClass(e.cat) + '\">' + esc(e.cat) + \"<\/span><\/span><\/td>\" +\n      '<td class=\"colr\">' + (e.colour ? esc(e.colour) : '<span class=\"muted\">—<\/span>') + \"<\/td>\" +\n      '<td>' + brandChip(e.brand) +\n        (e.notes ? '<div class=\"muted\" style=\"font-size:12px\">' + esc(e.notes) + \"<\/div>\" : \"\") + \"<\/td>\" +\n      '<td class=\"pno\">' + (e.partNo ? esc(e.partNo) : '<span class=\"muted\">—<\/span>') + \"<\/td>\" +\n      '<td class=\"num\">' + money(p.mrp) + \"<\/td>\" +\n      '<td class=\"num col-w\"><span class=\"price w\">' + money(p.wholesale) + \"<\/span>\" +\n        '<span class=\"sub2\">' + p.wdisc + \"% off<\/span><\/td>\" +\n      '<td class=\"num\"><span class=\"price r\">' + money(p.retail) + \"<\/span>\" +\n        '<span class=\"sub2\">' + p.rdisc + \"% off<\/span><\/td>\" +\n      '<td class=\"num col-s\"><b class=\"' + stockClass(e) + '\">' + num(e.stock) + \"<\/b>\" + stockBtns(e) + \"<\/td>\" +\n      '<td><div class=\"acts\">' +\n        '<button type=\"button\" data-act=\"edit\" data-id=\"' + esc(e.id) + '\">Edit<\/button>' +\n        '<button type=\"button\" data-act=\"dup\" data-id=\"' + esc(e.id) + '\">Copy<\/button>' +\n        '<button type=\"button\" class=\"danger\" data-act=\"del\" data-id=\"' + esc(e.id) + '\">Delete<\/button>' +\n      \"<\/div><\/td><\/tr>\";\n  }\n\n  function cardHTML(e) {\n    var p = pricesOf(e);\n    return '<div class=\"tcard\" data-id=\"' + esc(e.id) + '\">' +\n      '<div class=\"top\">' +\n        \"<div>\" +\n          '<div class=\"veh\" style=\"font-size:16px\">' + esc(e.vehicle) + \"<\/div>\" +\n          (e.colour ? '<div style=\"margin-top:4px\"><span class=\"cpill\">' + esc(e.colour) + \"<\/span><\/div>\" : \"\") +\n          '<div class=\"meta\" style=\"margin-top:7px\">' + brandChip(e.brand) +\n            (e.partNo ? ' <span class=\"pno\">' + esc(e.partNo) + \"<\/span>\" : \"\") + \"<\/div>\" +\n          '<div class=\"meta\" style=\"margin-top:4px\"><span class=\"' + catClass(e.cat) + '\">' + esc(e.cat) + \"<\/span><\/div>\" +\n        \"<\/div>\" +\n        '<div style=\"text-align:right\">' +\n          '<div class=\"rate\">' + money(p.retail) + \"<\/div>\" +\n          '<div class=\"meta\">Retail · ' + p.rdisc + \"% off<\/div>\" +\n          '<div class=\"meta col-w\">Wholesale <b>' + money(p.wholesale) + \"<\/b> · \" + p.wdisc + \"% off<\/div>\" +\n        \"<\/div>\" +\n      \"<\/div>\" +\n      '<div class=\"meta\">MRP ' + money(p.mrp) + (e.notes ? \" · \" + esc(e.notes) : \"\") + \"<\/div>\" +\n      '<div class=\"meta\" style=\"margin-top:6px\">Stock: <b class=\"' + stockClass(e) + '\">' + num(e.stock) + \"<\/b>\" +\n        stockBtns(e, true) + \"<\/div>\" +\n      '<div class=\"acts\">' +\n        '<button type=\"button\" data-act=\"edit\" data-id=\"' + esc(e.id) + '\">Edit<\/button>' +\n        '<button type=\"button\" data-act=\"dup\" data-id=\"' + esc(e.id) + '\">Copy<\/button>' +\n        '<button type=\"button\" class=\"danger\" data-act=\"del\" data-id=\"' + esc(e.id) + '\">Delete<\/button>' +\n      \"<\/div><\/div>\";\n  }\n\n  function render() {\n    renderTabs();\n    fillSelect($(\"fBrand\"), uniq(\"brand\"), \"All brands\");\n    fillSelect($(\"fVehicle\"), uniq(\"vehicle\"), \"All vehicles\");\n    $(\"fBrand\").value = filters.brand;\n    $(\"fVehicle\").value = filters.vehicle;\n    $(\"fStock\").value = filters.stock;\n    $(\"q\").value = filters.q;\n\n    [\"brand\", \"vehicle\", \"partNo\", \"colour\"].forEach(function (f) {\n      var el = $(f + \"List\");\n      if (el) el.innerHTML = uniq(f).map(function (v) { return '<option value=\"' + esc(v) + '\">'; }).join(\"\");\n    });\n\n    var list = currentList();\n    $(\"tbody\").innerHTML = list.map(rowHTML).join(\"\");\n    $(\"cards\").innerHTML = list.map(cardHTML).join(\"\");\n\n    var empty = $(\"empty\");\n    if (!state.entries.length) {\n      empty.hidden = false;\n      empty.innerHTML = \"<h2>No parts yet<\/h2><div>Tap <b>+ Add part<\/b> to enter your first vehicle, model and MRP.<\/div>\";\n    } else if (!list.length) {\n      empty.hidden = false;\n      empty.innerHTML = \"<h2>No match<\/h2><div>No part matches this search or filter. Clear them to see everything.<\/div>\";\n    } else {\n      empty.hidden = true;\n    }\n\n    var totalStock = state.entries.reduce(function (s, e) { return s + num(e.stock); }, 0);\n    var lowCount = state.entries.filter(function (e) { return num(e.stock) > 0 && num(e.stock) <= 3; }).length;\n    var outCount = state.entries.filter(function (e) { return num(e.stock) <= 0; }).length;\n    var vehicles = uniq(\"vehicle\").length;\n    $(\"stats\").innerHTML =\n      '<div class=\"stat\">Parts <b>' + state.entries.length + \"<\/b><\/div>\" +\n      '<div class=\"stat\">Vehicles <b>' + vehicles + \"<\/b><\/div>\" +\n      '<div class=\"stat\">Total stock <b>' + totalStock + \"<\/b><\/div>\" +\n      (lowCount ? '<div class=\"stat\">Low stock <b class=\"stk-low\">' + lowCount + \"<\/b><\/div>\" : \"\") +\n      (outCount ? '<div class=\"stat\">Out of stock <b class=\"stk-out\">' + outCount + \"<\/b><\/div>\" : \"\") +\n      (list.length !== state.entries.length ? '<div class=\"stat\">Showing <b>' + list.length + \"<\/b><\/div>\" : \"\");\n  }\n\n  function toast(msg) {\n    var t = $(\"toast\");\n    t.textContent = msg;\n    t.classList.add(\"show\");\n    clearTimeout(toast._t);\n    toast._t = setTimeout(function () { t.classList.remove(\"show\"); }, 2600);\n  }\n\n  /* in-app dialogs: browser confirm()/alert() can be blocked in phone browsers and app viewers */\n  var askResolve = null;\n  function ask(o) {\n    o = o || {};\n    return new Promise(function (res) {\n      askResolve = res;\n      $(\"askTitle\").textContent = o.title || \"Confirm\";\n      $(\"askMsg\").textContent = o.msg || \"\";\n      $(\"askOk\").textContent = o.ok || \"OK\";\n      $(\"askCancel\").textContent = o.cancel || \"Cancel\";\n      $(\"askCancel\").hidden = !!o.hideCancel;\n      $(\"ask\").hidden = false;\n    });\n  }\n  function askDone(v) {\n    if ($(\"ask\").hidden) return;\n    $(\"ask\").hidden = true;\n    var r = askResolve;\n    askResolve = null;\n    if (r) r(v);\n  }\n  function notify(o) {\n    ask({ title: (o && o.title) || \"Notice\", msg: (o && o.msg) || \"\", ok: (o && o.ok) || \"OK\", hideCancel: true });\n  }\n  function banner(title, msg) {\n    var b = $(\"storageBanner\");\n    b.innerHTML = \"<b>\" + esc(title) + \"<\/b><span>\" + esc(msg) + \"<\/span>\";\n    b.hidden = false;\n  }\n  function storageOK() {\n    try {\n      localStorage.setItem(\"__fibre_test\", \"1\");\n      localStorage.removeItem(\"__fibre_test\");\n      return true;\n    } catch (e) { return false; }\n  }\n\n  /* ---------- form ---------- */\n  function openForm(entry) {\n    editingId = entry && entry.id ? entry.id : null;\n    $(\"modalTitle\").textContent = editingId ? \"Edit part\" : \"Add part\";\n    $(\"cat\").value = entry ? (entry.cat || CATS[0]) : (filters.cat || CATS[0]);\n    $(\"brand\").value = entry ? (entry.brand || \"\") : (filters.brand || \"\");\n    $(\"vehicle\").value = entry ? (entry.vehicle || \"\") : (filters.vehicle || \"\");\n    $(\"colour\").value = entry ? (entry.colour || \"\") : \"\";\n    $(\"mrp\").value = entry && entry.mrp !== \"\" && entry.mrp != null ? entry.mrp : \"\";\n    $(\"wdisc\").value = entry && entry.wdisc !== \"\" && entry.wdisc != null ? entry.wdisc : \"\";\n    $(\"rdisc\").value = entry && entry.rdisc !== \"\" && entry.rdisc != null ? entry.rdisc : \"\";\n    $(\"stock\").value = entry && entry.stock != null && entry.stock !== \"\" ? entry.stock : 0;\n    $(\"partNo\").value = entry ? (entry.partNo || \"\") : \"\";\n    $(\"notes\").value = entry ? (entry.notes || \"\") : \"\";\n    [\"errBrand\", \"errVehicle\", \"errMrp\", \"errWdisc\", \"errRdisc\"].forEach(function (id) {\n      $(id).classList.remove(\"show\");\n    });\n    $(\"discHint\").hidden = true;\n    previewPrices();\n    $(\"modal\").hidden = false;\n    $(\"brand\").focus();\n  }\n\n  function closeForm() {\n    $(\"modal\").hidden = true;\n    editingId = null;\n  }\n\n  /* the discounts last used for a brand are remembered, so they can be picked again */\n  function brandDefaults(brand) {\n    var b = String(brand || \"\").trim().toLowerCase();\n    if (!b) return null;\n    var best = null, bestSet = null;\n    state.entries.forEach(function (e) {\n      if (String(e.brand || \"\").trim().toLowerCase() !== b) return;\n      if (!best || String(e.updated || \"\") >= String(best.updated || \"\")) best = e;\n      /* skip entries saved with no discount at all, so a blank entry does not wipe the brand's rates */\n      if (num(e.wdisc) > 0 || num(e.rdisc) > 0) {\n        if (!bestSet || String(e.updated || \"\") >= String(bestSet.updated || \"\")) bestSet = e;\n      }\n    });\n    var pick = bestSet || best;\n    if (!pick) return null;\n    return { wdisc: num(pick.wdisc), rdisc: num(pick.rdisc) };\n  }\n\n  function applyBrandDiscounts() {\n    var brand = $(\"brand\").value.trim();\n    var d = brandDefaults(brand);\n    var hint = $(\"discHint\");\n    if (!d) {\n      hint.hidden = true;\n      hint.textContent = \"\";\n      return;\n    }\n    $(\"wdisc\").value = d.wdisc;\n    $(\"rdisc\").value = d.rdisc;\n    hint.hidden = false;\n    hint.innerHTML = \"Discounts for <b>\" + esc(brand) + \"<\/b> picked from its last entry: wholesale \" +\n      d.wdisc + \"%, retail \" + d.rdisc + \"%. Change them if you want different rates.\";\n    previewPrices();\n  }\n\n  function previewPrices() {\n    var mrpRaw = $(\"mrp\").value.trim();\n    var wd = $(\"wdisc\").value.trim();\n    var rd = $(\"rdisc\").value.trim();\n    var el = $(\"preview\");\n    if (mrpRaw === \"\" || !isFinite(parseFloat(mrpRaw))) {\n      el.textContent = \"Enter MRP to see wholesale and retail prices.\";\n      return;\n    }\n    var p = pricesOf({ mrp: mrpRaw, wdisc: wd === \"\" ? 0 : wd, rdisc: rd === \"\" ? 0 : rd });\n    var html = \"MRP <b>\" + money(p.mrp) + \"<\/b> · Wholesale <b>\" + money(p.wholesale) +\n      \"<\/b> (\" + p.wdisc + \"% off) · Retail <b>\" + money(p.retail) + \"<\/b> (\" + p.rdisc + \"% off)\";\n    if (p.wholesale > p.retail) {\n      html += '<div class=\"warn\">Check discounts: wholesale is higher than retail here.<\/div>';\n    } else if (p.wholesale === p.retail && p.mrp > 0) {\n      html += '<div class=\"warn\">Wholesale and retail are the same price.<\/div>';\n    }\n    el.innerHTML = html;\n  }\n\n  function submitForm(ev) {\n    ev.preventDefault();\n    var brand = $(\"brand\").value.trim();\n    var vehicle = $(\"vehicle\").value.trim();\n    var mrpRaw = $(\"mrp\").value.trim();\n    var wRaw = $(\"wdisc\").value.trim();\n    var rRaw = $(\"rdisc\").value.trim();\n    var ok = true;\n\n    $(\"errBrand\").classList.toggle(\"show\", !brand); if (!brand) ok = false;\n    $(\"errVehicle\").classList.toggle(\"show\", !vehicle); if (!vehicle) ok = false;\n\n    var mrpOk = mrpRaw !== \"\" && isFinite(parseFloat(mrpRaw)) && parseFloat(mrpRaw) >= 0;\n    $(\"errMrp\").classList.toggle(\"show\", !mrpOk); if (!mrpOk) ok = false;\n\n    var wOk = wRaw === \"\" || (isFinite(parseFloat(wRaw)) && parseFloat(wRaw) >= 0 && parseFloat(wRaw) <= 100);\n    $(\"errWdisc\").classList.toggle(\"show\", !wOk); if (!wOk) ok = false;\n\n    var rOk = rRaw === \"\" || (isFinite(parseFloat(rRaw)) && parseFloat(rRaw) >= 0 && parseFloat(rRaw) <= 100);\n    $(\"errRdisc\").classList.toggle(\"show\", !rOk); if (!rOk) ok = false;\n\n    if (!ok) return;\n\n    var rec = {\n      id: editingId || uid(),\n      cat: $(\"cat\").value,\n      brand: brand,\n      vehicle: vehicle,\n      partNo: $(\"partNo\").value.trim(),\n      colour: $(\"colour\").value.trim(),\n      mrp: round2(mrpRaw),\n      wdisc: wRaw === \"\" ? 0 : round2(wRaw),\n      rdisc: rRaw === \"\" ? 0 : round2(rRaw),\n      stock: Math.round(num($(\"stock\").value)),\n      notes: $(\"notes\").value.trim(),\n      updated: new Date().toISOString()\n    };\n\n    var dup = state.entries.some(function (e) {\n      if (e.id === rec.id || e.cat !== rec.cat) return false;\n      if ((e.brand || \"\").toLowerCase() !== rec.brand.toLowerCase()) return false;\n      if ((e.vehicle || \"\").toLowerCase() !== rec.vehicle.toLowerCase()) return false;\n      if ((e.colour || \"\").toLowerCase() !== (rec.colour || \"\").toLowerCase()) return false;\n      /* same part number is a real duplicate; without one, same brand + vehicle + colour counts */\n      if (rec.partNo || e.partNo) return (e.partNo || \"\").toLowerCase() === rec.partNo.toLowerCase();\n      return true;\n    });\n    if (!dup) { commit(rec); return; }\n    ask({\n      title: \"Already in the list\",\n      msg: rec.cat + \" — \" + rec.brand + \" \" + rec.vehicle +\n        (rec.partNo ? \" · \" + rec.partNo : \"\") + (rec.colour ? \" (\" + rec.colour + \")\" : \"\") +\n        \" is already saved.\\n\\nSave this as a separate entry anyway?\",\n      ok: \"Save anyway\"\n    }).then(function (yes) { if (yes) commit(rec); });\n  }\n\n  function commit(rec) {\n    var wasEdit = !!(editingId && state.entries.some(function (e) { return e.id === editingId; }));\n    if (wasEdit) {\n      state.entries = state.entries.map(function (e) { return e.id === editingId ? rec : e; });\n    } else {\n      state.entries.push(rec);\n    }\n    var stored = save();\n    closeForm();\n    render();\n    if (!stored) {\n      banner(\"Storage is blocked in this browser.\", \"Entries will be lost when the page is closed. Open the file in Chrome, or use Backup to keep a file.\");\n      toast(\"Added, but not saved on this device\");\n    } else {\n      toast(wasEdit ? \"Part updated\" : \"Part added\");\n    }\n  }\n\n  /* ---------- actions ---------- */\n  function del(id) {\n    var e = byId(id);\n    if (!e) return;\n    var p = pricesOf(e);\n    ask({\n      title: \"Delete part\",\n      msg: \"Delete \" + e.cat + \" — \" + e.vehicle + \" · \" + e.brand +\n        (e.partNo ? \" \" + e.partNo : \"\") + (e.colour ? \" (\" + e.colour + \")\" : \"\") +\n        \" · retail \" + money(p.retail) + \"?\",\n      ok: \"Delete\"\n    }).then(function (yes) {\n      if (!yes) return;\n      state.entries = state.entries.filter(function (x) { return x.id !== id; });\n      save();\n      render();\n      toast(\"Deleted\");\n    });\n  }\n\n  function dup(id) {\n    var e = byId(id);\n    if (!e) return;\n    openForm({\n      id: null, cat: e.cat, brand: e.brand, vehicle: e.vehicle, partNo: \"\", colour: e.colour,\n      mrp: e.mrp, wdisc: e.wdisc, rdisc: e.rdisc, notes: e.notes, stock: 0\n    });\n    editingId = null;\n    $(\"modalTitle\").textContent = \"Copy of \" + e.brand + \" \" + e.vehicle;\n  }\n\n  /* ---------- stock ---------- */\n  var stkId = null;\n\n  function openStock(id) {\n    var e = byId(id);\n    if (!e) return;\n    stkId = id;\n    $(\"stkInfo\").textContent = e.cat + \" · \" + e.vehicle + \" · \" + e.brand +\n      (e.partNo ? \" \" + e.partNo : \"\") +\n      (e.colour ? \" · \" + e.colour : \"\") + \"\\nCurrent stock: \" + num(e.stock) + \" pcs\";\n    $(\"stkQty\").value = \"1\";\n    updateStockPreview();\n    $(\"stk\").hidden = false;\n    $(\"stkQty\").focus();\n    $(\"stkQty\").select();\n  }\n\n  function updateStockPreview() {\n    var e = byId(stkId);\n    if (!e) return;\n    var q = Math.round(num($(\"stkQty\").value));\n    var cur = num(e.stock);\n    $(\"stkPreview\").textContent = \"After stock in: \" + (cur + q) + \"   ·   After stock out: \" + (cur - q);\n  }\n\n  function applyStock(dir) {\n    var e = byId(stkId);\n    if (!e) return;\n    var q = Math.round(num($(\"stkQty\").value));\n    if (!(q > 0)) { toast(\"Enter a quantity of 1 or more\"); return; }\n    if (dir < 0 && q > num(e.stock)) { toast(\"Only \" + num(e.stock) + \" pcs in stock\"); return; }\n    e.stock = num(e.stock) + dir * q;\n    e.updated = new Date().toISOString();\n    save();\n    render();\n    $(\"stk\").hidden = true;\n    toast(dir > 0 ? q + \" stock in · ab \" + num(e.stock) + \" pcs\" : q + \" stock out · ab \" + num(e.stock) + \" pcs\");\n  }\n\n  /* ---------- export / backup ---------- */\n  function csvCell(v) {\n    var s = String(v == null ? \"\" : v);\n    if (/[\",\\n\\r]/.test(s)) return '\"' + s.replace(/\"/g, '\"\"') + '\"';\n    return s;\n  }\n\n  function buildCSV(list) {\n    var head = [\"Category\", \"Vehicle / Model\", \"Colour\", \"Brand\", \"Part No\", \"MRP\", \"Wholesale Discount %\", \"Wholesale Price\",\n      \"Retail Discount %\", \"Retail Price\", \"Stock\", \"Notes\", \"Updated\"];\n    var lines = [head.map(csvCell).join(\",\")];\n    list.forEach(function (e) {\n      var p = pricesOf(e);\n      lines.push([\n        e.cat, e.vehicle, e.colour || \"\", e.brand, e.partNo || \"\", p.mrp,\n        p.wdisc, p.wholesale, p.rdisc, p.retail,\n        num(e.stock), e.notes || \"\",\n        e.updated ? new Date(e.updated).toLocaleDateString(\"en-GB\") : \"\"\n      ].map(csvCell).join(\",\"));\n    });\n    return \"\\uFEFF\" + lines.join(\"\\r\\n\");\n  }\n\n  function stamp() {\n    var d = new Date();\n    var p = function (n) { return String(n).padStart(2, \"0\"); };\n    return d.getFullYear() + \"-\" + p(d.getMonth() + 1) + \"-\" + p(d.getDate());\n  }\n\n  function download(name, text, mime) {\n    var blob = new Blob([text], { type: mime || \"text/plain;charset=utf-8\" });\n    var url = URL.createObjectURL(blob);\n    var a = document.createElement(\"a\");\n    a.href = url;\n    a.download = name;\n    document.body.appendChild(a);\n    a.click();\n    setTimeout(function () {\n      document.body.removeChild(a);\n      URL.revokeObjectURL(url);\n    }, 400);\n  }\n\n  var txtState = { kind: \"\", value: \"\" };\n\n  function openText(o) {\n    txtState.kind = o.kind || \"\";\n    txtState.value = o.value || \"\";\n    $(\"txtTitle\").textContent = o.title || \"Text\";\n    $(\"txtMsg\").textContent = o.msg || \"\";\n    $(\"txtArea\").value = txtState.value;\n    var isRestore = o.kind === \"restore\";\n    $(\"txtArea\").hidden = isRestore;\n    $(\"txtCopy\").hidden = isRestore;\n    $(\"txtDownload\").hidden = isRestore;\n    $(\"txtRestoreWrap\").hidden = !isRestore;\n    $(\"txtRestoreGo\").hidden = !isRestore;\n    $(\"txtPaste\").value = \"\";\n    $(\"txt\").hidden = false;\n  }\n\n  function closeText() { $(\"txt\").hidden = true; }\n\n  function copyText(str) {\n    function legacy() {\n      var ok = false;\n      try {\n        var ta = $(\"txtArea\");\n        ta.value = str;\n        ta.focus();\n        ta.select();\n        ta.setSelectionRange(0, str.length);\n        ok = document.execCommand(\"copy\");\n      } catch (e) { ok = false; }\n      toast(ok ? \"Copied\" : \"Copy failed — select the text and copy it\");\n    }\n    if (navigator.clipboard && navigator.clipboard.writeText) {\n      navigator.clipboard.writeText(str).then(function () { toast(\"Copied\"); }, legacy);\n    } else {\n      legacy();\n    }\n  }\n\n  function exportCSV() {\n    var list = currentList();\n    if (!list.length) { toast(\"Nothing to export\"); return; }\n    var csv = buildCSV(list);\n    download(\"fibre-parts-\" + stamp() + \".csv\", csv, \"text/csv;charset=utf-8\");\n    openText({\n      kind: \"csv\",\n      title: \"CSV / Excel\",\n      msg: \"If the file does not download, press \\\"Copy text\\\" and paste it into an empty Excel sheet (Data > Text to Columns > Comma).\",\n      value: csv\n    });\n  }\n\n  function backup() {\n    download(\"fibre-parts-backup-\" + stamp() + \".json\", JSON.stringify(state, null, 2), \"application/json\");\n    toast(\"Backup file downloaded\");\n  }\n\n  function restore() {\n    openText({\n      kind: \"restore\",\n      title: \"Restore backup\",\n      msg: \"Choose a backup file, or paste the backup text you saved earlier.\"\n    });\n  }\n\n  function applyRestoreText(text) {\n    var data;\n    try { data = JSON.parse(String(text)); }\n    catch (e) {\n      notify({ title: \"Backup not readable\", msg: \"This is not valid backup text (JSON could not be read).\" });\n      return;\n    }\n    applyRestore(data);\n  }\n\n  function applyRestore(data) {\n    var incoming = data && Array.isArray(data.entries) ? data.entries : (Array.isArray(data) ? data : null);\n    if (!incoming) { notify({ title: \"No entries\", msg: \"No part entries were found in this backup.\" }); return; }\n    incoming = incoming.filter(function (e) { return e && e.vehicle; })\n      .map(function (e) {\n        return normalizeEntry({\n          id: e.id || uid(),\n          cat: e.cat || CATS[0],\n          brand: e.brand || \"\",\n          vehicle: String(e.vehicle || \"\"),\n          model: e.model || \"\",\n          colour: e.colour || \"\",\n          mrp: round2(e.mrp),\n          wdisc: num(e.wdisc),\n          rdisc: num(e.rdisc),\n          stock: Math.round(num(e.stock)),\n          notes: e.notes || \"\",\n          updated: e.updated || new Date().toISOString()\n        });\n      });\n    if (!incoming.length) { notify({ title: \"No entries\", msg: \"This backup has no usable entries.\" }); return; }\n    ask({\n      title: \"Restore backup\",\n      msg: \"The backup has \" + incoming.length + \" entries. The list right now has \" + state.entries.length + \".\\n\\nReplace all = keep only the backup.\\nMerge = add the backup entries to the current list.\",\n      ok: \"Replace all\",\n      cancel: \"Merge\"\n    }).then(function (replace) {\n      if (replace) {\n        state.entries = incoming;\n      } else {\n        var have = {};\n        state.entries.forEach(function (e) { have[e.id] = 1; });\n        incoming.forEach(function (e) {\n          if (!have[e.id]) { state.entries.push(e); have[e.id] = 1; }\n        });\n      }\n      if (data && data.settings) applySettings(data.settings);\n      save();\n      applyVisibility();\n      render();\n      toast(\"Restored \" + incoming.length + \" entries\");\n    });\n  }\n\n  /* ---------- print ---------- */\n  function buildPrintHTML(list) {\n    var hide = !!state.settings.hideWholesaleInPrint;\n    var cols = 7 + (hide ? 0 : 1);\n    var head = \"<tr><th>Vehicle / Model<\/th><th>Colour<\/th><th>Brand<\/th><th>Part No<\/th><th class=\\\"n\\\">MRP<\/th>\" +\n      (hide ? \"\" : \"<th class=\\\"n\\\">Wholesale<\/th>\") +\n      \"<th class=\\\"n\\\">Retail<\/th><th>Notes<\/th><\/tr>\";\n    var body = \"\", lastCat = null;\n    CATS.concat([\"Other\"]).forEach(function (cat) {\n      var rows = list.filter(function (e) { return (e.cat === cat) || (cat === \"Other\" && CATS.indexOf(e.cat) === -1); });\n      if (!rows.length) return;\n      body += '<tr class=\"grp\"><td colspan=\"' + cols + '\">' + esc(cat) + \" (\" + rows.length + \")<\/td><\/tr>\";\n      rows.forEach(function (e) {\n        var p = pricesOf(e);\n        body += \"<tr><td>\" + esc(e.vehicle) + \"<\/td><td>\" + esc(e.colour || \"\") + \"<\/td><td>\" + esc(e.brand) + \"<\/td><td>\" + esc(e.partNo || \"\") + \"<\/td>\" +\n          '<td class=\"n\">' + plain(p.mrp) + \"<\/td>\" +\n          (hide ? \"\" : '<td class=\"n\">' + plain(p.wholesale) + \"<\/td>\") +\n          '<td class=\"n\">' + plain(p.retail) + \"<\/td><td>\" + esc(e.notes || \"\") + \"<\/td><\/tr>\";\n      });\n      lastCat = cat;\n    });\n    var d = new Date();\n    var when = d.toLocaleDateString(\"en-GB\", { day: \"2-digit\", month: \"short\", year: \"numeric\" });\n    var filterNote = [filters.cat, filters.brand, filters.vehicle, filters.q ? 'search \"' + filters.q + '\"' : \"\"]\n      .filter(Boolean).join(\" · \");\n    return \"<h2>Fibre Parts Rate List<\/h2>\" +\n      '<div class=\"meta\">' + when + (filterNote ? \" · \" + esc(filterNote) : \"\") +\n      \" · \" + list.length + \" entries<\/div>\" +\n      \"<table><thead>\" + head + \"<\/thead><tbody>\" + body + \"<\/tbody><\/table>\" +\n      '<div class=\"meta\" style=\"margin-top:8px\">Rates in ₹. MRP is inclusive of taxes. Prices are subject to change without notice.<\/div>';\n  }\n\n  function printList() {\n    var list = currentList();\n    if (!list.length) { toast(\"Nothing to print\"); return; }\n    $(\"printArea\").innerHTML = buildPrintHTML(list);\n    window.print();\n  }\n\n  /* ---------- events ---------- */\n  $(\"tabs\").addEventListener(\"click\", function (e) {\n    var b = e.target.closest(\".tab\");\n    if (!b) return;\n    filters.cat = b.getAttribute(\"data-cat\") || \"\";\n    render();\n  });\n\n  $(\"addBtn\").addEventListener(\"click\", function () { openForm(null); });\n  $(\"closeBtn\").addEventListener(\"click\", closeForm);\n  $(\"cancelBtn\").addEventListener(\"click\", closeForm);\n  $(\"modal\").addEventListener(\"click\", function (e) { if (e.target === $(\"modal\")) closeForm(); });\n  document.addEventListener(\"keydown\", function (e) {\n    if (e.key !== \"Escape\") return;\n    if (!$(\"ask\").hidden) { askDone(false); return; }\n    if (!$(\"stk\").hidden) { $(\"stk\").hidden = true; return; }\n    if (!$(\"txt\").hidden) { closeText(); return; }\n    if (!$(\"modal\").hidden) closeForm();\n  });\n  $(\"form\").addEventListener(\"submit\", submitForm);\n  $(\"saveBtn\").addEventListener(\"click\", function (e) { e.preventDefault(); submitForm(e); });\n  $(\"askOk\").addEventListener(\"click\", function () { askDone(true); });\n  $(\"askCancel\").addEventListener(\"click\", function () { askDone(false); });\n  $(\"ask\").addEventListener(\"click\", function (e) { if (e.target === $(\"ask\")) askDone(false); });\n  [\"mrp\", \"wdisc\", \"rdisc\"].forEach(function (id) { $(id).addEventListener(\"input\", previewPrices); });\n  $(\"brand\").addEventListener(\"input\", applyBrandDiscounts);\n  $(\"brand\").addEventListener(\"change\", applyBrandDiscounts);\n  [\"wdisc\", \"rdisc\"].forEach(function (id) {\n    $(id).addEventListener(\"input\", function () { $(\"discHint\").hidden = true; });\n  });\n\n  $(\"q\").addEventListener(\"input\", function () { filters.q = this.value; render(); });\n  $(\"fBrand\").addEventListener(\"change\", function () { filters.brand = this.value; render(); });\n  $(\"fVehicle\").addEventListener(\"change\", function () { filters.vehicle = this.value; render(); });\n  $(\"fStock\").addEventListener(\"change\", function () { filters.stock = this.value; render(); });\n\n  $(\"stkClose\").addEventListener(\"click\", function () { $(\"stk\").hidden = true; });\n  $(\"stk\").addEventListener(\"click\", function (e) { if (e.target === $(\"stk\")) $(\"stk\").hidden = true; });\n  $(\"stkIn\").addEventListener(\"click\", function () { applyStock(1); });\n  $(\"stkOut\").addEventListener(\"click\", function () { applyStock(-1); });\n  $(\"stkQty\").addEventListener(\"input\", updateStockPreview);\n\n  $(\"tbody\").addEventListener(\"click\", onAct);\n  $(\"cards\").addEventListener(\"click\", onAct);\n  function onAct(e) {\n    var b = e.target.closest(\"button[data-act]\");\n    if (!b) return;\n    var id = b.getAttribute(\"data-id\");\n    var act = b.getAttribute(\"data-act\");\n    if (act === \"edit\") {\n      var ent = byId(id);\n      if (ent) openForm(ent);\n    } else if (act === \"del\") {\n      del(id);\n    } else if (act === \"dup\") {\n      dup(id);\n    } else if (act === \"stkin\" || act === \"stkout\") {\n      openStock(id);\n    }\n  }\n\n  $(\"exportBtn\").addEventListener(\"click\", exportCSV);\n  $(\"backupBtn\").addEventListener(\"click\", backup);\n  $(\"restoreBtn\").addEventListener(\"click\", restore);\n  $(\"txtClose\").addEventListener(\"click\", closeText);\n  $(\"txt\").addEventListener(\"click\", function (e) { if (e.target === $(\"txt\")) closeText(); });\n  $(\"txtCopy\").addEventListener(\"click\", function () { copyText(txtState.value); });\n  $(\"txtDownload\").addEventListener(\"click\", function () {\n    var isCsv = txtState.kind === \"csv\";\n    download((isCsv ? \"fibre-parts-\" : \"fibre-parts-backup-\") + stamp() + (isCsv ? \".csv\" : \".json\"),\n      txtState.value, isCsv ? \"text/csv;charset=utf-8\" : \"application/json\");\n  });\n  $(\"txtPick\").addEventListener(\"click\", function () { $(\"restoreFile\").click(); });\n  $(\"txtRestoreGo\").addEventListener(\"click\", function () {\n    var t = $(\"txtPaste\").value.trim();\n    if (!t) { toast(\"Paste the backup text first\"); return; }\n    applyRestoreText(t);\n  });\n  $(\"restoreFile\").addEventListener(\"change\", function () {\n    var f = this.files && this.files[0];\n    this.value = \"\";\n    if (!f) return;\n    var reader = new FileReader();\n    reader.onload = function () { closeText(); applyRestoreText(String(reader.result)); };\n    reader.onerror = function () { notify({ title: \"File error\", msg: \"The file could not be read.\" }); };\n    reader.readAsText(f);\n  });\n\n  $(\"printBtn\").addEventListener(\"click\", printList);\n  $(\"hideWholesalePrint\").addEventListener(\"change\", function () {\n    state.settings.hideWholesaleInPrint = this.checked;\n    save();\n  });\n  $(\"hideWholesaleList\").addEventListener(\"change\", function () {\n    state.settings.hideWholesaleInList = this.checked;\n    save();\n    applyVisibility();\n  });\n\n  /* ---------- boot ---------- */\n  $(\"cat\").innerHTML = CATS.map(function (c) { return '<option value=\"' + esc(c) + '\">' + esc(c) + \"<\/option>\"; }).join(\"\");\n  var fb = document.getElementById(\"filterBtn\");\n  if (fb) fb.addEventListener(\"click\", function () {\n    var tb = document.querySelector(\".toolbar\");\n    if (!tb) return;\n    tb.classList.toggle(\"open\");\n    fb.textContent = tb.classList.contains(\"open\") ? \"Hide filters \\u25b4\" : \"Filters \\u25be\";\n  });\n  $(\"build\").textContent = \"Build \" + BUILD;\n\n  var prevProbe = null;\n  try { prevProbe = localStorage.getItem(PROBE); } catch (e) { prevProbe = null; }\n  var canStore = storageOK();\n  var storedRaw = readRaw();\n  load();\n\n  var fromHash = hashLoad();\n  if (fromHash && (!state.entries.length || (fromHash.savedAt || 0) > (state.savedAt || 0))) {\n    state.entries = fromHash.entries.filter(function (e) { return e && e.id; }).map(normalizeEntry);\n    applySettings(fromHash.settings);\n    state.savedAt = fromHash.savedAt || 0;\n    if (canStore) {\n      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}\n    }\n  }\n  try { localStorage.setItem(PROBE, String(Date.now())); } catch (e) {}\n\n  applyVisibility();\n  if (!canStore) {\n    banner(\"Data cannot be saved in this browser.\", \"Storage is blocked here, so entries disappear when the page is closed. Use Backup to keep a file.\");\n  } else if (fromHash && !storedRaw) {\n    banner(\"This browser clears saved data on reload.\", \"Your entries were restored from the page address. Open the file in Chrome for normal saving, and use Backup regularly.\");\n  } else if (!prevProbe && !storedRaw && state.entries.length > 0) {\n    banner(\"Saving may not survive a reload here.\", \"Please reload the page once to check. If entries disappear, open the file in Chrome or use Backup.\");\n  }\n  showSaved(canStore && !!state.savedAt);\n  render();\n\n  window.__fibre = {\n    state: state, CATS: CATS, pricesOf: pricesOf, buildCSV: buildCSV,\n    buildPrintHTML: buildPrintHTML, currentList: currentList, render: render,\n    commit: commit, save: save, brandDefaults: brandDefaults, filters: filters,\n    normalizeEntry: normalizeEntry\n  };\n})();\n<\/script>\n<\/body>\n<\/html>\n";
@@ -1424,7 +1299,7 @@ var APPS = {
     fibre: { name: "Fibre Parts Manager", html: FIBRE_HTML, key: "fibreParts.v1" },
     battery: { name: "Battery Manager", html: BATTERY_HTML, key: "batteries.v1" }
   };
-  var K_FIRM = "pm.firm", K_BILLS = "pm.bills", K_SEQ = "pm.seq";
+  var K_FIRM = "pm.firm", K_BILLS = "pm.bills";
 
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -1449,7 +1324,6 @@ var APPS = {
   function paintFirm() {
     var f = firm();
     $("firmName").textContent = f.name || "Parts Manager";
-    var bits = [f.phone, f.addr].filter(Boolean);
     $("firmAddr").textContent = f.addr || "Tyre rates, fibre parts and billing, all in one place";
     $("firmPhone").textContent = f.phone || "";
   }
@@ -1461,7 +1335,7 @@ var APPS = {
     showBrand: true, showPartNo: true, showColour: false, showMrp: false,
     showSerial: true, showFirmPhone: true, showNote: true, showMeta: true,
     showDisc: true, showWords: true, showPhone: true, showSign: true,
-    deduct: true, strictStock: true, round: false, gstOnDefault: false, gstRate: 18, gstin: "", billTpl: "modern", threshold: 3, footer: "Thank you, visit again"
+    deduct: true, strictStock: true, round: false, gstOnDefault: false, gstRate: 18, gstin: "", threshold: 3, footer: "Thank you, visit again"
   };
 
   function thermalSize() {
@@ -1488,12 +1362,6 @@ var APPS = {
   };
 
   function tplListFor(size) { return TPL_BY_SIZE[size] || TPL_BY_SIZE.a4; }
-
-  function tplSafe(tpl, size) {
-    var list = tplListFor(size);
-    for (var i = 0; i < list.length; i++) if (list[i][0] === tpl) return tpl;
-    return list[0][0];
-  }
 
   function currentTpl() {
     var s = readKey(K_SET) || {};
@@ -1569,7 +1437,7 @@ var APPS = {
     $("setGstin").value = s.gstin || "";
     $("setGstRate").value = String(s.gstRate || 18);
     $("setGstDefault").checked = !!s.gstOnDefault;
-    $("setBillTpl").value = s.billTpl || "modern";
+    $("setBillTpl").value = s.billTpl || currentTpl();
   }
 
   function readSettingsForm() {
@@ -1597,7 +1465,7 @@ var APPS = {
     s.gstin = $("setGstin").value.trim();
     s.gstRate = Math.max(0, num($("setGstRate").value) || 18);
     s.gstOnDefault = $("setGstDefault").checked;
-    s.billTpl = $("setBillTpl").value || "modern";
+    s.billTpl = $("setBillTpl").value || currentTpl();
     s.thermal = formSize();
     s.tplBySize = s.tplBySize || {};
     s.tplBySize[s.thermal] = s.billTpl;
@@ -1776,12 +1644,6 @@ var APPS = {
     }
     setTimeout(applyRoleToFrame, 60);
   }
-  function clearFrame() {
-    try {
-      var d = frame.contentDocument || frame.contentWindow.document;
-      d.open(); d.write("<!doctype html><title>blank</title>"); d.close();
-    } catch (e) { frame.srcdoc = ""; }
-  }
 
   function goHome() {
     view = "home";
@@ -1819,6 +1681,7 @@ var APPS = {
     setNav("bill");
     if (!$("bNo").value) newBillNo();
     if (!$("bDate").value) $("bDate").value = todayStr();
+    if ($("bDatePicker")) $("bDatePicker").value = dmyToISOStrict($("bDate").value) || todayKey();
     if (!bill.lines.length) { setType("retail"); var _s = settings(); $("bGstOn").checked = !!_s.gstOnDefault; $("bGstRate").value = String(_s.gstRate || 18); totals(); }
     $("bSearch").focus();
     try { window.scrollTo(0, 0); } catch (e) {}
@@ -1876,7 +1739,12 @@ var APPS = {
   function addMonthsISO(iso, m) {
     var d = iso ? new Date(iso + "T00:00:00") : new Date();
     if (isNaN(d.getTime())) d = new Date();
+    var day = d.getDate();
+    d.setDate(1);
     d.setMonth(d.getMonth() + Math.max(0, Math.round(num(m))));
+    /* month-end clamp: 31 Jan + 1 month = 28/29 Feb, not 3 March */
+    var last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(day, last));
     var p = function (n) { return String(n).padStart(2, "0"); };
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
   }
@@ -2293,21 +2161,6 @@ var APPS = {
   $("bGstRate").addEventListener("change", totals);
 
 
-  function migrateExpiryRule() {
-    var s = readKey(K_SET) || {};
-    if (s.expiryMinus1) return;
-    var all = warranties();
-    if (all.length) {
-      all = all.map(function (w) {
-        var m = Math.max(1, Math.round(num(w.months) || 12));
-        return Object.assign({}, w, { expiryDate: expiryFromDMY(w.saleDate || todayDMY(), m) });
-      });
-      saveWarranties(all);
-    }
-    s.expiryMinus1 = true;
-    writeKey(K_SET, s);
-  }
-
   function lastBackupISO() {
     var raw = null;
     try { raw = localStorage.getItem("pm.lastBackup"); } catch (e) { raw = null; }
@@ -2358,6 +2211,67 @@ var APPS = {
       : "No backup taken yet — data lives only in this browser.";
   }
 
+  /* ---------- warranty expiry reminder ---------- */
+  var WARR_REMIND_DAYS = 30;
+  function warrantyDueSoon() {
+    return warranties().filter(function (w) {
+      if (w.status === "Claimed" || w.status === "Replaced") return false;
+      var d = daysLeft(w.expiryDate);
+      return d >= 0 && d <= WARR_REMIND_DAYS;
+    });
+  }
+
+  function paintWarrantyReminder() {
+    var el = $("warrantyReminder");
+    if (!el) return;
+    var list = warrantyDueSoon();
+    if (!list.length) { el.hidden = true; return; }
+    el.hidden = false;
+    var first = list[0];
+    var d = daysLeft(first.expiryDate);
+    $("warrantyReminderText").textContent = list.length === 1
+      ? "1 warranty expires soon: " + (first.serial || "—") + " (" + d + " days left)."
+      : list.length + " warranties expire within 30 days — next: " + (first.serial || "—") + " (" + d + " days left).";
+    var nb = $("warrantyNotifyBtn");
+    if (nb) {
+      if (!("Notification" in window)) nb.hidden = true;
+      else if (Notification.permission === "granted") { nb.textContent = "Alerts on"; nb.disabled = true; }
+      else if (Notification.permission === "denied") nb.hidden = true;
+      else { nb.textContent = "Enable alerts"; nb.disabled = false; nb.hidden = false; }
+    }
+  }
+
+  /* browser notification, at most once a day */
+  function notifyWarrantyDue() {
+    try {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      var list = warrantyDueSoon();
+      if (!list.length) return;
+      var day = todayKey();
+      var last = "";
+      try { last = localStorage.getItem("pm.warrNotifyDay") || ""; } catch (e) {}
+      if (last === day) return;
+      var names = list.slice(0, 3).map(function (w) { return (w.serial || "—") + " (" + daysLeft(w.expiryDate) + "d)"; }).join(", ");
+      new Notification("Warranty expiring soon", {
+        body: list.length + " record(s) expiring within " + WARR_REMIND_DAYS + " days: " + names,
+        icon: "icon-192.png",
+        tag: "pm-warranty-due"
+      });
+      try { localStorage.setItem("pm.warrNotifyDay", day); } catch (e) {}
+    } catch (e) {}
+  }
+
+  function askWarrantyAlerts() {
+    if (!("Notification" in window)) { toast("This browser has no notification support"); return; }
+    if (Notification.permission === "granted") { toast("Warranty alerts already on"); notifyWarrantyDue(); return; }
+    if (Notification.permission === "denied") { toast("Notifications are blocked in browser settings"); return; }
+    Notification.requestPermission().then(function (p) {
+      if (p === "granted") { toast("Warranty alerts on"); notifyWarrantyDue(); }
+      else toast("Alerts not allowed");
+      paintWarrantyReminder();
+    });
+  }
+
   function refreshHome() {
     var t = countOf("tyreRates.v1"), f = countOf("fibreParts.v1"), b = bills();
     $("tyreCount").textContent = t ? t + (t === 1 ? " entry" : " entries") : "No entries yet";
@@ -2379,6 +2293,7 @@ var APPS = {
     paintFirm();
     paintBackupReminder();
     paintLastBackup();
+    paintWarrantyReminder();
   }
 
   function todayStr() {
@@ -2403,6 +2318,18 @@ var APPS = {
     if (m) return m[3] + "-" + m[2] + "-" + m[1];
     if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
     return todayKey();
+  }
+  /* same as dmyToISO but returns "" when the date is not a real date */
+  function dmyToISOStrict(dmy) {
+    var s = String(dmy || "").trim();
+    var m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+    if (!m) return "";
+    var d = +m[1], mo = +m[2], y = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return "";
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return "";
+    var p = function (n) { return String(n).padStart(2, "0"); };
+    return y + "-" + p(mo) + "-" + p(d);
   }
 
   /* ---------- bill form ---------- */
@@ -2503,7 +2430,7 @@ var APPS = {
     $("bGstAmt").textContent = money(gstAmt);
     $("bSub").textContent = money(sub);
     $("bTotal").textContent = money(net);
-    $("bWords").textContent = net > 0 ? inWords(net) + " rupees only" : "";
+    $("bWords").textContent = net > 0 ? inWords(net) + " only" : "";
     var n = bill.lines.length;
     $("bItemCount").textContent = n ? n + (n === 1 ? " item" : " items") : "No items";
     return { sub: round2(sub), disc: round2(disc), gstOn: gstOn, gstRate: gstRate, gstAmt: gstAmt, total: net };
@@ -2550,7 +2477,7 @@ var APPS = {
           serial: serial, customer: rec.customer || "", phone: rec.phone || "",
           saleDate: isoToDMY(saleISO), months: months,
           expiryDate: expiryFromDMY(isoToDMY(saleISO), months),
-          status: "Active", note: "Bill " + rec.no
+          status: "Active", note: "Bill " + rec.no, billId: rec.id
         });
         added++;
       });
@@ -2560,8 +2487,17 @@ var APPS = {
   }
 
   function removeBillWarranties(rec) {
-    var w = warranties().filter(function (x) { return String(x.note || "") !== "Bill " + rec.no; });
+    var w = warranties().filter(function (x) {
+      if (x.billId) return x.billId !== rec.id;
+      return String(x.note || "") !== "Bill " + rec.no;   /* older records: match by bill number */
+    });
     saveWarranties(w);
+  }
+
+  /* did this bill actually take stock out when it was saved? */
+  function billDeductedStock(rec) {
+    if (rec && typeof rec.stockDeducted === "boolean") return rec.stockDeducted;
+    return settings().deduct !== false;      /* older bills: follow the current setting */
   }
 
   function adjustStock(lines, sign) {
@@ -2586,6 +2522,17 @@ var APPS = {
 
   function saveBill(thenPrint) {
     if (!bill.lines.length) { toast("Add at least one item first"); return; }
+    /* bill date must be a real date */
+    var bDateRaw = $("bDate").value.trim();
+    var bDateISO = bDateRaw ? dmyToISOStrict(bDateRaw) : todayKey();
+    if (!bDateISO) { toast("Bill date is not valid — use dd/mm/yyyy"); $("bDate").focus(); return; }
+    /* bill number must be unique (warranty records are linked to a bill by its number) */
+    var st0 = settings();
+    var billNo = $("bNo").value.trim() || ((st0.prefix || "") + String(Math.max(1, Math.round(num(st0.next)))).padStart(3, "0"));
+    var dupNo = bills().filter(function (b) {
+      return b.id !== editingBillId && String(b.no || "").trim().toLowerCase() === billNo.toLowerCase();
+    })[0];
+    if (dupNo) { toast("Bill no " + billNo + " already exists — change the bill number"); return; }
     /* battery: one serial per piece.  tyre: at least one batch number. */
     var badLine = null, badMsg = "";
     bill.lines.forEach(function (l) {
@@ -2646,9 +2593,10 @@ var APPS = {
     }
     var rec = {
       id: "b" + Date.now().toString(36),
-      no: $("bNo").value.trim() || ((st.prefix || "") + String(st.next).padStart(3, "0")),
-      day: todayKey(),
-      date: $("bDate").value.trim() || todayStr(),
+      no: billNo,
+      day: bDateISO,
+      date: isoToDMY(bDateISO).replace(/-/g, "/"),
+      stockDeducted: !!st.deduct,
       customer: $("bCust").value.trim() || "Cash Sale",
       phone: $("bPhone").value.trim(),
       type: bill.type,
@@ -2669,7 +2617,7 @@ var APPS = {
       var idx = -1;
       for (var i = 0; i < all.length; i++) { if (all[i].id === editingBillId) { idx = i; break; } }
       if (idx >= 0) {
-        adjustStock(all[idx].lines, 1);      /* put the old stock back first */
+        if (billDeductedStock(all[idx])) adjustStock(all[idx].lines, 1);   /* put the old stock back first */
         removeBillWarranties(all[idx]);      /* and replace its warranty records */
         rec.id = editingBillId;
         all[idx] = rec;
@@ -2705,6 +2653,7 @@ var APPS = {
     $("bSearch").value = "";
     $("bResults").hidden = true;
     $("bDate").value = todayStr();
+    if ($("bDatePicker")) $("bDatePicker").value = todayKey();
     newBillNo();
     setType("retail");
     renderLines();
@@ -2712,6 +2661,18 @@ var APPS = {
 
   /* ---------- printing ---------- */
   function inWords(n) {
+    var v = round2(num(n));
+    if (v < 0) v = 0;
+    var rupees = Math.floor(v + 1e-9);
+    var paise = Math.round((v - rupees) * 100);
+    if (paise === 100) { rupees += 1; paise = 0; }
+    var out = rupees ? inWordsInt(rupees) + " Rupees" : "";
+    if (paise) out += (out ? " and " : "") + inWordsInt(paise) + " Paise";
+    if (!out) out = "Zero Rupees";
+    return out;
+  }
+
+  function inWordsInt(n) {
     n = Math.round(num(n));
     if (!n) return "Zero";
     var a = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
@@ -2742,9 +2703,21 @@ var APPS = {
       pg.id = "printPageRule";
       document.head.appendChild(pg);
     }
-    pg.textContent = ts === "a4"
-      ? "@page{size:A4 portrait;margin:12mm}"
-      : "@page{size:" + ts + "mm auto;margin:2mm}";
+    if (ts === "a4") {
+      pg.textContent = "@page{size:A4 portrait;margin:12mm}";
+    } else {
+      /* "58mm auto" is not valid CSS (auto is not allowed next to a length), so Chrome
+         drops the rule and prints on A4. Measure the slip and give both lengths.
+         #printArea is display:none on screen, so show it off-screen for the measurement. */
+      var pa = $("printArea"), hmm = 0, saved = pa.getAttribute("style");
+      try {
+        pa.style.cssText = "display:block;position:absolute;left:-9999px;top:0;visibility:hidden;width:" + (ts === "58" ? "54mm" : "74mm") + ";";
+        hmm = Math.ceil(pa.getBoundingClientRect().height * 25.4 / 96);
+      } catch (e) {}
+      if (saved === null) pa.removeAttribute("style"); else pa.setAttribute("style", saved);
+      if (!(hmm > 0)) hmm = 200;
+      pg.textContent = "@page{size:" + ts + "mm " + (hmm + 4) + "mm;margin:2mm}";
+    }
 
     window.print();
   }
@@ -2826,7 +2799,7 @@ var APPS = {
       (st.showMeta !== false ? meta : "") +
       "<table><thead>" + head + "</thead><tbody>" + rows + "</tbody></table>" +
       sum +
-      (st.showWords ? '<div class="inv-words"><b>In words:</b> ' + esc(inWords(rec.total)) + " rupees only</div>" : "") +
+      (st.showWords ? '<div class="inv-words"><b>In words:</b> ' + esc(inWords(rec.total)) + " only</div>" : "") +
       '<div class="inv-foot">' +
       (st.showSign ? '<div class="sign">For ' + esc(f.name || "Parts Manager") +
         '<div class="sigspace"></div><div class="sigline">Authorised signatory</div></div>' : "") +
@@ -2986,7 +2959,6 @@ var APPS = {
     $("bvTitle").textContent = "Bill " + rec.no;
     var rows = rec.lines.map(function (l, i) {
       /* wahi format jo bill print me hai */
-      var st2 = settings();
       var nameLine = l.title || "";
       var subBits = [];
       var sl = (l.serials || []).filter(function (v) { return String(v || "").trim(); });
@@ -3044,7 +3016,7 @@ var APPS = {
       (rec.gstOn && rec.gstAmt ? '<div class="srow"><span>GST (' + rec.gstRate + '%)</span><b>+ ' + money(rec.gstAmt) + "</b></div>" : "") +
       (rec.roundOff ? '<div class="srow"><span>Round off</span><b>' + (rec.roundOff > 0 ? "+ " : "- ") + money(Math.abs(rec.roundOff)) + "</b></div>" : "") +
       '<div class="stotal"><span>Total</span><b>' + money(rec.total) + "</b></div>" +
-      '<div class="words">' + esc(inWords(rec.total)) + " rupees only</div>";
+      '<div class="words">' + esc(inWords(rec.total)) + " only</div>";
   }
 
   function billText(rec) {
@@ -3060,7 +3032,7 @@ var APPS = {
       (rec.gstOn && rec.gstAmt ? "GST (" + rec.gstRate + "%): " + money(rec.gstAmt) + "\n" : "") +
       (rec.roundOff ? "Round off: " + (rec.roundOff > 0 ? "+" : "-") + money(Math.abs(rec.roundOff)) + "\n" : "") +
       "Total: " + money(rec.total) + "\n" +
-      "In words: " + inWords(rec.total) + " rupees only";
+      "In words: " + inWords(rec.total) + " only";
   }
 
   function openShare() {
@@ -3147,6 +3119,7 @@ var APPS = {
     $("bNo").value = rec.no;
     $("bNoChip").textContent = rec.no;
     $("bDate").value = rec.date;
+    if ($("bDatePicker")) $("bDatePicker").value = dmyToISOStrict(rec.date) || todayKey();
     $("bCust").value = rec.customer || "";
     $("bPhone").value = rec.phone || "";
     $("bDisc").value = rec.disc || 0;
@@ -3174,19 +3147,22 @@ var APPS = {
     writeKey(K_BILLS, bills().filter(function (b) { return b.id !== id; }));
     pushTrash("bill", rec);
     /* this bill warranty records also go to trash, so restore brings them back */
-    warranties().filter(function (w) { return String(w.note || "") === "Bill " + rec.no; })
+    warranties().filter(function (w) {
+      if (w.billId) return w.billId === rec.id;
+      return String(w.note || "") === "Bill " + rec.no;
+    })
       .forEach(function (w) {
         var a = trashItems();
-        a.unshift({ kind: "warranty", billNo: rec.no, rec: w, at: new Date().toISOString() });
+        a.unshift({ kind: "warranty", billNo: rec.no, billId: rec.id, rec: w, at: new Date().toISOString() });
         writeKey(K_TRASH, a.slice(0, 200));
       });
-    adjustStock(rec.lines, 1);
+    if (billDeductedStock(rec)) adjustStock(rec.lines, 1);
     removeBillWarranties(rec);
     frameDirty = true;
     renderBills();
     refreshHome();
     openReports();
-    toast("Bill deleted, stock added back");
+    toast(billDeductedStock(rec) ? "Bill deleted, stock added back" : "Bill deleted");
   }
 
   /* ---------- events ---------- */
@@ -3199,25 +3175,6 @@ var APPS = {
   $("homeBtn").addEventListener("click", goHome);
   document.querySelectorAll("[data-home]").forEach(function (b) { b.addEventListener("click", goHome); });
 
-  if ($("editFirm")) $("editFirm").addEventListener("click", function () {
-    var f = firm();
-    $("fName").value = f.name;
-    $("fPhone").value = f.phone;
-    $("fAddr").value = f.addr;
-    $("firmModal").hidden = false;
-    $("fName").focus();
-  });
-  function closeFirm() { $("firmModal").hidden = true; }
-  $("firmClose").addEventListener("click", closeFirm);
-  $("firmCancel").addEventListener("click", closeFirm);
-  $("firmModal").addEventListener("click", function (e) { if (e.target === $("firmModal")) closeFirm(); });
-  $("firmSave").addEventListener("click", function () {
-    var f = { name: $("fName").value.trim(), phone: $("fPhone").value.trim(), addr: $("fAddr").value.trim() };
-    writeKey(K_FIRM, f);
-    closeFirm();
-    paintFirm();
-    toast("Firm details saved");
-  });
 
   $("bSearch").addEventListener("input", renderResults);
   $("bSearch").addEventListener("focus", renderResults);
@@ -3360,10 +3317,11 @@ var APPS = {
   function fullBackup() {
     var payload = {
       app: "Parts Manager",
-      version: "5.4.25",
+      version: "5.4.61",
       exportedAt: new Date().toISOString(),
       firm: readKey(K_FIRM) || {},
       settings: settings(),
+      trash: trashItems(),
       bills: bills(),
       warranties: warranties(),
       tyreRates: readKey("tyreRates.v1") || { entries: [] },
@@ -3417,6 +3375,7 @@ var APPS = {
         if (data.tyreRates) writeKey("tyreRates.v1", data.tyreRates);
         if (data.batteries) writeKey("batteries.v1", data.batteries);
         if (data.fibreParts) writeKey("fibreParts.v1", data.fibreParts);
+        if (Array.isArray(data.trash)) writeKey(K_TRASH, data.trash);
         fillSettings();
         paintFirm();
         renderBills();
@@ -3491,6 +3450,8 @@ var APPS = {
   });
 
   $("backupNowBtn").addEventListener("click", function () { fullBackup(); paintBackupReminder(); });
+  if ($("warrantyReminderBtn")) $("warrantyReminderBtn").addEventListener("click", openWarranty);
+  if ($("warrantyNotifyBtn")) $("warrantyNotifyBtn").addEventListener("click", askWarrantyAlerts);
   $("addWarrBtn").addEventListener("click", function () {
     resetWarrForm();
     $("wModal").hidden = false;
@@ -3697,7 +3658,7 @@ var APPS = {
 
   /* ---------- cloud sync (Supabase) ---------- */
   var K_CLOUD = "pm.cloud", K_DIRTY = "pm.dirty", K_SYNC_META = "pm.syncMeta";
-  var SYNC_KEYS = ["pm.bills", "pm.warranties", "tyreRates.v1", "fibreParts.v1", "batteries.v1", "pm.settings", "pm.firm"];
+  var SYNC_KEYS = ["pm.bills", "pm.warranties", "tyreRates.v1", "fibreParts.v1", "batteries.v1", "pm.settings", "pm.firm", "pm.trash"];
   var CLOUD_URL_DEFAULT = "https://dddwltbtgdosigfrfucr.supabase.co";
   var CLOUD_KEY_DEFAULT = "sb_publishable_O-iipqx3eeHyo8ljfMvPVQ_3l7FeB47";
 
@@ -4048,13 +4009,13 @@ var APPS = {
     if (all.some(function (b) { return b.id === t.rec.id; })) { toast("Bill already present"); return; }
     all.unshift(t.rec);
     writeKey(K_BILLS, all);
-    adjustStock(t.rec.lines || [], -1);
+    if (billDeductedStock(t.rec)) adjustStock(t.rec.lines || [], -1);
     a.splice(i, 1);
 
     /* bring back this bill warranty records from trash too */
     var back = 0;
     a = a.filter(function (x) {
-      if ((x.kind || "bill") === "warranty" && x.billNo && x.billNo === t.rec.no) {
+      if ((x.kind || "bill") === "warranty" && ((x.billId && x.billId === t.rec.id) || (x.billNo && x.billNo === t.rec.no))) {
         var ws = warranties();
         if (!ws.some(function (y) { return y.id === x.rec.id; })) { ws.unshift(x.rec); saveWarranties(ws); back++; }
         return false;
@@ -4126,6 +4087,16 @@ var APPS = {
     $("wDate").addEventListener("change", function () {
       var iso = dmyToISO(this.value);
       if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) $("wDatePicker").value = iso;
+    });
+  }
+
+  if ($("bDatePicker")) {
+    $("bDatePicker").addEventListener("change", function () {
+      if (this.value) $("bDate").value = isoToDMY(this.value).replace(/-/g, "/");
+    });
+    $("bDate").addEventListener("change", function () {
+      var iso = dmyToISOStrict(this.value);
+      if (iso) $("bDatePicker").value = iso;
     });
   }
 
@@ -4268,7 +4239,6 @@ var APPS = {
   function handleBack() {
     if (!$("askExit").hidden) return;                 /* a dialog is already asking: keep it */
     if (!$("askBill").hidden) return;
-    if (!$("firmModal").hidden) { closeFirm(); return; }
     if (view === "bill" && bill.lines.length) { openAskBill(); return; }
     if (view === "warrview") { openWarranty(); return; }
     if (view === "bulk") { openSettings(); return; }
@@ -4318,7 +4288,6 @@ var APPS = {
     /* dialogs first; page navigation is handled by the other handler (one page back) */
     if (!$("askExit").hidden) { $("askExit").hidden = true; return; }
     if (!$("askBill").hidden) { $("askBill").hidden = true; return; }
-    if (!$("firmModal").hidden) { closeFirm(); return; }
   });
 
   /* ---------- boot ---------- */
@@ -4327,7 +4296,7 @@ var APPS = {
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) { allowExit = false; keepHash(); pushGuard(); }
   });
-  var BUILD = "v5.4.60 \u00b7 24 Dec 2026";
+  var BUILD = "v5.4.61 \u00b7 25 Dec 2026";
   $("buildTag").textContent = BUILD;
   /* some browsers only allow history changes after the first tap: try again then */
   ["pointerdown", "touchstart", "keydown"].forEach(function (ev) {
@@ -4345,8 +4314,8 @@ var APPS = {
   refreshHome();
   renderLines();
   purgeTrash();
-  migrateExpiryRule();
   showLockIfNeeded();
+  notifyWarrantyDue();
   window.__pm = { firm: firm, catalog: catalog, bills: bills, lowItems: lowItems, inWords: inWords, billPrintHTML: billPrintHTML, myRole: myRole, fetchRole: fetchRole, applyRole: applyRole };
 })();
 </script>
