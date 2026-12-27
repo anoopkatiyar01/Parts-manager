@@ -135,6 +135,9 @@
   .billfilters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:12px}
   @media(max-width:760px){ .billfilters{grid-template-columns:1fr 1fr} }
   .billfilters input,.billfilters select{width:100%}
+  .lowfilters{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:12px}
+  @media(max-width:760px){ .lowfilters{grid-template-columns:1fr 1fr} }
+  .lowfilters input,.lowfilters select{width:100%}
   .warrfilters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:12px}
   @media(max-width:760px){ .warrfilters{grid-template-columns:1fr 1fr} }
   .warrfilters input,.warrfilters select{width:100%}
@@ -475,6 +478,7 @@
     #printArea thead th{background:#111;color:#fff;text-align:left;padding:6px 7px;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;border:0}
     #printArea tbody td{padding:6px 7px;border-bottom:1px solid #ddd;vertical-align:top}
     #printArea tbody tr:nth-child(even) td{background:#fafafa}
+    #printArea tbody tr.grp td{background:#f1f5f9;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:9.5px;color:#334155}
     #printArea td.n,#printArea th.n{text-align:right;white-space:nowrap}
     #printArea .isub{font-size:9.5px;color:#777;margin-top:1px}
     #printArea .inv-sum{display:flex;justify-content:flex-end;margin-top:10px}
@@ -829,6 +833,26 @@
           <label class="fl" for="lowTh" style="margin:0">Threshold</label>
           <input id="lowTh" type="number" min="0" step="1" value="3" style="width:80px">
           <button class="bt sm" type="button" id="lowPrint">Print list</button>
+        </div>
+        <div class="lowfilters">
+          <input id="lowQ" type="text" placeholder="Search item, brand, part no…" autocomplete="off">
+          <select id="lowSec">
+            <option value="">All sections</option>
+            <option value="tyre">Tyre</option>
+            <option value="fibre">Fibre</option>
+            <option value="battery">Battery</option>
+          </select>
+          <select id="lowStock">
+            <option value="">All stock</option>
+            <option value="out">Out of stock</option>
+            <option value="low">Low (above 0)</option>
+          </select>
+          <select id="lowSort">
+            <option value="low">Stock: low first</option>
+            <option value="high">Stock: high first</option>
+            <option value="name">Name A–Z</option>
+          </select>
+          <button class="bt sm" type="button" id="lowClear">Clear</button>
         </div>
         <table class="t">
           <thead><tr><th>Where</th><th>Item</th><th>Detail</th><th class="num">Stock</th></tr></thead>
@@ -3076,10 +3100,17 @@ var APPS = {
 
   function printLow(items, th) {
     var f = firm();
-    var rows = items.map(function (it, i) {
-      return "<tr><td>" + (i + 1) + "</td><td>" + esc(it.where) + "</td><td><b>" + esc(it.title) +
-        "</b></td><td>" + esc(it.sub || "") + "</td><td class='n'>" + num(it.stock) + "</td></tr>";
-    }).join("");
+    var rows = "", n = 0;
+    [["Tyre", "tyre"], ["Fibre", "fibre"], ["Battery", "battery"]].forEach(function (g) {
+      var grp = items.filter(function (it) { return it.src === g[1]; });
+      if (!grp.length) return;
+      rows += "<tr class='grp'><td colspan='5'>" + g[0] + " · " + grp.length + (grp.length === 1 ? " item" : " items") + "</td></tr>";
+      grp.forEach(function (it) {
+        n++;
+        rows += "<tr><td>" + n + "</td><td>" + esc(it.where) + "</td><td><b>" + esc(it.title) +
+          "</b></td><td>" + esc(it.sub || "") + "</td><td class='n'>" + num(it.stock) + "</td></tr>";
+      });
+    });
     printHTML('<div class="inv"><div class="inv-head"><div><div class="inv-firm">' + esc(f.name || "Parts Manager") +
       '</div><div class="inv-tag">Low stock and reorder list</div></div>' +
       '<div class="inv-right"><b>Report</b>' + esc(todayStr()) + "</div></div>" +
@@ -3180,10 +3211,28 @@ var APPS = {
       .sort(function (a, b) { return num(a.stock) - num(b.stock); });
   }
 
+  /* low stock list par lagne wale filters */
+  function lowFiltered() {
+    var list = lowItems(settings().threshold);
+    var q = ($("lowQ") && $("lowQ").value || "").trim().toLowerCase();
+    var sec = ($("lowSec") && $("lowSec").value) || "";
+    var stk = ($("lowStock") && $("lowStock").value) || "";
+    var srt = ($("lowSort") && $("lowSort").value) || "low";
+    if (q) list = list.filter(function (it) {
+      return [it.title, it.sub, it.where, it.brand, it.partNo].join(" ").toLowerCase().indexOf(q) > -1;
+    });
+    if (sec) list = list.filter(function (it) { return it.src === sec; });
+    if (stk === "out") list = list.filter(function (it) { return num(it.stock) <= 0; });
+    else if (stk === "low") list = list.filter(function (it) { return num(it.stock) > 0; });
+    if (srt === "high") list = list.slice().sort(function (a, b) { return num(b.stock) - num(a.stock); });
+    else if (srt === "name") list = list.slice().sort(function (a, b) { return String(a.title || "").localeCompare(String(b.title || "")); });
+    return list;
+  }
+
   function renderLow() {
     var th = settings().threshold;
     if ($("lowTh") && document.activeElement !== $("lowTh")) $("lowTh").value = th;
-    var list = lowItems(th);
+    var list = lowFiltered();
     var groups = { "Tyre": [], "Fibre": [], "Battery": [] };
     list.forEach(function (it) {
       var g = it.src === "tyre" ? "Tyre" : it.src === "battery" ? "Battery" : "Fibre";
@@ -3201,6 +3250,8 @@ var APPS = {
       }).join("");
     });
     $("lowBody").innerHTML = html;
+    var filtered = ($("lowQ") && $("lowQ").value.trim()) || ($("lowSec") && $("lowSec").value) || ($("lowStock") && $("lowStock").value);
+    $("lowEmpty").textContent = filtered ? "No items match these filters." : "All stock levels are fine.";
     $("lowEmpty").hidden = list.length > 0;
     $("lowBody")._list = list;
   }
@@ -3911,9 +3962,19 @@ var APPS = {
     writeKey(K_SET, s);
     renderLow();
   });
+  ["lowQ", "lowSec", "lowStock", "lowSort"].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener("input", renderLow);
+    el.addEventListener("change", renderLow);
+  });
+  if ($("lowClear")) $("lowClear").addEventListener("click", function () {
+    $("lowQ").value = ""; $("lowSec").value = ""; $("lowStock").value = ""; $("lowSort").value = "low";
+    renderLow();
+  });
   $("lowPrint").addEventListener("click", function () {
     var th = settings().threshold;
-    var list = lowItems(th);
+    var list = lowFiltered();
     if (!list.length) { toast("The list is empty"); return; }
     printLow(list, th);
   });
