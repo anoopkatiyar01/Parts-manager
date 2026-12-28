@@ -2158,7 +2158,6 @@ var APPS = {
         })() +
         '<td><b>' + esc(w.serial) + '</b>' +
           (w.parentSerial ? '<div class="linesub">replaced: ' + esc(w.parentSerial) + '</div>' : "") +
-          (w.note ? '<div class="linesub">' + esc(w.note) + '</div>' : "") +
         '</td>' +
         '<td>' + esc(w.customer) + ((w.phone && myRole() !== "view") ? '<div class="linesub">' + esc(w.phone) + '</div>' : '') + '</td>' +
         '<td>' + esc(w.saleDate) + '<div class="linesub">Exp: ' + esc(w.expiryDate) + ' (' + w.months + 'm)</div></td>' +
