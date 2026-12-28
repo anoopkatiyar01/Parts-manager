@@ -1777,7 +1777,7 @@ var APPS = {
                itself asks before the page closes. Nothing can close silently. */
   var allowExit = false;
 
-  var GUARD_MIN = 2;
+  var GUARD_MIN = 3;
   var warnedHistory = false;
 
   function guardLevel() {
@@ -5060,22 +5060,27 @@ var APPS = {
      jo naye history entries bina tap ke bante hain, wo agle back par skip ho jaate hain.
      Isliye naya entry push karne ke bajay hum usi entry par history.forward() se
      wapas chale jaate hain — koi naya entry banta hi nahi, to skip ka rule lagta hi nahi. */
-  var reArming = false;
+  var reArming = 0, reArmTimer = null;
   function reArmGuard() {
-    if (guardLevel() < GUARD_MIN) {
+    var need = GUARD_MIN - guardLevel();
+    if (need > 0) {
       try {
-        reArming = true;
-        history.forward();
-        setTimeout(function () { reArming = false; }, 600);
+        reArming = need;
+        history.go(need);              /* jitne entry peeche gaye, utne aage wapas */
+        clearTimeout(reArmTimer);
+        reArmTimer = setTimeout(function () {
+          reArming = 0;
+          if (guardLevel() < GUARD_MIN) pushGuard();   /* aage entry na ho to push kar do */
+        }, 500);
         return;
-      } catch (e) { reArming = false; }
+      } catch (e) { reArming = 0; }
     }
     pushGuard();
   }
 
   window.addEventListener("popstate", function () {
     if (allowExit) return;
-    if (reArming) { reArming = false; return; }   /* hamare history.forward() ka apna popstate */
+    if (reArming > 0) { reArming--; return; }   /* hamare history.go() ka apna popstate */
     keepHash();
     reArmGuard();
     handleBack();
