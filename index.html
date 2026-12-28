@@ -135,9 +135,8 @@
   .billfilters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:12px}
   @media(max-width:760px){ .billfilters{grid-template-columns:1fr 1fr} }
   .billfilters input,.billfilters select{width:100%}
-  .lowfilters{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:12px}
-  @media(max-width:760px){ .lowfilters{grid-template-columns:1fr 1fr} }
-  .lowfilters input,.lowfilters select{width:100%}
+  .lowfilters{margin-bottom:12px}
+  .lowfilters input{width:100%}
   .warrfilters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:12px}
   @media(max-width:760px){ .warrfilters{grid-template-columns:1fr 1fr} }
   .warrfilters input,.warrfilters select{width:100%}
@@ -292,7 +291,6 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
   /* --- settings --- */
-  .appbar .spacer{flex:1 1 auto}
   .chk2{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#334155;padding:8px 0;border-bottom:1px dashed #eef2f7}
   .chk2:last-of-type{border-bottom:0}
   .chk2 input{width:17px;height:17px;accent-color:#0d9488;flex:0 0 auto}
@@ -836,23 +834,6 @@
         </div>
         <div class="lowfilters">
           <input id="lowQ" type="text" placeholder="Search item, brand, part no…" autocomplete="off">
-          <select id="lowSec">
-            <option value="">All sections</option>
-            <option value="tyre">Tyre</option>
-            <option value="fibre">Fibre</option>
-            <option value="battery">Battery</option>
-          </select>
-          <select id="lowStock">
-            <option value="">All stock</option>
-            <option value="out">Out of stock</option>
-            <option value="low">Low (above 0)</option>
-          </select>
-          <select id="lowSort">
-            <option value="low">Stock: low first</option>
-            <option value="high">Stock: high first</option>
-            <option value="name">Name A–Z</option>
-          </select>
-          <button class="bt sm" type="button" id="lowClear">Clear</button>
         </div>
         <table class="t">
           <thead><tr><th>Where</th><th>Item</th><th>Detail</th><th class="num">Stock</th></tr></thead>
@@ -1076,8 +1057,6 @@
     <button type="button" class="menubtn" data-menu="1" aria-label="Menu" title="Menu">☰</button>
     <button type="button" data-home="1" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>Home</button>
     <span class="name">Serial &amp; Warranty Tracker</span>
-    <span class="spacer"></span>
-    <button class="bt sm" type="button" id="wSoonBtn">Expiring in 30 days</button>
   </div>
   <div class="wrap">
     <div class="kpi" id="warrKpi"></div>
@@ -1091,7 +1070,7 @@
         <h3>Warranty Records</h3>
       </div>
       <div class="warrfilters">
-        <input id="wSearch" type="text" placeholder="Search serial, customer, phone..." autocomplete="off">
+        <input id="wSearch" type="text" placeholder="Search serial, customer, phone, bill no..." autocomplete="off">
         <select id="wFStatus">
           <option value="">All status</option>
           <option value="active">Active</option>
@@ -2111,7 +2090,6 @@ var APPS = {
       brSel.value = seen[keepBr] ? keepBr : "";
     }
     var br = brSel ? brSel.value : "";
-    if ($("wSoonBtn")) $("wSoonBtn").setAttribute("aria-pressed", st === "soon" ? "true" : "false");
 
     var active = 0, soon = 0, exp = 0;
     all.forEach(function (w) {
@@ -2128,7 +2106,7 @@ var APPS = {
       "<div>Expired<b style='color:#b91c1c'>" + exp + "</b></div>";
 
     var list = all.filter(function (w) {
-      if (q && (w.serial + " " + w.customer + " " + (w.phone || "") + " " + (w.brand || "") + " " + (w.type || "")).toLowerCase().indexOf(q) === -1) return false;
+      if (q && (w.serial + " " + w.customer + " " + (w.phone || "") + " " + (w.brand || "") + " " + (w.type || "") + " " + (w.note || "")).toLowerCase().indexOf(q) === -1) return false;
       if (kd && warrKind(w) !== kd) return false;
       if (br && String(w.brand || "").trim() !== br) return false;
       if (st) {
@@ -2180,6 +2158,7 @@ var APPS = {
         })() +
         '<td><b>' + esc(w.serial) + '</b>' +
           (w.parentSerial ? '<div class="linesub">replaced: ' + esc(w.parentSerial) + '</div>' : "") +
+          (w.note ? '<div class="linesub">' + esc(w.note) + '</div>' : "") +
         '</td>' +
         '<td>' + esc(w.customer) + ((w.phone && myRole() !== "view") ? '<div class="linesub">' + esc(w.phone) + '</div>' : '') + '</td>' +
         '<td>' + esc(w.saleDate) + '<div class="linesub">Exp: ' + esc(w.expiryDate) + ' (' + w.months + 'm)</div></td>' +
@@ -2749,6 +2728,8 @@ var APPS = {
       var list = (l.serials || []).filter(function (v) { return String(v || "").trim(); });
       if (!list.length && (l.serialNo || l.batchNo)) list = [l.serialNo || l.batchNo];
       list.forEach(function (serial) {
+        /* ek hi bill + serial ka record pehle se hai to duplicate na banao */
+        if (w.some(function (x) { return x.billId === rec.id && String(x.serial || "") === String(serial); })) return;
         var tyreSize = l.src === "tyre" ? String(l.title || "").replace(l.brand || "", "").trim() : "";
         var subParts = String(l.sub || "").split("\u00b7").map(function (x) { return x.trim(); }).filter(Boolean);
         w.unshift({
@@ -2771,12 +2752,42 @@ var APPS = {
     return added;
   }
 
-  function removeBillWarranties(rec) {
-    var w = warranties().filter(function (x) {
-      if (x.billId) return x.billId !== rec.id;
-      return String(x.note || "") !== "Bill " + rec.no;   /* older records: match by bill number */
+  /* ek baar ka repair:
+     - bill ka number badalne par warranty record ka note purana reh gaya tha -> aaj ke number se milao
+     - ek hi bill + serial ke do record ban gaye the -> ek rakho, doosra Trash me */
+  function fixWarrantyLinks() {
+    if (readKey("pm.warrantyFix1")) return;
+    var ws = warranties(), changed = false, byId = {};
+    bills().forEach(function (b) { byId[b.id] = b; });
+
+    ws.forEach(function (w) {
+      var b = w.billId && byId[w.billId];
+      if (b && String(w.note || "") !== "Bill " + b.no) { w.note = "Bill " + b.no; changed = true; }
     });
-    saveWarranties(w);
+
+    var seen = {}, keep = [];
+    ws.forEach(function (w) {
+      var key = w.billId ? (w.billId + "|" + String(w.serial || "")) : "";
+      if (key && seen[key]) { pushTrash("warranty", w); changed = true; return; }
+      if (key) seen[key] = 1;
+      keep.push(w);
+    });
+
+    if (changed) saveWarranties(keep);
+    writeKey("pm.warrantyFix1", { at: new Date().toISOString() });
+  }
+
+  function removeBillWarranties(rec, toTrash) {
+    var gone = warranties().filter(function (x) {
+      if (x.billId) return x.billId === rec.id;
+      return String(x.note || "") === "Bill " + rec.no;   /* older records: match by bill number */
+    });
+    if (!gone.length) return;
+    /* Trash me daalo, warna cloud sync (server + local ka jod) purana record wapas le aata hai */
+    if (toTrash) gone.forEach(function (w) { pushTrash("warranty", w); });
+    var ids = {};
+    gone.forEach(function (w) { ids[w.id] = 1; });
+    saveWarranties(warranties().filter(function (x) { return !ids[x.id]; }));
   }
 
   /* did this bill actually take stock out when it was saved? */
@@ -2903,7 +2914,7 @@ var APPS = {
       for (var i = 0; i < all.length; i++) { if (all[i].id === editingBillId) { idx = i; break; } }
       if (idx >= 0) {
         if (billDeductedStock(all[idx])) adjustStock(all[idx].lines, 1);   /* put the old stock back first */
-        removeBillWarranties(all[idx]);      /* and replace its warranty records */
+        removeBillWarranties(all[idx], true);   /* and replace its warranty records (purane Trash me) */
         rec.id = editingBillId;
         all[idx] = rec;
         editingBillId = null;
@@ -3211,21 +3222,13 @@ var APPS = {
       .sort(function (a, b) { return num(a.stock) - num(b.stock); });
   }
 
-  /* low stock list par lagne wale filters */
+  /* low stock list ka search */
   function lowFiltered() {
     var list = lowItems(settings().threshold);
     var q = ($("lowQ") && $("lowQ").value || "").trim().toLowerCase();
-    var sec = ($("lowSec") && $("lowSec").value) || "";
-    var stk = ($("lowStock") && $("lowStock").value) || "";
-    var srt = ($("lowSort") && $("lowSort").value) || "low";
     if (q) list = list.filter(function (it) {
       return [it.title, it.sub, it.where, it.brand, it.partNo].join(" ").toLowerCase().indexOf(q) > -1;
     });
-    if (sec) list = list.filter(function (it) { return it.src === sec; });
-    if (stk === "out") list = list.filter(function (it) { return num(it.stock) <= 0; });
-    else if (stk === "low") list = list.filter(function (it) { return num(it.stock) > 0; });
-    if (srt === "high") list = list.slice().sort(function (a, b) { return num(b.stock) - num(a.stock); });
-    else if (srt === "name") list = list.slice().sort(function (a, b) { return String(a.title || "").localeCompare(String(b.title || "")); });
     return list;
   }
 
@@ -3250,8 +3253,8 @@ var APPS = {
       }).join("");
     });
     $("lowBody").innerHTML = html;
-    var filtered = ($("lowQ") && $("lowQ").value.trim()) || ($("lowSec") && $("lowSec").value) || ($("lowStock") && $("lowStock").value);
-    $("lowEmpty").textContent = filtered ? "No items match these filters." : "All stock levels are fine.";
+    var filtered = $("lowQ") && $("lowQ").value.trim();
+    $("lowEmpty").textContent = filtered ? "No items match this search." : "All stock levels are fine.";
     $("lowEmpty").hidden = list.length > 0;
     $("lowBody")._list = list;
   }
@@ -3962,16 +3965,7 @@ var APPS = {
     writeKey(K_SET, s);
     renderLow();
   });
-  ["lowQ", "lowSec", "lowStock", "lowSort"].forEach(function (id) {
-    var el = $(id);
-    if (!el) return;
-    el.addEventListener("input", renderLow);
-    el.addEventListener("change", renderLow);
-  });
-  if ($("lowClear")) $("lowClear").addEventListener("click", function () {
-    $("lowQ").value = ""; $("lowSec").value = ""; $("lowStock").value = ""; $("lowSort").value = "low";
-    renderLow();
-  });
+  $("lowQ").addEventListener("input", renderLow);
   $("lowPrint").addEventListener("click", function () {
     var th = settings().threshold;
     var list = lowFiltered();
@@ -4275,13 +4269,6 @@ var APPS = {
   });
   $("bulkApply").addEventListener("click", applyBulk);
 
-  $("wSoonBtn").addEventListener("click", function () {
-    var sel = $("wFStatus");
-    if (!sel) return;
-    sel.value = sel.value === "soon" ? "" : "soon";
-    renderWarranties();
-  });
-
   $("bvRepeat").addEventListener("click", function () {
     var rec = billById(viewBillId);
     if (!rec) return;
@@ -4507,6 +4494,12 @@ var APPS = {
       if (!dirty[k]) return;
       var v = readKey(k);
       if (v === null || v === undefined) return;
+      if (k === K_SET && v && typeof v === "object") {
+        /* invoice prefix aur next number har phone ke apne hain — cloud par nahi bhejte */
+        v = Object.assign({}, v);
+        delete v.prefix;
+        delete v.next;
+      }
       rows.push({ id: k, data: v });
       stamps[k] = true;
     });
@@ -4564,6 +4557,13 @@ var APPS = {
               markDirty(row.id);        /* local ka extra hissa agli sync par server par chala jayega */
             }
           }
+        }
+        if (row.id === K_SET && incoming && typeof incoming === "object") {
+          /* server wali settings me prefix/next nahi hote — local wale hi chalte rahen */
+          var curSet = readKey(K_SET) || {};
+          incoming = Object.assign({}, incoming);
+          if (curSet.prefix !== undefined) incoming.prefix = curSet.prefix;
+          if (curSet.next !== undefined) incoming.next = curSet.next;
         }
         lsSet(row.id, JSON.stringify(incoming));
         meta[row.id] = row.updated_at;
@@ -4976,10 +4976,29 @@ var APPS = {
     openAskExit();
   }
 
+  /* Back ke baad guard dobara arm karna:
+     Chrome (history manipulation intervention) kehta hai ki back/forward ke baad
+     jo naye history entries bina tap ke bante hain, wo agle back par skip ho jaate hain.
+     Isliye naya entry push karne ke bajay hum usi entry par history.forward() se
+     wapas chale jaate hain — koi naya entry banta hi nahi, to skip ka rule lagta hi nahi. */
+  var reArming = false;
+  function reArmGuard() {
+    if (guardLevel() < GUARD_MIN) {
+      try {
+        reArming = true;
+        history.forward();
+        setTimeout(function () { reArming = false; }, 600);
+        return;
+      } catch (e) { reArming = false; }
+    }
+    pushGuard();
+  }
+
   window.addEventListener("popstate", function () {
     if (allowExit) return;
+    if (reArming) { reArming = false; return; }   /* hamare history.forward() ka apna popstate */
     keepHash();
-    pushGuard();                     /* arm again first, so the next press is caught too */
+    reArmGuard();
     handleBack();
   });
 
@@ -4988,7 +5007,7 @@ var APPS = {
     if (allowExit) return;
     if (location.hash === "#app") return;
     keepHash();
-    pushGuard();
+    reArmGuard();
     handleBack();
   });
 
@@ -5047,6 +5066,7 @@ var APPS = {
   setNav("home");
   refreshHome();
   renderLines();
+  fixWarrantyLinks();
   purgeTrash();
   showLockIfNeeded();
   notifyWarrantyDue();
