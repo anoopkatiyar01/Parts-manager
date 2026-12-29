@@ -4619,6 +4619,8 @@ var APPS = {
       writeKey(K_CLOUD, { url: url, key: key, email: email, token: res.j.access_token, lastSync: "" });
       $("setCloudPass").value = "";
       toast("Logged in · " + email);
+      /* login karte waqt is browser ka purana local data server par na chadhe — server wala data hi sach */
+      loginPull = true;
       fetchRole().then(function () { cloudSync(true); });
     }).catch(function (e) {
       $("setCloudStatus").textContent = "Login failed: " + e.message;
@@ -4627,6 +4629,7 @@ var APPS = {
   }
 
   var syncBusy = false;
+  var loginPull = false;   /* naye browser par login: pehle server ka data lo */
 
   /* bills / warranties: union by id, trash me gaye ids chhod do, same id me naya "created" jeete */
   function mergeIdLists(serverList, localList, trashIds) {
@@ -4649,6 +4652,7 @@ var APPS = {
     if (syncBusy) return Promise.resolve();
     syncBusy = true;
     var dirty = readKey(K_DIRTY) || {};
+    if (loginPull) dirty = {};          /* login: kuch push nahi, pehle server ka data lo */
     var meta = readKey(K_SYNC_META) || {};
     var rows = [], stamps = {};
     SYNC_KEYS.forEach(function (k) {
@@ -4694,6 +4698,7 @@ var APPS = {
       var applied = 0;
       /* sync chalu hone ke baad hua save bhi bachna chahiye — isliye dirty abhi dobara padho */
       var dirtyNow = readKey(K_DIRTY) || {};
+      if (loginPull) dirtyNow = {};      /* login par server ka data local se badal na jaye */
       var trashIds = {};
       function addTrashIds(list) {
         (list || []).forEach(function (t) {
@@ -4737,6 +4742,13 @@ var APPS = {
       var leftDirty = readKey(K_DIRTY) || {};
       Object.keys(stamps).forEach(function (k) { if (leftDirty[k] === dirty[k]) delete leftDirty[k]; });
       lsSet(K_SYNC_META, JSON.stringify(meta)); lsSet(K_DIRTY, JSON.stringify(leftDirty));
+      if (loginPull) {
+        loginPull = false;
+        /* jo keys server par hi nahi hain, unka local data agli sync par chad jaye */
+        var have = {};
+        (all || []).forEach(function (row) { have[row.id] = 1; });
+        SYNC_KEYS.forEach(function (k) { if (!have[k] && readKey(k) !== null) markDirty(k); });
+      }
       var c2 = cloudCfg();
       c2.lastSync = new Date().toISOString();
       lsSet(K_CLOUD, JSON.stringify(c2));
@@ -4752,6 +4764,7 @@ var APPS = {
       if (!silent) toast(applied ? applied + " data sets synced" : "Synced");
     }).catch(function (e) {
       syncBusy = false;
+      loginPull = false;
       paintCloudStatus();
       if ($("setCloudStatus")) $("setCloudStatus").textContent = "Sync fail: " + e.message;
       if (!silent) toast("Sync fail: " + e.message);
