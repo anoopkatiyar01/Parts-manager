@@ -710,9 +710,9 @@
   <div class="appbar">
     <button type="button" class="menubtn" data-menu="1" aria-label="Menu" title="Menu">☰</button>
     <button type="button" data-home="1" style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>Home</button>
-    <span class="name">New bill</span>
+    <span class="name" id="billPageName">New bill</span>
   </div>
-  <div class="wrap">
+  <div class="wrap" id="billFormWrap">
     <div class="billgrid">
       <div>
         <div class="card">
@@ -788,6 +788,7 @@
             </div>
           </div>
           <div class="srow" id="bGstRow" hidden><span>GST (<span id="bGstPct">18</span>%)</span><b id="bGstAmt">₹0</b></div>
+          <div class="srow" id="bRoundRow" hidden><span>Round off</span><b id="bRoundAmt">₹0</b></div>
           <div class="stotal"><span>Total</span><b id="bTotal">₹0</b></div>
           <div class="words" id="bWords"></div>
           <div class="stack">
@@ -800,6 +801,16 @@
           <p class="hint2">Saving a bill reduces stock in the app the item came from.</p>
         </div>
       </aside>
+    </div>
+  </div>
+
+  <div class="wrap" id="billSavedWrap" hidden>
+    <div class="card" id="billSavedCard"></div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="bt primary" type="button" id="bsPrint">Print</button>
+      <button class="bt" type="button" id="bsShare">Share</button>
+      <button class="bt" type="button" id="bsEdit">Edit</button>
+      <button class="bt" type="button" id="bsNew">New bill</button>
     </div>
   </div>
 </div>
@@ -1658,7 +1669,7 @@ var APPS = {
   function fillSettings() {
     var s = settings();
     fillPrefixSelect();
-    $("setNext").value = s.next;
+    $("setNext").value = nextBillSerial();   /* jo number agle bill ko milega, wahi dikhe */
     $("setPrice").value = s.priceList;
     $("setBrand").checked = !!s.showBrand;
     $("setSerial").checked = s.showSerial !== false;
@@ -1993,6 +2004,7 @@ var APPS = {
     hideAll();
     $("billPage").hidden = false;
     setNav("bill");
+    hideBillSaved();
     if (!$("bNo").value) newBillNo();
     if (!$("bDate").value) $("bDate").value = todayStr();
     if ($("bDatePicker")) $("bDatePicker").value = dmyToISOStrict($("bDate").value) || todayKey();
@@ -2710,7 +2722,8 @@ var APPS = {
 
   var lastAutoBillNo = "";
 
-  function newBillNo() {
+  /* agla bill number: settings ka next aur bills me sabse bada number, dono me se bada */
+  function nextBillSerial() {
     var s = settings();
     var prefix = s.prefix || "";
     var n = Math.max(1, Math.round(num(s.next)));
@@ -2721,6 +2734,12 @@ var APPS = {
       var rest = no.slice(prefix.length);
       if (/^\d+$/.test(rest)) n = Math.max(n, parseInt(rest, 10) + 1);
     });
+    return n;
+  }
+
+  function newBillNo() {
+    var prefix = settings().prefix || "";
+    var n = nextBillSerial();
     $("bNo").value = prefix + String(n).padStart(3, "0");
     lastAutoBillNo = $("bNo").value;
     paintBillNo();
@@ -2832,16 +2851,22 @@ var APPS = {
     var gstRate = gstOn ? num($("bGstRate").value) : 0;
     var gstAmt = gstOn ? round2(taxable * gstRate / 100) : 0;
     var net = round2(taxable + gstAmt);
+    /* round off: jo bill save par hota hai, wahi screen par pehle dikhe */
+    var roundOn = !!settings().round;
+    var total = net, roundOff = 0;
+    if (roundOn) { total = Math.round(net); roundOff = round2(total - net); }
     $("bGstOpts").hidden = !gstOn;
     $("bGstRow").hidden = !gstOn;
     $("bGstPct").textContent = gstRate;
     $("bGstAmt").textContent = money(gstAmt);
     $("bSub").textContent = money(sub);
-    $("bTotal").textContent = money(net);
-    $("bWords").textContent = net > 0 ? inWords(net) + " only" : "";
+    $("bRoundRow").hidden = !roundOff;
+    $("bRoundAmt").textContent = (roundOff > 0 ? "+ " : "- ") + money(Math.abs(roundOff));
+    $("bTotal").textContent = money(total);
+    $("bWords").textContent = total > 0 ? inWords(total) + " only" : "";
     var n = bill.lines.length;
     $("bItemCount").textContent = n ? n + (n === 1 ? " item" : " items") : "No items";
-    return { sub: round2(sub), disc: round2(disc), gstOn: gstOn, gstRate: gstRate, gstAmt: gstAmt, total: net };
+    return { sub: round2(sub), disc: round2(disc), gstOn: gstOn, gstRate: gstRate, gstAmt: gstAmt, roundOff: roundOff, total: total };
   }
 
   function setType(t) {
@@ -3025,12 +3050,7 @@ var APPS = {
 
     var st = settings();
     var t = totals();
-    var roundOff = 0;
-    if (st.round) {
-      var rounded = Math.round(t.total);
-      roundOff = round2(rounded - t.total);
-      t.total = rounded;
-    }
+    var roundOff = t.roundOff || 0;
     var rec = {
       id: "b" + Date.now().toString(36),
       no: billNo,
@@ -3086,6 +3106,7 @@ var APPS = {
     resetBill();
     refreshHome();
     if (!isNewBill) { openBillView(rec.id); return; }
+    showBillSaved(rec);
   }
 
   function resetBill() {
@@ -3411,6 +3432,27 @@ var APPS = {
     return bills().filter(function (b) { return b.id === id; })[0] || null;
   }
 
+  var savedBillId = null;
+
+  /* naya bill save hote hi usi page par uska preview */
+  function showBillSaved(rec) {
+    savedBillId = rec.id;
+    viewBillId = rec.id;               /* Share / Print wahi bill ka */
+    $("billSavedCard").innerHTML = billCardHTML(rec);
+    $("bsEdit").style.display = (myRole() === "admin" || myRole() === "staffstock") ? "" : "none";
+    $("billFormWrap").hidden = true;
+    $("billSavedWrap").hidden = false;
+    $("billPageName").textContent = "Bill saved";
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function hideBillSaved() {
+    savedBillId = null;
+    $("billSavedWrap").hidden = true;
+    $("billFormWrap").hidden = false;
+    $("billPageName").textContent = "New bill";
+  }
+
   function openBillView(id) {
     var rec = billById(id);
     if (!rec) return;
@@ -3423,8 +3465,7 @@ var APPS = {
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
-  function renderBillView(rec) {
-    $("bvTitle").textContent = "Bill " + rec.no;
+  function billCardHTML(rec) {
     var rows = rec.lines.map(function (l, i) {
       /* wahi format jo bill print me hai */
       var nameLine = l.title || "";
@@ -3465,8 +3506,7 @@ var APPS = {
     }).join("");
     var itemCount = rec.lines.reduce(function (a, l) { return a + num(l.qty); }, 0);
 
-    $("bvCard").innerHTML =
-      '<div class="cardhead"><h3>Bill details</h3>' +
+    return '<div class="cardhead"><h3>Bill details</h3>' +
         '<span class="bvhead"><span class="dot ' + (rec.type === "wholesale" ? "wh" : "rt") + '"></span>' +
         '<span class="nochip">' + esc(rec.no) + "</span></span></div>" +
       '<div class="bvmeta">' +
@@ -3485,6 +3525,11 @@ var APPS = {
       (rec.roundOff ? '<div class="srow"><span>Round off</span><b>' + (rec.roundOff > 0 ? "+ " : "- ") + money(Math.abs(rec.roundOff)) + "</b></div>" : "") +
       '<div class="stotal"><span>Total</span><b>' + money(rec.total) + "</b></div>" +
       '<div class="words">' + esc(inWords(rec.total)) + " only</div>";
+  }
+
+  function renderBillView(rec) {
+    $("bvTitle").textContent = "Bill " + rec.no;
+    $("bvCard").innerHTML = billCardHTML(rec);
   }
 
   function billText(rec) {
@@ -5339,6 +5384,15 @@ var APPS = {
   $("bvShare").addEventListener("click", openShare);
   $("bvEdit").addEventListener("click", function () { if (viewBillId) editBill(viewBillId); });
   $("bvDelete").addEventListener("click", function () { if (viewBillId) deleteBill(viewBillId); });
+
+  /* saved-bill preview (bill page par hi) */
+  $("bsPrint").addEventListener("click", function () {
+    var rec = billById(viewBillId);
+    if (rec) printBill(rec);
+  });
+  $("bsShare").addEventListener("click", openShare);
+  $("bsEdit").addEventListener("click", function () { if (viewBillId) editBill(viewBillId); });
+  $("bsNew").addEventListener("click", function () { hideBillSaved(); $("bSearch").focus(); });
 
   $("shClose").addEventListener("click", closeShare);
   $("shareSheet").addEventListener("click", function (e) { if (e.target === $("shareSheet")) closeShare(); });
