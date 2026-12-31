@@ -4219,7 +4219,11 @@ var APPS = {
   $("openReports").addEventListener("click", openReports);
 
   $("homeBtn").addEventListener("click", goHome);
-  document.querySelectorAll("[data-home]").forEach(function (b) { b.addEventListener("click", goHome); });
+  function leaveToHome() {
+    if (view === "bill" && bill.lines.length) { openAskBill(); return; }
+    goHome();
+  }
+  document.querySelectorAll("[data-home]").forEach(function (b) { b.addEventListener("click", leaveToHome); });
 
 
   $("bSearch").addEventListener("input", renderResults);
@@ -4722,6 +4726,7 @@ var APPS = {
     if (view === "warrview") { openWarranty(); return; }
     if (view === "bulk") { openSettings(); return; }
     if (view === "billview") { openReports(); return; }
+    if (view === "bill" && bill.lines.length) { openAskBill(); e.stopImmediatePropagation(); return; }   /* Esc = back: bill chhodne se pehle poochho */
     if (view === "settings" && $("spanel-billtext") && !$("spanel-billtext").hidden) { closeBillText(); return; }
     if (view === "settings" && setSection) { openSetSection(null); return; }
     if (view === "app") { goHome(); return; }
